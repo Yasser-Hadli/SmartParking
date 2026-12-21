@@ -3,6 +3,7 @@ import csv
 from pathlib import Path
 
 import cv2
+import numpy as np
 import pandas as pd
 import pytest
 
@@ -58,7 +59,7 @@ def validate_manifest(path, expected_counts):
         path_obj=(path.parent/row['filepath']).resolve()
         assert root.resolve() in path_obj.parents and path_obj.is_file()
         assert path_obj not in seen; seen.add(path_obj)
-        image=cv2.imread(str(path_obj),cv2.IMREAD_COLOR)
+        image=cv2.imdecode(np.frombuffer(path_obj.read_bytes(),dtype=np.uint8),cv2.IMREAD_COLOR)
         assert image is not None and image.shape==(96,96,3)
         counts[row['split'],row['label']]+=1
         dates[row['capture_date']].add(row['split'])
@@ -90,7 +91,10 @@ def test_real_manifest_matches_processed_metadata():
     path=Path('data/experiment_v1/manifest.csv')
     if not path.exists(): pytest.skip('Experimental manifest not present')
     manifest=pd.read_csv(path,dtype=str,keep_default_na=False)
-    metadata=pd.read_csv('data/processed/metadata.csv',dtype=str,keep_default_na=False)
+    metadata_path=Path('data/processed/metadata.csv')
+    if not metadata_path.is_file():
+        metadata_path=Path('data/experiment_v1/metadata_subset.csv')
+    metadata=pd.read_csv(metadata_path,dtype=str,keep_default_na=False)
     manifest['filepath']=manifest['filepath'].str.removeprefix('../processed/')
     joined=manifest.merge(metadata,on='filepath',how='left',suffixes=('_experiment','_source'),validate='one_to_one',indicator=True)
     assert (joined['_merge']=='both').all()

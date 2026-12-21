@@ -1,4 +1,52 @@
-﻿# SmartParking — préparation des données (Yasser)
+# SmartParking ? d?marrage Aya et Malak
+
+Apr?s publication des changements pr?par?s sur `dev`, le d?p?t contient les **18 000 vignettes exp?rimentales** et six images de d?monstration. Aucun t?l?chargement de PKLot n?est n?cessaire pour commencer. Sous Windows, avec Git et Python 3.11 :
+
+```powershell
+git clone --branch dev --single-branch https://github.com/Yasser-Hadli/SmartParking.git
+Set-Location SmartParking
+py -3.11 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m smartparking.verify_experiment
+.\.venv\Scripts\python.exe -m pytest -q
+```
+
+Le contr?le ouvre chaque image et v?rifie les 18 000 chemins uniques, les dimensions 96 ? 96 et les quotas : Train 6 000 libres et 6 000 occup?es ; Validation (`valid`) et Test 1 500 de chaque classe. `0` signifie **libre**, `1` **occup?e**. Les chemins de `data/experiment_v1/manifest.csv` sont relatifs au dossier du manifeste ; ils pointent vers `data/processed/<split>/<classe>/...`. Les JPG sont lus en couleur, BGR `uint8` avec OpenCV. `data/experiment_v1/metadata_subset.csv` contient seulement les m?tadonn?es de ces 18 000 vignettes.
+
+Exemple portable de lecture, m?me si le chemin Windows contient des accents :
+
+```python
+import csv
+from pathlib import Path
+import cv2
+import numpy as np
+
+manifest = Path('data/experiment_v1/manifest.csv')
+with manifest.open(encoding='utf-8', newline='') as f:
+    row = next(csv.DictReader(f))
+image_path = (manifest.parent / row['filepath']).resolve()
+image = cv2.imdecode(np.frombuffer(image_path.read_bytes(), dtype=np.uint8), cv2.IMREAD_COLOR)
+label, split = int(row['label']), row['split']
+```
+
+Aya peut lire ce manifeste pour d?velopper HOG et LBP en conservant les splits. Malak peut utiliser les caract?ristiques produites pour entra?ner et normaliser ? partir de Train uniquement, choisir les param?tres sur Validation et r?server Test ? l'?valuation finale. Aucun de ces algorithmes n'est fourni ici.
+
+Pour la d?monstration des coordonn?es fixes, depuis la racine du clone :
+
+```powershell
+$DemoRoot = (Resolve-Path 'demo_images').Path
+$Image1 = Join-Path $DemoRoot 'train\2012-09-12_06_05_16_jpg.rf.aa059af912ba1103c6fd330f06b04e3d.jpg'
+$Image2 = Join-Path $DemoRoot 'train\2012-10-13_07_03_36_jpg.rf.6fe192258cf5caa5a3b45feff15cc183.jpg'
+.\.venv\Scripts\python.exe -m smartparking.demo_fixed --dataset $DemoRoot --config configs\parking_auto.json --images $Image1 $Image2 --output artifacts\demo_clone
+```
+
+Choisir un nouveau dossier de sortie vide ? chaque ex?cution. Les contours sont des r?gions fixes, pas des pr?dictions ; leur validit? et la compatibilit? de cam?ra restent ? examiner. La configuration provient d'une image Train ; aucune annotation des images pr?sent?es n'est lue pendant la d?monstration. Voir [la livraison ?quipe](docs/LIVRAISON_EQUIPE.md).
+
+Les sections historiques ci-dessous concernent la pr?paration compl?te et demandent s?par?ment le dataset original ; elles ne sont pas n?cessaires pour utiliser le jeu exp?rimental inclus.
+
+---
+
+# SmartParking — préparation des données (Yasser)
 
 Préparation supervisée de vignettes de places PKLot à partir d'annotations COCO. Aucun entraînement, aucune extraction HOG/LBP et aucune prédiction ne sont réalisés ici. Les originaux sont lus sans modification.
 
