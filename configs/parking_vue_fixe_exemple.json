@@ -1,0 +1,15 @@
+{
+  "reference": {
+    "camera_id": "parking_vue_fixe_exemple",
+    "image": "train/2012-10-12_06_57_32_jpg.rf.7a4964cda288c397ef66accc865df322.jpg",
+    "width": 640,
+    "height": 640
+  },
+  "regions": [
+    {"id": "P01", "type": "polygon", "points": [[211, 382], [230, 382], [224, 419], [203, 419]]},
+    {"id": "P02", "type": "polygon", "points": [[232, 382], [251, 382], [246, 419], [225, 419]]},
+    {"id": "P03", "type": "polygon", "points": [[253, 382], [272, 382], [267, 419], [248, 419]]},
+    {"id": "P04", "type": "polygon", "points": [[275, 382], [293, 382], [289, 419], [271, 419]]},
+    {"id": "P05", "type": "polygon", "points": [[296, 382], [314, 382], [312, 419], [293, 419]]}
+  ]
+}

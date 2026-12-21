@@ -1,0 +1,6 @@
+date,fichier,statut,correspondances,points_retenus,deplacement_max_px,residu_median_px,motif
+2012-09-12,2012-09-12_06_05_16_jpg.rf.aa059af912ba1103c6fd330f06b04e3d.jpg,accepte,386,332,2.025168974322764,0.5402759486188112,
+2012-10-13,2012-10-13_07_03_36_jpg.rf.6fe192258cf5caa5a3b45feff15cc183.jpg,accepte,1465,1371,0.8680616090438692,0.6691163784289448,
+2012-10-31,2012-10-31_06_22_58_jpg.rf.2821758721554c7f2d8166f5e44203b0.jpg,accepte,552,505,2.627722590197737,0.6616209717431888,
+2012-09-14,2012-09-14_13_21_22_jpg.rf.709b39265544413ef6f3510062c606dd.jpg,rejete,,,,,Cadrage non verifiable : correspondances insuffisantes
+2012-10-11,2012-10-11_13_36_46_jpg.rf.eae960af261bb0c1758cfd144d1d8682.jpg,rejete,,,,,Cadrage non verifiable : correspondances insuffisantes

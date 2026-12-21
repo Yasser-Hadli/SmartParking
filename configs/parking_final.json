@@ -1,0 +1,18 @@
+{
+  "reference": {
+    "camera_id": "parking_vue_fixe_exemple",
+    "image": "C:\\Users\\user\\Desktop\\Semestre 9 Anfa\\Vision Artificielle\\train\\2012-10-12_06_57_32_jpg.rf.7a4964cda288c397ef66accc865df322.jpg",
+    "width": 640,
+    "height": 640
+  },
+  "regions": [
+    {
+      "id": "P001",
+      "type": "rectangle",
+      "x": 229,
+      "y": 380,
+      "width": 20,
+      "height": 37
+    }
+  ]
+}

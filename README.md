@@ -1,0 +1,57 @@
+﻿# SmartParking — préparation des données (Yasser)
+
+Préparation supervisée de vignettes de places PKLot à partir d'annotations COCO. Aucun entraînement, aucune extraction HOG/LBP et aucune prédiction ne sont réalisés ici. Les originaux sont lus sans modification.
+
+## Environnement et commandes PowerShell
+
+Depuis le dossier du projet, avec l'environnement existant :
+
+```powershell
+Set-Location 'C:\Users\user\SmartParking'
+.\.venv\Scripts\python.exe --version
+.\.venv\Scripts\python.exe -m pytest -q
+.\.venv\Scripts\python.exe -m smartparking.prepare --dataset 'C:\Users\user\Desktop\Semestre 9 Anfa\Vision Artificielle' --output 'data\processed'
+```
+
+Le script utilise OpenCV, NumPy et pytest (pour les tests), déjà disponibles dans `.venv`. La sortie doit être un dossier vide, séparé du dataset d'origine : utiliser un autre chemin pour relancer, par exemple `--output 'data\processed_nouveau'`. Le traitement crée de nombreux fichiers et peut prendre longtemps. En cas d'interruption, la sortie est partielle et ne doit pas être considérée comme terminée ; relancer dans un nouveau dossier vide. Aucun dossier existant n'est effacé automatiquement.
+
+## Format et méthode
+
+Les trois fichiers `train/_annotations.coco.json`, `valid/_annotations.coco.json` et `test/_annotations.coco.json` fournissent `images`, `annotations` et `categories`. Le mapping est établi à partir des noms réellement présents : `space-empty` → `Libre`, `space-occupied` → `Occupée`. La catégorie parente `spaces` n'est pas une classe d'occupation ; toute catégorie annotée non reconnue provoque une erreur. Les identifiants d'image et d'annotation sont locaux à chaque split d'origine.
+
+Le script vérifie les références d'image, les noms de fichiers, les catégories et les doublons exacts SHA-256. La date est extraite du début du nom (AAAA-MM-JJ), et non du champ COCO `date_captured`, qui paraît correspondre à l'export. Les journées sont affectées de façon déterministe à des ensembles approximativement 70/15/15 en nombre d'annotations, en tenant compte des classes. Les journées reliées par des fichiers strictement identiques sont regroupées. Chaque journée et chaque image source restent dans un seul ensemble. Le résultat vise la présence des deux classes dans chacun ; une erreur est levée si ce n'est pas le cas. Ce découpage n'est pas chronologique et ne démontre pas l'indépendance de scènes ou de journées voisines.
+
+Chaque boîte `[x, y, largeur, hauteur]` est arrondie vers l'extérieur puis limitée aux dimensions réelles de l'image ; les boîtes invalides ou entièrement hors image sont ignorées et journalisées. Les vignettes sont redimensionnées à 96 × 96 pixels. Les coordonnées dans le CSV sont celles de la boîte COCO d'origine avant limitation ; les chemins sont relatifs au dossier de sortie. `NA` signifie que le site et l'identifiant physique de place ne sont pas disponibles ; ils ne sont pas déduits de la position de la boîte. `original_split` et `source_filename` permettent de retrouver l'image source avec `source_image_id`. `annotation_id` complète la traçabilité.
+
+## Résultats
+
+- `metadata.csv` : une ligne par vignette valide, avec classe, provenance, date, boîte et nouveau split.
+- `train/`, `valid/`, `test/` : vignettes classées dans `libre/` et `occupee/`.
+- `inspection.json` : chemins, schéma, catégories, comptes, correspondance JPG, dates, chevauchements des splits Roboflow et doublons exacts.
+- `date_splits.json` : affectation des dates ; `summary.json` : comptes effectifs et couverture des dates.
+- `preprocessing.log` : boîtes invalides ; `exemples_libre.jpg` et `exemples_occupee.jpg` : mosaïques.
+- `annotations_verite_terrain.jpg` : boîtes COCO annotées sur une image source pour le contrôle qualité. **Il ne s'agit pas d'une prédiction.**
+
+Les timestamps identiques sont comptés comme indices, pas automatiquement comme doublons : des caméras différentes peuvent partager un horodatage. SHA-256 ne détecte pas les images visuellement similaires, recadrées ou réencodées. Sans identification fiable de caméra/site ni identifiant physique de place, les risques de corrélation de scène persistent et les performances ne peuvent pas être interprétées comme une généralisation à un nouveau site. Les images d'une même journée sont gardées ensemble, mais des journées proches peuvent rester corrélées.
+
+Pour la démonstration future, les coordonnées des places doivent être définies indépendamment des annotations de l'image test. Les bboxes COCO utilisées ici ne devront jamais servir de vérité terrain à l'inférence.
+
+## Particularités observées dans cet export
+
+L'inspection a trouvé 100 dates dans les noms de fichiers, dont 99 présentes dans plusieurs splits Roboflow. Les journées du 28 et du 29 décembre 2012 comprennent 274 images au total, sans aucune annotation ; elles figurent dans `date_splits.json` mais ne produisent aucune vignette ni ligne de métadonnées. Les vignettes couvrent donc 98 dates. Le dossier `data/processed_partial`, s'il est présent, est une sortie intermédiaire incomplète et ne doit pas servir à l'entraînement.
+
+## Jeu expérimental pour Aya et Malak
+
+Le manifeste équilibré, son protocole, les résultats et les commandes de reproduction sont décrits dans [docs/experiment_v1.md](docs/experiment_v1.md). Les chemins du manifeste pointent vers les fichiers existants de `data/processed`.
+
+## Localisation manuelle pour une caméra fixe
+
+Voir [docs/localisation.md](docs/localisation.md) pour comparer les images source, tracer des régions indépendantes de COCO et exécuter la démonstration sans prédiction.
+
+## Configuration automatique des places
+
+La procédure actuelle construit les régions fixes une seule fois à partir des annotations d'une image Train, sans dessin manuel ; voir [docs/localisation_automatique.md](docs/localisation_automatique.md). Le JSON manuel existant est conservé séparément.
+
+## Livraison à l'équipe
+
+Voir [docs/LIVRAISON_EQUIPE.md](docs/LIVRAISON_EQUIPE.md) pour les interfaces, la portabilité des 18 000 vignettes et les contrôles à reprendre avant la démonstration.
