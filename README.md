@@ -1,6 +1,6 @@
-# SmartParking ? d?marrage Aya et Malak
+# SmartParking démarrage Aya et Malak
 
-Apr?s publication des changements pr?par?s sur `dev`, le d?p?t contient les **18 000 vignettes exp?rimentales** et six images de d?monstration. Aucun t?l?chargement de PKLot n?est n?cessaire pour commencer. Sous Windows, avec Git et Python 3.11 :
+Après publication des changements préparés sur `dev`, le dépot contient les **18 000 vignettes expérimentales** et six images de démonstration. Aucun téléchargement de PKLot n'est n"cessaire pour commencer. Sous Windows, avec Git et Python 3.11 :
 
 ```powershell
 git clone --branch dev --single-branch https://github.com/Yasser-Hadli/SmartParking.git
@@ -11,9 +11,9 @@ py -3.11 -m venv .venv
 .\.venv\Scripts\python.exe -m pytest -q
 ```
 
-Le contr?le ouvre chaque image et v?rifie les 18 000 chemins uniques, les dimensions 96 ? 96 et les quotas : Train 6 000 libres et 6 000 occup?es ; Validation (`valid`) et Test 1 500 de chaque classe. `0` signifie **libre**, `1` **occup?e**. Les chemins de `data/experiment_v1/manifest.csv` sont relatifs au dossier du manifeste ; ils pointent vers `data/processed/<split>/<classe>/...`. Les JPG sont lus en couleur, BGR `uint8` avec OpenCV. `data/experiment_v1/metadata_subset.csv` contient seulement les m?tadonn?es de ces 18 000 vignettes.
+Le controle ouvre chaque image et vérifie les 18 000 chemins uniques, les dimensions 96 x 96 et les quotas : Train 6 000 libres et 6 000 occupées ; Validation (`valid`) et Test 1 500 de chaque classe. `0` signifie **libre**, `1` **occupée**. Les chemins de `data/experiment_v1/manifest.csv` sont relatifs au dossier du manifeste ; ils pointent vers `data/processed/<split>/<classe>/...`. Les JPG sont lus en couleur, BGR `uint8` avec OpenCV. `data/experiment_v1/metadata_subset.csv` contient seulement les métadonnées de ces 18 000 vignettes.
 
-Exemple portable de lecture, m?me si le chemin Windows contient des accents :
+Exemple portable de lecture, meme si le chemin Windows contient des accents :
 
 ```python
 import csv
@@ -29,7 +29,7 @@ image = cv2.imdecode(np.frombuffer(image_path.read_bytes(), dtype=np.uint8), cv2
 label, split = int(row['label']), row['split']
 ```
 
-Aya peut lire ce manifeste pour d?velopper HOG et LBP en conservant les splits. Malak peut utiliser les caract?ristiques produites pour entra?ner et normaliser ? partir de Train uniquement, choisir les param?tres sur Validation et r?server Test ? l'?valuation finale. Aucun de ces algorithmes n'est fourni ici.
+Aya peut lire ce manifeste pour développer HOG et LBP en conservant les splits. Malak peut utiliser les caractéristiques produites pour entrainer et normaliser a partir de Train uniquement, choisir les paramètres sur Validation et réserver Test ? l'évaluation finale. Aucun de ces algorithmes n'est fourni ici.
 
 Pour la d?monstration des coordonn?es fixes, depuis la racine du clone :
 
