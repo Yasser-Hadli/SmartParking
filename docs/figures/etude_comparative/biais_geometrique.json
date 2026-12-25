@@ -1,0 +1,197 @@
+{
+  "protocole": {
+    "splits_lus": [
+      "train",
+      "valid"
+    ],
+    "test_lu": false,
+    "seed": 20261225,
+    "C_grid": [
+      1e-07,
+      1e-06,
+      1e-05,
+      0.0001,
+      0.001,
+      0.01,
+      0.1
+    ],
+    "n_train": 12000,
+    "n_valid": 3000
+  },
+  "forme_seule": {
+    "linear_svc": {
+      "accuracy": 54.0,
+      "C": 0.1,
+      "C_en_borne": true
+    },
+    "hist_gradient_boosting_accuracy": 64.3
+  },
+  "reference_hog_lbp": {
+    "accuracy": 96.8,
+    "C": 1e-05,
+    "C_en_borne": false
+  },
+  "reference_hog_lbp_plus_geometrie": {
+    "accuracy": 96.8,
+    "C": 1e-05,
+    "C_en_borne": false
+  },
+  "distributions": {
+    "boites_train_valid": {
+      "bbox_w": {
+        "n": 15000,
+        "moyenne": 40.86,
+        "ecart_type": 17.349,
+        "min": 16.0,
+        "p5": 19.0,
+        "p25": 26.5,
+        "mediane": 38.0,
+        "p75": 52.5,
+        "p95": 74.0,
+        "max": 93.0
+      },
+      "bbox_h": {
+        "n": 15000,
+        "moyenne": 56.713,
+        "ecart_type": 19.404,
+        "min": 33.0,
+        "p5": 36.5,
+        "p25": 45.5,
+        "mediane": 51.5,
+        "p75": 60.5,
+        "p95": 108.5,
+        "max": 132.5
+      },
+      "ratio_h_w": {
+        "n": 15000,
+        "moyenne": 1.519,
+        "ecart_type": 0.454,
+        "min": 0.741,
+        "p5": 0.855,
+        "p25": 1.149,
+        "mediane": 1.509,
+        "p75": 1.848,
+        "p95": 2.275,
+        "max": 2.769
+      },
+      "ratio_h_w_libre_0": {
+        "n": 7500,
+        "moyenne": 1.491,
+        "ecart_type": 0.45,
+        "min": 0.741,
+        "p5": 0.82,
+        "p25": 1.082,
+        "mediane": 1.507,
+        "p75": 1.809,
+        "p95": 2.234,
+        "max": 2.769
+      },
+      "ratio_h_w_occupee_1": {
+        "n": 7500,
+        "moyenne": 1.547,
+        "ecart_type": 0.457,
+        "min": 0.741,
+        "p5": 0.867,
+        "p25": 1.156,
+        "mediane": 1.566,
+        "p75": 1.886,
+        "p95": 2.283,
+        "max": 2.769
+      },
+      "bbox_w_libre_0": {
+        "n": 7500,
+        "moyenne": 39.645,
+        "ecart_type": 15.613,
+        "min": 16.0,
+        "p5": 18.0,
+        "p25": 26.5,
+        "mediane": 37.5,
+        "p75": 50.5,
+        "p95": 66.5,
+        "max": 93.0
+      },
+      "bbox_w_occupee_1": {
+        "n": 7500,
+        "moyenne": 42.076,
+        "ecart_type": 18.849,
+        "min": 16.0,
+        "p5": 19.5,
+        "p25": 26.0,
+        "mediane": 38.0,
+        "p75": 56.5,
+        "p95": 76.5,
+        "max": 93.0
+      },
+      "bbox_h_libre_0": {
+        "n": 7500,
+        "moyenne": 54.075,
+        "ecart_type": 16.56,
+        "min": 33.0,
+        "p5": 36.5,
+        "p25": 43.5,
+        "mediane": 50.5,
+        "p75": 59.5,
+        "p95": 89.0,
+        "max": 132.5
+      },
+      "bbox_h_occupee_1": {
+        "n": 7500,
+        "moyenne": 59.35,
+        "ecart_type": 21.561,
+        "min": 33.0,
+        "p5": 36.5,
+        "p25": 45.5,
+        "mediane": 52.5,
+        "p75": 62.0,
+        "p95": 110.0,
+        "max": 132.5
+      },
+      "pourcentage_max_cote_inferieur_ou_egal": {
+        "32": 0.0,
+        "48": 30.44,
+        "64": 79.37,
+        "96": 94.03,
+        "128": 99.14
+      }
+    },
+    "regions_parking_auto": {
+      "n": 100,
+      "width": {
+        "n": 100,
+        "moyenne": 24.09,
+        "ecart_type": 4.964,
+        "min": 16.0,
+        "p5": 17.0,
+        "p25": 20.0,
+        "mediane": 23.0,
+        "p75": 27.0,
+        "p95": 34.0,
+        "max": 38.0
+      },
+      "height": {
+        "n": 100,
+        "moyenne": 46.38,
+        "ecart_type": 6.909,
+        "min": 33.0,
+        "p5": 35.0,
+        "p25": 40.0,
+        "mediane": 46.5,
+        "p75": 52.25,
+        "p95": 56.05,
+        "max": 60.0
+      },
+      "ratio_h_w": {
+        "n": 100,
+        "moyenne": 1.963,
+        "ecart_type": 0.28,
+        "min": 1.407,
+        "p5": 1.5,
+        "p25": 1.756,
+        "mediane": 1.944,
+        "p75": 2.179,
+        "p95": 2.401,
+        "max": 2.706
+      }
+    }
+  }
+}
