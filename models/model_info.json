@@ -1,0 +1,1237 @@
+{
+  "mode": "hog_lbp",
+  "feature_dim": 4366,
+  "C": 1e-05,
+  "seed": 20261225,
+  "max_iter": 20000,
+  "date_gel": "2026-12-25T17:01:24+00:00",
+  "versions": {
+    "python": "3.11.5",
+    "numpy": "2.4.6",
+    "opencv": "5.1.0",
+    "scikit_image": "0.26.0",
+    "scikit_learn": "1.9.1",
+    "joblib": "1.6.0"
+  },
+  "parametres_descripteurs": {
+    "entree": [
+      96,
+      96,
+      3
+    ],
+    "hog": {
+      "orientations": 9,
+      "pixels_per_cell": [
+        8,
+        8
+      ],
+      "cells_per_block": [
+        2,
+        2
+      ],
+      "block_norm": "L2-Hys",
+      "transform_sqrt": true
+    },
+    "lbp": {
+      "P": 8,
+      "R": 1.0,
+      "method": "uniform",
+      "bins": 10
+    }
+  },
+  "c_grid": [
+    1e-07,
+    1e-06,
+    1e-05,
+    0.0001,
+    0.001,
+    0.01,
+    0.1,
+    1.0,
+    10.0
+  ],
+  "C_en_borne": false,
+  "regle_selection": "F1 macro Validation max ; puis accuracy ; puis plus petite dimension ; puis inference la plus rapide ; puis C le plus petit",
+  "convergence": {
+    "n_iter": 5,
+    "convergence_warning": false,
+    "converge": true
+  },
+  "entrainement_s": 5.026930499996524,
+  "controle_fuite": {
+    "dates_train_valid": 0,
+    "images_source_train_valid": 0,
+    "source_image_id_brut_train_valid_informatif": 424,
+    "dates_train_test": 0,
+    "images_source_train_test": 0,
+    "source_image_id_brut_train_test_informatif": 456,
+    "dates_valid_test": 0,
+    "images_source_valid_test": 0,
+    "source_image_id_brut_valid_test_informatif": 101,
+    "dates_par_split": {
+      "train": 80,
+      "valid": 9,
+      "test": 9
+    }
+  },
+  "baseline_valid": {
+    "accuracy": 0.5,
+    "precision_1": 0.0,
+    "recall_1": 0.0,
+    "f1_0": 0.6666666666666666,
+    "f1_1": 0.0,
+    "f1_macro": 0.3333333333333333,
+    "matrice_confusion": [
+      [
+        1500,
+        0
+      ],
+      [
+        1500,
+        0
+      ]
+    ],
+    "TN": 1500,
+    "FP": 0,
+    "FN": 1500,
+    "TP": 0,
+    "n": 3000
+  },
+  "validation": {
+    "meilleur": {
+      "accuracy": 0.968,
+      "precision_1": 0.9943661971830986,
+      "recall_1": 0.9413333333333334,
+      "f1_0": 0.9688311688311688,
+      "f1_1": 0.9671232876712329,
+      "f1_macro": 0.9679772282512009,
+      "matrice_confusion": [
+        [
+          1492,
+          8
+        ],
+        [
+          88,
+          1412
+        ]
+      ],
+      "TN": 1492,
+      "FP": 8,
+      "FN": 88,
+      "TP": 1412,
+      "n": 3000
+    },
+    "inference_ms_par_image": 0.023043600008046873,
+    "meilleur_par_mode": {
+      "hog": {
+        "C": 1e-05,
+        "valid": {
+          "accuracy": 0.9666666666666667,
+          "precision_1": 0.9943502824858758,
+          "recall_1": 0.9386666666666666,
+          "f1_0": 0.9675745784695201,
+          "f1_1": 0.9657064471879286,
+          "f1_macro": 0.9666405128287243,
+          "matrice_confusion": [
+            [
+              1492,
+              8
+            ],
+            [
+              92,
+              1408
+            ]
+          ],
+          "TN": 1492,
+          "FP": 8,
+          "FN": 92,
+          "TP": 1408,
+          "n": 3000
+        },
+        "C_en_borne": false
+      },
+      "lbp": {
+        "C": 0.01,
+        "valid": {
+          "accuracy": 0.8696666666666667,
+          "precision_1": 0.8800548320767649,
+          "recall_1": 0.856,
+          "f1_0": 0.8714238737257481,
+          "f1_1": 0.8678607637715444,
+          "f1_macro": 0.8696423187486463,
+          "matrice_confusion": [
+            [
+              1325,
+              175
+            ],
+            [
+              216,
+              1284
+            ]
+          ],
+          "TN": 1325,
+          "FP": 175,
+          "FN": 216,
+          "TP": 1284,
+          "n": 3000
+        },
+        "C_en_borne": false
+      },
+      "hog_lbp": {
+        "C": 1e-05,
+        "valid": {
+          "accuracy": 0.968,
+          "precision_1": 0.9943661971830986,
+          "recall_1": 0.9413333333333334,
+          "f1_0": 0.9688311688311688,
+          "f1_1": 0.9671232876712329,
+          "f1_macro": 0.9679772282512009,
+          "matrice_confusion": [
+            [
+              1492,
+              8
+            ],
+            [
+              88,
+              1412
+            ]
+          ],
+          "TN": 1492,
+          "FP": 8,
+          "FN": 88,
+          "TP": 1412,
+          "n": 3000
+        },
+        "C_en_borne": false
+      }
+    },
+    "grille": [
+      {
+        "mode": "hog",
+        "C": 1e-07,
+        "dimension": 4356,
+        "fit_s": 3.0794029000098817,
+        "n_iter": 3,
+        "convergence_warning": false,
+        "converge": true,
+        "inference_s": 0.06956689996877685,
+        "inference_ms_par_image": 0.023188966656258952,
+        "valid": {
+          "accuracy": 0.9366666666666666,
+          "precision_1": 0.9880774962742176,
+          "recall_1": 0.884,
+          "f1_0": 0.9398353388220393,
+          "f1_1": 0.9331456720619282,
+          "f1_macro": 0.9364905054419838,
+          "matrice_confusion": [
+            [
+              1484,
+              16
+            ],
+            [
+              174,
+              1326
+            ]
+          ],
+          "TN": 1484,
+          "FP": 16,
+          "FN": 174,
+          "TP": 1326,
+          "n": 3000
+        }
+      },
+      {
+        "mode": "hog",
+        "C": 1e-06,
+        "dimension": 4356,
+        "fit_s": 3.4201997999916784,
+        "n_iter": 4,
+        "convergence_warning": false,
+        "converge": true,
+        "inference_s": 0.07034709997242317,
+        "inference_ms_par_image": 0.023449033324141055,
+        "valid": {
+          "accuracy": 0.95,
+          "precision_1": 0.993421052631579,
+          "recall_1": 0.906,
+          "f1_0": 0.9521072796934866,
+          "f1_1": 0.9476987447698745,
+          "f1_macro": 0.9499030122316805,
+          "matrice_confusion": [
+            [
+              1491,
+              9
+            ],
+            [
+              141,
+              1359
+            ]
+          ],
+          "TN": 1491,
+          "FP": 9,
+          "FN": 141,
+          "TP": 1359,
+          "n": 3000
+        }
+      },
+      {
+        "mode": "hog",
+        "C": 1e-05,
+        "dimension": 4356,
+        "fit_s": 9.921823400014546,
+        "n_iter": 5,
+        "convergence_warning": false,
+        "converge": true,
+        "inference_s": 0.08807700005127117,
+        "inference_ms_par_image": 0.029359000017090388,
+        "valid": {
+          "accuracy": 0.9666666666666667,
+          "precision_1": 0.9943502824858758,
+          "recall_1": 0.9386666666666666,
+          "f1_0": 0.9675745784695201,
+          "f1_1": 0.9657064471879286,
+          "f1_macro": 0.9666405128287243,
+          "matrice_confusion": [
+            [
+              1492,
+              8
+            ],
+            [
+              92,
+              1408
+            ]
+          ],
+          "TN": 1492,
+          "FP": 8,
+          "FN": 92,
+          "TP": 1408,
+          "n": 3000
+        }
+      },
+      {
+        "mode": "hog",
+        "C": 0.0001,
+        "dimension": 4356,
+        "fit_s": 7.72729440004332,
+        "n_iter": 6,
+        "convergence_warning": false,
+        "converge": true,
+        "inference_s": 0.07372230000328273,
+        "inference_ms_par_image": 0.02457410000109424,
+        "valid": {
+          "accuracy": 0.9606666666666667,
+          "precision_1": 0.9907670454545454,
+          "recall_1": 0.93,
+          "f1_0": 0.961836998706339,
+          "f1_1": 0.9594222833562586,
+          "f1_macro": 0.9606296410312988,
+          "matrice_confusion": [
+            [
+              1487,
+              13
+            ],
+            [
+              105,
+              1395
+            ]
+          ],
+          "TN": 1487,
+          "FP": 13,
+          "FN": 105,
+          "TP": 1395,
+          "n": 3000
+        }
+      },
+      {
+        "mode": "hog",
+        "C": 0.001,
+        "dimension": 4356,
+        "fit_s": 7.490253099997062,
+        "n_iter": 8,
+        "convergence_warning": false,
+        "converge": true,
+        "inference_s": 0.07285440003033727,
+        "inference_ms_par_image": 0.024284800010112424,
+        "valid": {
+          "accuracy": 0.9436666666666667,
+          "precision_1": 0.9818971759594497,
+          "recall_1": 0.904,
+          "f1_0": 0.9458159666559794,
+          "f1_1": 0.9413398125650816,
+          "f1_macro": 0.9435778896105305,
+          "matrice_confusion": [
+            [
+              1475,
+              25
+            ],
+            [
+              144,
+              1356
+            ]
+          ],
+          "TN": 1475,
+          "FP": 25,
+          "FN": 144,
+          "TP": 1356,
+          "n": 3000
+        }
+      },
+      {
+        "mode": "hog",
+        "C": 0.01,
+        "dimension": 4356,
+        "fit_s": 10.271559600019827,
+        "n_iter": 14,
+        "convergence_warning": false,
+        "converge": true,
+        "inference_s": 0.07066520000807941,
+        "inference_ms_par_image": 0.023555066669359803,
+        "valid": {
+          "accuracy": 0.926,
+          "precision_1": 0.9733333333333334,
+          "recall_1": 0.876,
+          "f1_0": 0.9295238095238095,
+          "f1_1": 0.9221052631578948,
+          "f1_macro": 0.9258145363408521,
+          "matrice_confusion": [
+            [
+              1464,
+              36
+            ],
+            [
+              186,
+              1314
+            ]
+          ],
+          "TN": 1464,
+          "FP": 36,
+          "FN": 186,
+          "TP": 1314,
+          "n": 3000
+        }
+      },
+      {
+        "mode": "hog",
+        "C": 0.1,
+        "dimension": 4356,
+        "fit_s": 14.516353700018954,
+        "n_iter": 31,
+        "convergence_warning": false,
+        "converge": true,
+        "inference_s": 0.06857810000656173,
+        "inference_ms_par_image": 0.02285936666885391,
+        "valid": {
+          "accuracy": 0.9206666666666666,
+          "precision_1": 0.9681008902077152,
+          "recall_1": 0.87,
+          "f1_0": 0.924492385786802,
+          "f1_1": 0.9164325842696629,
+          "f1_macro": 0.9204624850282325,
+          "matrice_confusion": [
+            [
+              1457,
+              43
+            ],
+            [
+              195,
+              1305
+            ]
+          ],
+          "TN": 1457,
+          "FP": 43,
+          "FN": 195,
+          "TP": 1305,
+          "n": 3000
+        }
+      },
+      {
+        "mode": "hog",
+        "C": 1.0,
+        "dimension": 4356,
+        "fit_s": 11.543833800009452,
+        "n_iter": 23,
+        "convergence_warning": false,
+        "converge": true,
+        "inference_s": 0.06921399995917454,
+        "inference_ms_par_image": 0.023071333319724847,
+        "valid": {
+          "accuracy": 0.921,
+          "precision_1": 0.9674315321983715,
+          "recall_1": 0.8713333333333333,
+          "f1_0": 0.924738012067323,
+          "f1_1": 0.9168712732374605,
+          "f1_macro": 0.9208046426523917,
+          "matrice_confusion": [
+            [
+              1456,
+              44
+            ],
+            [
+              193,
+              1307
+            ]
+          ],
+          "TN": 1456,
+          "FP": 44,
+          "FN": 193,
+          "TP": 1307,
+          "n": 3000
+        }
+      },
+      {
+        "mode": "hog",
+        "C": 10.0,
+        "dimension": 4356,
+        "fit_s": 10.88264359999448,
+        "n_iter": 25,
+        "convergence_warning": false,
+        "converge": true,
+        "inference_s": 0.07388470001751557,
+        "inference_ms_par_image": 0.024628233339171857,
+        "valid": {
+          "accuracy": 0.9206666666666666,
+          "precision_1": 0.9674074074074074,
+          "recall_1": 0.8706666666666667,
+          "f1_0": 0.9244444444444444,
+          "f1_1": 0.9164912280701755,
+          "f1_macro": 0.92046783625731,
+          "matrice_confusion": [
+            [
+              1456,
+              44
+            ],
+            [
+              194,
+              1306
+            ]
+          ],
+          "TN": 1456,
+          "FP": 44,
+          "FN": 194,
+          "TP": 1306,
+          "n": 3000
+        }
+      },
+      {
+        "mode": "lbp",
+        "C": 1e-07,
+        "dimension": 10,
+        "fit_s": 0.008151300018653274,
+        "n_iter": 2,
+        "convergence_warning": false,
+        "converge": true,
+        "inference_s": 0.0006986999651417136,
+        "inference_ms_par_image": 0.0002328999883805712,
+        "valid": {
+          "accuracy": 0.7246666666666667,
+          "precision_1": 0.7246666666666667,
+          "recall_1": 0.7246666666666667,
+          "f1_0": 0.7246666666666667,
+          "f1_1": 0.7246666666666667,
+          "f1_macro": 0.7246666666666667,
+          "matrice_confusion": [
+            [
+              1087,
+              413
+            ],
+            [
+              413,
+              1087
+            ]
+          ],
+          "TN": 1087,
+          "FP": 413,
+          "FN": 413,
+          "TP": 1087,
+          "n": 3000
+        }
+      },
+      {
+        "mode": "lbp",
+        "C": 1e-06,
+        "dimension": 10,
+        "fit_s": 0.00941260001854971,
+        "n_iter": 4,
+        "convergence_warning": false,
+        "converge": true,
+        "inference_s": 0.0006903999601490796,
+        "inference_ms_par_image": 0.00023013332004969317,
+        "valid": {
+          "accuracy": 0.7336666666666667,
+          "precision_1": 0.7295350360183366,
+          "recall_1": 0.7426666666666667,
+          "f1_0": 0.7312478977463841,
+          "f1_1": 0.7360422860918401,
+          "f1_macro": 0.7336450919191121,
+          "matrice_confusion": [
+            [
+              1087,
+              413
+            ],
+            [
+              386,
+              1114
+            ]
+          ],
+          "TN": 1087,
+          "FP": 413,
+          "FN": 386,
+          "TP": 1114,
+          "n": 3000
+        }
+      },
+      {
+        "mode": "lbp",
+        "C": 1e-05,
+        "dimension": 10,
+        "fit_s": 0.009663400007411838,
+        "n_iter": 3,
+        "convergence_warning": false,
+        "converge": true,
+        "inference_s": 0.000685499981045723,
+        "inference_ms_par_image": 0.00022849999368190765,
+        "valid": {
+          "accuracy": 0.7856666666666666,
+          "precision_1": 0.7666459240821406,
+          "recall_1": 0.8213333333333334,
+          "f1_0": 0.7777393708952645,
+          "f1_1": 0.7930479562278725,
+          "f1_macro": 0.7853936635615685,
+          "matrice_confusion": [
+            [
+              1125,
+              375
+            ],
+            [
+              268,
+              1232
+            ]
+          ],
+          "TN": 1125,
+          "FP": 375,
+          "FN": 268,
+          "TP": 1232,
+          "n": 3000
+        }
+      },
+      {
+        "mode": "lbp",
+        "C": 0.0001,
+        "dimension": 10,
+        "fit_s": 0.012676100013777614,
+        "n_iter": 4,
+        "convergence_warning": false,
+        "converge": true,
+        "inference_s": 0.000673700007610023,
+        "inference_ms_par_image": 0.000224566669203341,
+        "valid": {
+          "accuracy": 0.8626666666666667,
+          "precision_1": 0.8646112600536193,
+          "recall_1": 0.86,
+          "f1_0": 0.863031914893617,
+          "f1_1": 0.8622994652406417,
+          "f1_macro": 0.8626656900671293,
+          "matrice_confusion": [
+            [
+              1298,
+              202
+            ],
+            [
+              210,
+              1290
+            ]
+          ],
+          "TN": 1298,
+          "FP": 202,
+          "FN": 210,
+          "TP": 1290,
+          "n": 3000
+        }
+      },
+      {
+        "mode": "lbp",
+        "C": 0.001,
+        "dimension": 10,
+        "fit_s": 0.013879200036171824,
+        "n_iter": 4,
+        "convergence_warning": false,
+        "converge": true,
+        "inference_s": 0.0007006000378169119,
+        "inference_ms_par_image": 0.00023353334593897065,
+        "valid": {
+          "accuracy": 0.8693333333333333,
+          "precision_1": 0.8789329685362517,
+          "recall_1": 0.8566666666666667,
+          "f1_0": 0.8709677419354839,
+          "f1_1": 0.8676569885212694,
+          "f1_macro": 0.8693123652283766,
+          "matrice_confusion": [
+            [
+              1323,
+              177
+            ],
+            [
+              215,
+              1285
+            ]
+          ],
+          "TN": 1323,
+          "FP": 177,
+          "FN": 215,
+          "TP": 1285,
+          "n": 3000
+        }
+      },
+      {
+        "mode": "lbp",
+        "C": 0.01,
+        "dimension": 10,
+        "fit_s": 0.01709320000372827,
+        "n_iter": 5,
+        "convergence_warning": false,
+        "converge": true,
+        "inference_s": 0.0006960000027902424,
+        "inference_ms_par_image": 0.0002320000009300808,
+        "valid": {
+          "accuracy": 0.8696666666666667,
+          "precision_1": 0.8800548320767649,
+          "recall_1": 0.856,
+          "f1_0": 0.8714238737257481,
+          "f1_1": 0.8678607637715444,
+          "f1_macro": 0.8696423187486463,
+          "matrice_confusion": [
+            [
+              1325,
+              175
+            ],
+            [
+              216,
+              1284
+            ]
+          ],
+          "TN": 1325,
+          "FP": 175,
+          "FN": 216,
+          "TP": 1284,
+          "n": 3000
+        }
+      },
+      {
+        "mode": "lbp",
+        "C": 0.1,
+        "dimension": 10,
+        "fit_s": 0.017095900024287403,
+        "n_iter": 5,
+        "convergence_warning": false,
+        "converge": true,
+        "inference_s": 0.0006923999753780663,
+        "inference_ms_par_image": 0.00023079999179268876,
+        "valid": {
+          "accuracy": 0.869,
+          "precision_1": 0.8804123711340206,
+          "recall_1": 0.854,
+          "f1_0": 0.870935960591133,
+          "f1_1": 0.867005076142132,
+          "f1_macro": 0.8689705183666325,
+          "matrice_confusion": [
+            [
+              1326,
+              174
+            ],
+            [
+              219,
+              1281
+            ]
+          ],
+          "TN": 1326,
+          "FP": 174,
+          "FN": 219,
+          "TP": 1281,
+          "n": 3000
+        }
+      },
+      {
+        "mode": "lbp",
+        "C": 1.0,
+        "dimension": 10,
+        "fit_s": 0.01739280001493171,
+        "n_iter": 5,
+        "convergence_warning": false,
+        "converge": true,
+        "inference_s": 0.000693799986038357,
+        "inference_ms_par_image": 0.00023126666201278567,
+        "valid": {
+          "accuracy": 0.8683333333333333,
+          "precision_1": 0.8797250859106529,
+          "recall_1": 0.8533333333333334,
+          "f1_0": 0.8702791461412152,
+          "f1_1": 0.8663282571912013,
+          "f1_macro": 0.8683037016662083,
+          "matrice_confusion": [
+            [
+              1325,
+              175
+            ],
+            [
+              220,
+              1280
+            ]
+          ],
+          "TN": 1325,
+          "FP": 175,
+          "FN": 220,
+          "TP": 1280,
+          "n": 3000
+        }
+      },
+      {
+        "mode": "lbp",
+        "C": 10.0,
+        "dimension": 10,
+        "fit_s": 0.017098099982831627,
+        "n_iter": 5,
+        "convergence_warning": false,
+        "converge": true,
+        "inference_s": 0.0006954999989829957,
+        "inference_ms_par_image": 0.00023183333299433193,
+        "valid": {
+          "accuracy": 0.868,
+          "precision_1": 0.8791208791208791,
+          "recall_1": 0.8533333333333334,
+          "f1_0": 0.8699080157687253,
+          "f1_1": 0.8660351826792964,
+          "f1_macro": 0.8679715992240109,
+          "matrice_confusion": [
+            [
+              1324,
+              176
+            ],
+            [
+              220,
+              1280
+            ]
+          ],
+          "TN": 1324,
+          "FP": 176,
+          "FN": 220,
+          "TP": 1280,
+          "n": 3000
+        }
+      },
+      {
+        "mode": "hog_lbp",
+        "C": 1e-07,
+        "dimension": 4366,
+        "fit_s": 2.534833499987144,
+        "n_iter": 3,
+        "convergence_warning": false,
+        "converge": true,
+        "inference_s": 0.07391519995871931,
+        "inference_ms_par_image": 0.024638399986239772,
+        "valid": {
+          "accuracy": 0.937,
+          "precision_1": 0.9880863737900223,
+          "recall_1": 0.8846666666666667,
+          "f1_0": 0.9401330376940134,
+          "f1_1": 0.9335209285965529,
+          "f1_macro": 0.9368269831452831,
+          "matrice_confusion": [
+            [
+              1484,
+              16
+            ],
+            [
+              173,
+              1327
+            ]
+          ],
+          "TN": 1484,
+          "FP": 16,
+          "FN": 173,
+          "TP": 1327,
+          "n": 3000
+        }
+      },
+      {
+        "mode": "hog_lbp",
+        "C": 1e-06,
+        "dimension": 4366,
+        "fit_s": 3.4128395000007004,
+        "n_iter": 4,
+        "convergence_warning": false,
+        "converge": true,
+        "inference_s": 0.07031049998477101,
+        "inference_ms_par_image": 0.023436833328257002,
+        "valid": {
+          "accuracy": 0.9516666666666667,
+          "precision_1": 0.9941648431801605,
+          "recall_1": 0.9086666666666666,
+          "f1_0": 0.9536593160754234,
+          "f1_1": 0.9494949494949495,
+          "f1_macro": 0.9515771327851865,
+          "matrice_confusion": [
+            [
+              1492,
+              8
+            ],
+            [
+              137,
+              1363
+            ]
+          ],
+          "TN": 1492,
+          "FP": 8,
+          "FN": 137,
+          "TP": 1363,
+          "n": 3000
+        }
+      },
+      {
+        "mode": "hog_lbp",
+        "C": 1e-05,
+        "dimension": 4366,
+        "fit_s": 4.551782599999569,
+        "n_iter": 5,
+        "convergence_warning": false,
+        "converge": true,
+        "inference_s": 0.06913080002414063,
+        "inference_ms_par_image": 0.023043600008046873,
+        "valid": {
+          "accuracy": 0.968,
+          "precision_1": 0.9943661971830986,
+          "recall_1": 0.9413333333333334,
+          "f1_0": 0.9688311688311688,
+          "f1_1": 0.9671232876712329,
+          "f1_macro": 0.9679772282512009,
+          "matrice_confusion": [
+            [
+              1492,
+              8
+            ],
+            [
+              88,
+              1412
+            ]
+          ],
+          "TN": 1492,
+          "FP": 8,
+          "FN": 88,
+          "TP": 1412,
+          "n": 3000
+        },
+        "C_en_borne": false
+      },
+      {
+        "mode": "hog_lbp",
+        "C": 0.0001,
+        "dimension": 4366,
+        "fit_s": 6.4523552999598905,
+        "n_iter": 6,
+        "convergence_warning": false,
+        "converge": true,
+        "inference_s": 0.06928010005503893,
+        "inference_ms_par_image": 0.023093366685012974,
+        "valid": {
+          "accuracy": 0.9633333333333334,
+          "precision_1": 0.9915134370579916,
+          "recall_1": 0.9346666666666666,
+          "f1_0": 0.9643551523007129,
+          "f1_1": 0.9622512010981469,
+          "f1_macro": 0.9633031766994299,
+          "matrice_confusion": [
+            [
+              1488,
+              12
+            ],
+            [
+              98,
+              1402
+            ]
+          ],
+          "TN": 1488,
+          "FP": 12,
+          "FN": 98,
+          "TP": 1402,
+          "n": 3000
+        }
+      },
+      {
+        "mode": "hog_lbp",
+        "C": 0.001,
+        "dimension": 4366,
+        "fit_s": 7.012364199967124,
+        "n_iter": 8,
+        "convergence_warning": false,
+        "converge": true,
+        "inference_s": 0.06911749998107553,
+        "inference_ms_par_image": 0.023039166660358507,
+        "valid": {
+          "accuracy": 0.9436666666666667,
+          "precision_1": 0.9818971759594497,
+          "recall_1": 0.904,
+          "f1_0": 0.9458159666559794,
+          "f1_1": 0.9413398125650816,
+          "f1_macro": 0.9435778896105305,
+          "matrice_confusion": [
+            [
+              1475,
+              25
+            ],
+            [
+              144,
+              1356
+            ]
+          ],
+          "TN": 1475,
+          "FP": 25,
+          "FN": 144,
+          "TP": 1356,
+          "n": 3000
+        }
+      },
+      {
+        "mode": "hog_lbp",
+        "C": 0.01,
+        "dimension": 4366,
+        "fit_s": 11.481502799957525,
+        "n_iter": 15,
+        "convergence_warning": false,
+        "converge": true,
+        "inference_s": 0.06911149999359623,
+        "inference_ms_par_image": 0.023037166664532076,
+        "valid": {
+          "accuracy": 0.924,
+          "precision_1": 0.973919523099851,
+          "recall_1": 0.8713333333333333,
+          "f1_0": 0.9278024065864471,
+          "f1_1": 0.9197748064743139,
+          "f1_macro": 0.9237886065303804,
+          "matrice_confusion": [
+            [
+              1465,
+              35
+            ],
+            [
+              193,
+              1307
+            ]
+          ],
+          "TN": 1465,
+          "FP": 35,
+          "FN": 193,
+          "TP": 1307,
+          "n": 3000
+        }
+      },
+      {
+        "mode": "hog_lbp",
+        "C": 0.1,
+        "dimension": 4366,
+        "fit_s": 14.33209209999768,
+        "n_iter": 28,
+        "convergence_warning": false,
+        "converge": true,
+        "inference_s": 0.06830129999434575,
+        "inference_ms_par_image": 0.022767099998115253,
+        "valid": {
+          "accuracy": 0.9203333333333333,
+          "precision_1": 0.9715781600598354,
+          "recall_1": 0.866,
+          "f1_0": 0.9244388239013595,
+          "f1_1": 0.9157560803665844,
+          "f1_macro": 0.920097452133972,
+          "matrice_confusion": [
+            [
+              1462,
+              38
+            ],
+            [
+              201,
+              1299
+            ]
+          ],
+          "TN": 1462,
+          "FP": 38,
+          "FN": 201,
+          "TP": 1299,
+          "n": 3000
+        }
+      },
+      {
+        "mode": "hog_lbp",
+        "C": 1.0,
+        "dimension": 4366,
+        "fit_s": 10.52451730001485,
+        "n_iter": 21,
+        "convergence_warning": false,
+        "converge": true,
+        "inference_s": 0.06884569994872436,
+        "inference_ms_par_image": 0.022948566649574786,
+        "valid": {
+          "accuracy": 0.9196666666666666,
+          "precision_1": 0.9701269604182226,
+          "recall_1": 0.866,
+          "f1_0": 0.9237583043340715,
+          "f1_1": 0.9151109545614653,
+          "f1_macro": 0.9194346294477684,
+          "matrice_confusion": [
+            [
+              1460,
+              40
+            ],
+            [
+              201,
+              1299
+            ]
+          ],
+          "TN": 1460,
+          "FP": 40,
+          "FN": 201,
+          "TP": 1299,
+          "n": 3000
+        }
+      },
+      {
+        "mode": "hog_lbp",
+        "C": 10.0,
+        "dimension": 4366,
+        "fit_s": 10.87860090000322,
+        "n_iter": 23,
+        "convergence_warning": false,
+        "converge": true,
+        "inference_s": 0.07018879998940974,
+        "inference_ms_par_image": 0.02339626666313658,
+        "valid": {
+          "accuracy": 0.9213333333333333,
+          "precision_1": 0.9695393759286776,
+          "recall_1": 0.87,
+          "f1_0": 0.9251743817374762,
+          "f1_1": 0.9170765987350668,
+          "f1_macro": 0.9211254902362715,
+          "matrice_confusion": [
+            [
+              1459,
+              41
+            ],
+            [
+              195,
+              1305
+            ]
+          ],
+          "TN": 1459,
+          "FP": 41,
+          "FN": 195,
+          "TP": 1305,
+          "n": 3000
+        }
+      }
+    ]
+  },
+  "cv_train_groupkfold": {
+    "n_splits": 5,
+    "groupes": "capture_date",
+    "accuracy_moyenne": 0.9440130962029472,
+    "accuracy_ecart_type": 0.015517953085699114,
+    "f1_macro_moyenne": 0.9439898118845896,
+    "f1_macro_ecart_type": 0.015504522376416084,
+    "plis": [
+      {
+        "pli": 0,
+        "n_train": 9578,
+        "n_test": 2422,
+        "dates_test": 16,
+        "accuracy": 0.9318744838976053,
+        "f1_macro": 0.9318741935599353,
+        "converge": true
+      },
+      {
+        "pli": 1,
+        "n_train": 9594,
+        "n_test": 2406,
+        "dates_test": 16,
+        "accuracy": 0.9559434746467166,
+        "f1_macro": 0.9558545253629285,
+        "converge": true
+      },
+      {
+        "pli": 2,
+        "n_train": 9616,
+        "n_test": 2384,
+        "dates_test": 16,
+        "accuracy": 0.9635067114093959,
+        "f1_macro": 0.9635063967792559,
+        "converge": true
+      },
+      {
+        "pli": 3,
+        "n_train": 9635,
+        "n_test": 2365,
+        "dates_test": 16,
+        "accuracy": 0.947568710359408,
+        "f1_macro": 0.9475461935485717,
+        "converge": true
+      },
+      {
+        "pli": 4,
+        "n_train": 9577,
+        "n_test": 2423,
+        "dates_test": 16,
+        "accuracy": 0.9211721007016096,
+        "f1_macro": 0.9211677501722566,
+        "converge": true
+      }
+    ]
+  },
+  "chemin_pipeline": "models/svm_pipeline.joblib",
+  "pipeline_sha256": "0ba2e8efbe1fc45631a93f457edd4604832082382deee39a3c1b2ee2c9b78ebb",
+  "pipeline_octets": 140925,
+  "test": {
+    "accuracy": 0.9546666666666667,
+    "precision_1": 0.9913544668587896,
+    "recall_1": 0.9173333333333333,
+    "f1_0": 0.9562982005141388,
+    "f1_1": 0.9529085872576177,
+    "f1_macro": 0.9546033938858782,
+    "matrice_confusion": [
+      [
+        1488,
+        12
+      ],
+      [
+        124,
+        1376
+      ]
+    ],
+    "TN": 1488,
+    "FP": 12,
+    "FN": 124,
+    "TP": 1376,
+    "n": 3000,
+    "inference_total_s": 0.10370810003951192,
+    "inference_ms_par_image": 0.03456936667983731,
+    "date_evaluation": "2026-12-25T17:02:38+00:00"
+  },
+  "baseline_test": {
+    "accuracy": 0.5,
+    "precision_1": 0.0,
+    "recall_1": 0.0,
+    "f1_0": 0.6666666666666666,
+    "f1_1": 0.0,
+    "f1_macro": 0.3333333333333333,
+    "matrice_confusion": [
+      [
+        1500,
+        0
+      ],
+      [
+        1500,
+        0
+      ]
+    ],
+    "TN": 1500,
+    "FP": 0,
+    "FN": 1500,
+    "TP": 0,
+    "n": 3000
+  }
+}
