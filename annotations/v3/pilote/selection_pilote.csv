@@ -1,0 +1,11 @@
+image,date,heure,minute,split,meteo,n_places,sans_etat,libres,occupees,taux_occupation,dans_manifeste,strate_heure,strate_occupation,remarque
+2012-11-10_06_32_38,2012-11-10,6,32,valid,Rainy,100,0,99,1,1.0,1,aube,faible,
+2012-10-17_07_29_34,2012-10-17,7,29,valid,Sunny,100,0,76,24,24.0,1,matin,intermediaire,remplace 2012-10-17_06_29_32 : strate aube/forte vide dans les donnees
+2012-10-28_08_01_49,2012-10-28,8,1,valid,Cloudy,100,0,99,1,1.0,1,matin,faible,
+2012-11-08_08_00_29,2012-11-08,8,0,valid,Cloudy,100,0,18,82,82.0,1,matin,forte,
+2012-10-15_12_00_56,2012-10-15,12,0,valid,Sunny,100,0,96,4,4.0,1,midi,faible,
+2012-10-26_13_59_48,2012-10-26,13,59,valid,Rainy,100,0,40,60,60.0,1,midi,forte,
+2012-10-15_17_31_09,2012-10-15,17,31,valid,Sunny,100,0,96,4,4.0,1,apres-midi,faible,
+2012-09-20_15_59_39,2012-09-20,15,59,valid,Sunny,100,0,23,77,77.0,1,apres-midi,forte,
+2012-10-28_18_32_19,2012-10-28,18,32,valid,Cloudy,100,0,100,0,0.0,1,soir,faible,
+2012-10-26_18_35_01,2012-10-26,18,35,valid,Rainy,100,0,35,65,65.0,1,soir,forte,

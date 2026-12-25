@@ -1,0 +1,9 @@
+image,date,heure,minute,split,meteo,strate
+2012-09-29_05_47_02,2012-09-29,5,47,train,Sunny,presque_vide
+2012-10-28_06_36_45,2012-10-28,6,36,valid,Cloudy,presque_vide
+2012-10-11_07_36_48,2012-10-11,7,36,train,Rainy,intermediaire
+2012-11-10_08_27_44,2012-11-10,8,27,valid,Rainy,intermediaire
+2012-09-20_11_04_27,2012-09-20,11,4,valid,Sunny,charge_midi
+2012-10-16_11_03_34,2012-10-16,11,3,train,Cloudy,charge_midi
+2012-10-25_18_48_52,2012-10-25,18,48,train,Rainy,charge_soir
+2012-11-08_18_45_59,2012-11-08,18,45,valid,Cloudy,charge_soir
