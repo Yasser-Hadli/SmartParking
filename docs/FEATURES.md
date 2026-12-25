@@ -20,3 +20,6 @@ Ce module implémente l'extraction déterministe de descripteurs visuels pour le
 ## Limites et séparation des rôles
 - Aucun entraînement, normalisation, sauvegarde de cache disque ni modification des modules de l'équipe n'est inclus ici (l'entraînement et le choix des hyperparamètres reviennent à Malak).
 - Les splits (`train`, `valid`, `test`) restent strictement séparés pour éviter toute fuite de données.
+
+## Étude comparative
+La justification mesurée des choix (taille 96 × 96, boîtes englobantes, absence de filtre, niveaux de gris, HOG + LBP et leurs paramètres) est dans [ETUDE_COMPARATIVE.md](ETUDE_COMPARATIVE.md).
