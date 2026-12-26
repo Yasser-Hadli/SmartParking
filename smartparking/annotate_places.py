@@ -1,4 +1,8 @@
-"""Outil d'annotation V3 (pilote) : revue de géométrie et états 0 / 1 / -1 des places.
+"""Outil d'annotation V3 (pilote) : états 0 / 1 / -1 des places.
+
+La géométrie n'est PLUS revue ici : seules les places P101+ validées après la double revue
+géométrique et l'arbitrage (annotations/v3/geometrie/places_validees_1280.json, produit par
+smartparking.revue_geometrie valider) sont chargées ; les places rejetées ou non arbitrées sont exclues.
 
 Principes (voir annotations/v3/GUIDE_ANNOTATEURS.md) :
 - l'image originale 1280×720 est affichée telle quelle (zoom réglable, coordonnées
@@ -70,12 +74,21 @@ def _format_points(points) -> str:
 
 
 # --------------------------------------------------------------------------- entrées
+VALIDATED_GEOMETRY = Path("geometrie") / "places_validees_1280.json"
+
+
 def load_inputs(annotations: Path = DEFAULT_ANNOTATIONS):
-    """(images pilote, places candidates, places de contrôle par image) — géométrie seulement."""
+    """(images pilote, places P101+ VALIDÉES, places de contrôle par image) — géométrie seulement."""
     annotations = Path(annotations)
     images = [r["image"] for r in _read_csv(annotations / "pilote" / "selection_pilote.csv")]
-    geo = json.loads((annotations / "pilote" / "geometrie_candidates_1280.json").read_text(encoding="utf-8"))
-    candidates = [Place(r["id"], tuple(tuple(p) for p in r["points"]), "candidate") for r in geo["regions"]]
+    validated = annotations / VALIDATED_GEOMETRY
+    if not validated.exists():
+        raise ValueError("Géométrie P101+ non validée : terminer la revue A/B et l'arbitrage, puis lancer "
+                         "« python -m smartparking.revue_geometrie valider »")
+    geo = json.loads(validated.read_text(encoding="utf-8"))
+    if geo.get("statut") != "valide_apres_double_revue":
+        raise ValueError(f"{validated.name} : statut inattendu {geo.get('statut')!r}")
+    candidates = [Place(r["id"], tuple(tuple(p) for p in r["points"]), "candidate") for r in geo["places"]]
     corr = {r["place_id"]: _parse_points(r["xml_points_1280"])
             for r in _read_csv(annotations / "correspondance_p001_p100_xml.csv")}
     controls: dict[str, list[Place]] = {im: [] for im in images}
@@ -288,17 +301,9 @@ class AnnotationApp:  # pragma: no cover - interface graphique, testée à la ma
         root.title(f"SmartParking V3 — annotation pilote — annotateur {session.annotator}")
         bar = tk.Frame(root)
         bar.pack(fill="x")
-        tk.Radiobutton(bar, text="États 0/1/-1", variable=self.mode, value="etats", command=self.redraw).pack(side="left")
-        tk.Radiobutton(bar, text="Revue géométrie (P101+)", variable=self.mode, value="geometrie",
-                       command=self.redraw).pack(side="left")
         tk.Button(bar, text="< Précédente", command=lambda: self.go(-1)).pack(side="left", padx=6)
         tk.Button(bar, text="Suivante >", command=lambda: self.go(1)).pack(side="left")
         tk.Button(bar, text="Image terminée", command=self.finish).pack(side="left", padx=6)
-        for d, label in (("valide", "Valide"), ("a_corriger", "À corriger"), ("rejeter", "Rejeter")):
-            tk.Button(bar, text=label, command=lambda d=d: self.decide(d)).pack(side="left")
-        tk.Label(bar, text="Commentaire :").pack(side="left", padx=(6, 0))
-        self.comment = tk.Entry(bar, width=28)
-        self.comment.pack(side="left")
         tk.Button(bar, text="Zoom +", command=lambda: self.set_zoom(1.25)).pack(side="right")
         tk.Button(bar, text="Zoom -", command=lambda: self.set_zoom(0.8)).pack(side="right")
         self.status = tk.Label(root, anchor="w")

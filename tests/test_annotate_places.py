@@ -1,4 +1,5 @@
 """Tests de la logique de l'outil d'annotation V3 (sans fenêtre graphique)."""
+import json
 from pathlib import Path
 
 import pytest
@@ -131,11 +132,28 @@ def test_tool_never_uses_models_or_xml_states():
         assert forbidden not in src
 
 
-@pytest.mark.skipif(not (V3 / "pilote" / "selection_pilote.csv").exists(), reason="annotations/v3 non générées")
-def test_load_real_pilot_inputs():
-    images, candidates, controls = ap.load_inputs(V3)
-    assert len(images) == 10 and len(candidates) == 156
-    assert all(p.kind == "candidate" and int(p.id[1:]) >= 101 for p in candidates)
-    assert all(len(controls[im]) == 10 and all(p.kind == "controle" and int(p.id[1:]) <= 100 for p in controls[im])
-               for im in images)
-    assert all(len(p.points) == 4 for im in images for p in controls[im])
+
+def test_real_inputs_refused_until_geometry_is_validated():
+    if (V3 / ap.VALIDATED_GEOMETRY).exists():
+        images, places, controls = ap.load_inputs(V3)
+        assert len(images) == 10 and places and all(len(v) == 10 for v in controls.values())
+    else:
+        with pytest.raises(ValueError, match="non validée"):
+            ap.load_inputs(V3)
+
+
+def test_only_validated_places_are_loaded(tmp_path):
+    import shutil
+    (tmp_path / "pilote").mkdir()
+    for f in ("pilote/selection_pilote.csv", "pilote/controle_aveugle_tirage.csv", "correspondance_p001_p100_xml.csv"):
+        shutil.copy(V3 / f, tmp_path / f)
+    (tmp_path / "geometrie").mkdir()
+    sq = [[10, 10], [40, 10], [40, 50], [10, 50]]
+    (tmp_path / ap.VALIDATED_GEOMETRY).write_text(json.dumps(dict(
+        statut="valide_apres_double_revue", places=[dict(id="P101", points=sq, origine="accord")],
+        exclues=[dict(id="P239", motif="rejet commun")])), encoding="utf-8")
+    images, places, controls = ap.load_inputs(tmp_path)
+    assert [p.id for p in places] == ["P101"]                      # P239 rejetée : jamais proposée
+    (tmp_path / ap.VALIDATED_GEOMETRY).write_text(json.dumps(dict(statut="candidat", places=[])), encoding="utf-8")
+    with pytest.raises(ValueError):
+        ap.load_inputs(tmp_path)

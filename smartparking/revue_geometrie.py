@@ -16,6 +16,7 @@ Usage :
     python -m smartparking.revue_geometrie figures --images-root <dossier PUCPR>
     python -m smartparking.revue_geometrie reviser --reviseur A --images-root <dossier PUCPR>
     python -m smartparking.revue_geometrie comparer          (après les DEUX revues seulement)
+    python -m smartparking.revue_geometrie valider           (après l'arbitrage seulement)
 """
 from __future__ import annotations
 
@@ -649,7 +650,15 @@ def retained_places(a: dict[str, dict], b: dict[str, dict], arbitrage: dict[str,
     return keep
 
 
-def write_comparison(annotations: Path, reviewers=("A", "B")) -> Path:
+ARBITRATION_FIELDS = ("place_id", "motif", "decision_a", "decision_b", "iou", "decision", "source_points",
+                      "points", "arbitres", "commentaire")
+VALIDATED_NAME = "places_validees_1280.json"
+
+
+def write_comparison(annotations: Path, reviewers=("A", "B")) -> tuple[Path, Path, list[str]]:
+    """Écrit desaccords.csv (toutes les places) et, s'il n'existe pas, le modèle arbitrage.csv
+    (désaccords seulement, colonnes de décision VIDES). Un arbitrage existant n'est jamais réécrit :
+    les désaccords qui n'y figurent pas sont renvoyés."""
     out_root = Path(annotations) / "geometrie"
     a, b = (load_state(out_root, r) for r in reviewers)
     if not a or not b:
@@ -657,7 +666,95 @@ def write_comparison(annotations: Path, reviewers=("A", "B")) -> Path:
     rows = compare_reviews(a, b)
     path = out_root / "desaccords.csv"
     _atomic_csv(path, ("place_id", "decision_a", "decision_b", "iou", "accord", "motif"), rows)
-    return path
+    todo = [r for r in rows if not r["accord"]]
+    arb = out_root / "arbitrage.csv"
+    if not arb.exists():
+        _atomic_csv(arb, ARBITRATION_FIELDS, [dict(place_id=r["place_id"], motif=r["motif"], decision_a=r["decision_a"],
+                                                   decision_b=r["decision_b"], iou=r["iou"], decision="",
+                                                   source_points="", points="", arbitres="", commentaire="")
+                                              for r in todo])
+        missing = []
+    else:
+        known = {r["place_id"] for r in _read_csv(arb)}
+        missing = [r["place_id"] for r in todo if r["place_id"] not in known]
+    return path, arb, missing
+
+
+def load_arbitration(path: Path, a: dict, b: dict) -> dict[str, dict]:
+    """Lit arbitrage.csv rempli par les arbitres. decision : « retenir » ou « exclure » (vide = non
+    arbitré -> place exclue) ; source_points : A, B ou manuel (alors `points` = « x y;x y;x y;x y »)."""
+    out = {}
+    for r in _read_csv(path):
+        pid, dec = r["place_id"], r["decision"].strip()
+        if not dec:
+            continue
+        if dec not in ("retenir", "exclure"):
+            raise ValueError(f"{pid} : décision d'arbitrage « retenir » ou « exclure » attendue")
+        if not r["arbitres"].strip():
+            raise ValueError(f"{pid} : noms des arbitres obligatoires")
+        entry = dict(decision=dec, points=None, arbitres=r["arbitres"].strip(), commentaire=r["commentaire"])
+        if dec == "retenir":
+            src = r["source_points"].strip()
+            if src == "A":
+                entry["points"] = a[pid]["points"]
+            elif src == "B":
+                entry["points"] = b[pid]["points"]
+            elif src == "manuel":
+                entry["points"] = _parse_points(r["points"])
+            else:
+                raise ValueError(f"{pid} : source_points A, B ou manuel attendue")
+        out[pid] = entry
+    return out
+
+
+def build_validated(a: dict, b: dict, arbitration: dict[str, dict], candidate_ids: Sequence[str]) -> dict:
+    """Géométrie validée : accord A/B ou arbitrage « retenir ». Refuse une revue incomplète et toute
+    géométrie retenue invalide (hors image, croisée). Les exclusions sont listées avec leur motif."""
+    for name, st in (("A", a), ("B", b)):
+        missing = [p for p in candidate_ids if st.get(p, {}).get("decision") is None]
+        if missing:
+            raise ValueError(f"Revue {name} incomplète : {len(missing)} place(s) sans décision ({missing[:5]}...)")
+    kept = retained_places(a, b, arbitration)
+    rows = {r["place_id"]: r for r in compare_reviews(a, b)}
+    places, excluded = [], []
+    for pid in candidate_ids:
+        if pid in kept:
+            pts = order_quad(kept[pid])
+            bad = [al for al in check_polygon(pid, pts, {}, {}) if al.bloquant]
+            if bad:
+                raise ValueError(f"{pid} : géométrie retenue invalide ({bad[0].message})")
+            places.append(dict(id=pid, points=[list(map(int, map(round, p))) for p in pts],
+                               origine="accord" if rows[pid]["accord"] else "arbitrage"))
+        else:
+            r = rows[pid]
+            motif = "rejet commun" if r["accord"] else (
+                "arbitrage : exclure" if arbitration.get(pid, {}).get("decision") == "exclure" else "désaccord non arbitré")
+            excluded.append(dict(id=pid, motif=motif))
+    return dict(width=W, height=H, statut="valide_apres_double_revue", places=places, exclues=excluded)
+
+
+def write_validated(annotations: Path, reviewers=("A", "B")) -> tuple[Path, str]:
+    """Écrit geometrie/places_validees_1280.json (jamais écrasé si le contenu diffère)."""
+    import hashlib
+    annotations = Path(annotations)
+    out_root = annotations / "geometrie"
+    a, b = (load_state(out_root, r) for r in reviewers)
+    arb_path = out_root / "arbitrage.csv"
+    if not arb_path.exists():
+        raise ValueError("Lancer d'abord « comparer » puis faire remplir arbitrage.csv")
+    data = build_validated(a, b, load_arbitration(arb_path, a, b), sorted(load_candidates(annotations)))
+    sources = [reviewer_dir(out_root, r) / "decisions.csv" for r in reviewers] + [arb_path]
+    data["sources_sha256"] = {f.relative_to(annotations).as_posix(): hashlib.sha256(f.read_bytes()).hexdigest()
+                              for f in sources}
+    path = out_root / VALIDATED_NAME
+    text = json.dumps(data, indent=1, ensure_ascii=False)
+    if path.exists():
+        if json.loads(path.read_text(encoding="utf-8")) == json.loads(text):
+            return path, "inchangé"
+        raise RuntimeError(f"{path.name} existe avec un autre contenu : réécriture automatique interdite "
+                           "(archiver l'ancienne version et la retirer explicitement)")
+    path.write_text(text, encoding="utf-8")
+    return path, "écrit"
 
 
 # --------------------------------------------------------------------------- figures
@@ -1137,7 +1234,7 @@ class ReviewApp:  # pragma: no cover - interface graphique, vérifiée à la mai
 def main(argv=None) -> int:  # pragma: no cover - lancement en ligne de commande
     ap = argparse.ArgumentParser(description="Revue géométrique V3 (aucune décision automatique)")
     sub = ap.add_subparsers(dest="cmd", required=True)
-    for name in ("propositions", "figures", "reviser", "comparer"):
+    for name in ("propositions", "figures", "reviser", "comparer", "valider"):
         p = sub.add_parser(name)
         p.add_argument("--annotations", type=Path, default=DEFAULT_ANNOTATIONS)
         if name in ("figures", "reviser"):
@@ -1179,8 +1276,12 @@ def main(argv=None) -> int:  # pragma: no cover - lancement en ligne de commande
             pass
         ReviewApp(root, session, load_review_images(args.annotations), args.images_root)
         root.mainloop()
+    elif args.cmd == "comparer":
+        path, arb, missing = write_comparison(args.annotations)
+        print(f"{path}\n{arb}" + (f"\nDésaccords absents de l'arbitrage existant : {missing}" if missing else ""))
     else:
-        print(write_comparison(args.annotations))
+        path, status = write_validated(args.annotations)
+        print(f"{path} : {status}")
     return 0
 
 

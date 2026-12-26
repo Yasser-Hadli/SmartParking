@@ -18,18 +18,15 @@ Depuis le dossier du projet :
 
 L'image originale 1280×720 s'affiche. Les boutons **Zoom + / Zoom -** et les barres de défilement permettent de bien voir les places lointaines (le zoom ne change pas les coordonnées enregistrées). Tout est **sauvegardé automatiquement** à chaque clic : vous pouvez fermer et reprendre plus tard.
 
-## 3. Étape A — revue de la géométrie (mode « Revue géométrie »)
+## 3. Géométrie : déjà validée avant le pilote
 
-Seules les places **P101 et suivantes** sont concernées (elles ne sont pas encore validées). Sur la première image, puis en vérifiant sur quelques autres :
+La géométrie des places P101+ n'est **pas** revue dans cet outil. Elle a été décidée avant le pilote par la
+double revue géométrique (`geometrie/GUIDE_REVUE_GEOMETRIE.md`) et l'arbitrage. L'outil n'affiche que les
+places **validées** (`geometrie/places_validees_1280.json`) ; il refuse de démarrer tant que ce fichier
+n'existe pas. Si une place affichée vous semble mal dessinée, annotez-la **-1** et notez son identifiant pour
+l'équipe.
 
-1. Cliquez dans une place pour la sélectionner (contour épais, sommets jaunes).
-2. Choisissez :
-   - **Valide** — le polygone suit la place (lignes peintes, bordures) à quelques pixels près ;
-   - **À corriger** — faites glisser les sommets jaunes vers les coins réels de la place ; la décision passe automatiquement à « à corriger » ;
-   - **Rejeter** — ce n'est pas une place (îlot, herbe, passage piéton, zone pavée sans marquage), elle est presque entièrement cachée (arbre), ou coupée par le bord de l'image.
-3. Couleurs : bleu = pas encore revue, vert = valide, jaune = à corriger, gris = rejetée.
-
-## 4. Étape B — états des places (mode « États 0/1/-1 »)
+## 4. États des places (mode « États 0/1/-1 »)
 
 Pour **chaque image**, renseignez **toutes** les places affichées : les candidates P101+ et **10 places P001–P100** (contrôle de qualité ; annotez-les exactement comme les autres).
 
@@ -46,7 +43,7 @@ Pour **chaque image**, renseignez **toutes** les places affichées : les candida
 | **0 — libre** | aucun véhicule stationné : asphalte visible, même avec une **ombre**, une flaque, un reflet, des feuilles au sol, ou un piéton qui passe |
 | **-1 — incertain** | on ne peut pas décider : place cachée (arbre, véhicule qui roule dans l'allée), trop sombre (aube, soir), trop floue ou trop petite pour trancher |
 
-Cas fréquents : une ombre noire sur une place vide reste **0** ; une voiture garée très sombre à l'ombre est **1** ; une place à moitié hors de l'image est **-1** (et « Rejeter » en géométrie).
+Cas fréquents : une ombre noire sur une place vide reste **0** ; une voiture garée très sombre à l'ombre est **1** ; une place à moitié hors de l'image est **-1**.
 
 ## 5. Temps
 

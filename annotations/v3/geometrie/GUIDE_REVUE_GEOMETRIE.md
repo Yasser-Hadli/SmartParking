@@ -85,13 +85,21 @@ contient **une seule voiture**, entière, quand elle est occupée, et tombe entr
 | `revues/<id>/historique.csv` | **toutes** les actions, en ajout seul (jamais réécrit) : horodatage, place, action, sommets avant/après, décision, commentaire, alertes |
 | `revues/<id>/decisions.csv` | état courant par place, recalculé depuis l'historique |
 
-## 7. Après les deux revues (étape suivante, sur autorisation)
+## 7. Après les deux revues : comparaison, arbitrage, validation
 
-`python -m smartparking.revue_geometrie comparer` produit `desaccords.csv` :
-accord si les deux réviseurs retiennent la place et que leurs polygones se recouvrent à **IoU ≥ 0,80**
-(polygone final = moyenne des sommets), ou si les deux la rejettent. Tout autre cas est un désaccord à
-arbitrer ensemble ; **une place non arbitrée reste exclue**. Le fichier final des places validées n'est
-généré qu'après l'arbitrage.
+1. `python -m smartparking.revue_geometrie comparer` écrit `desaccords.csv` (toutes les places) et, s'il
+   n'existe pas encore, `arbitrage.csv` : une ligne par désaccord, colonnes de décision **vides**. Un
+   `arbitrage.csv` existant n'est jamais réécrit.
+   - Accord : les deux réviseurs retiennent la place et leurs polygones se recouvrent à **IoU ≥ 0,80**
+     (polygone final = moyenne des sommets), ou les deux la rejettent.
+2. Les arbitres (A, B et une troisième personne) remplissent `arbitrage.csv` ensemble :
+   `decision` = `retenir` ou `exclure` ; pour `retenir`, `source_points` = `A`, `B` ou `manuel` (alors
+   `points` = « x y;x y;x y;x y » en pixels 1280×720) ; `arbitres` = noms (obligatoire) ; `commentaire`.
+   Une ligne laissée vide = désaccord **non arbitré** : la place est **exclue**.
+3. `python -m smartparking.revue_geometrie valider` produit `places_validees_1280.json` : refusé si une
+   revue est incomplète ou si une géométrie retenue est invalide ; les places exclues y sont listées avec
+   leur motif, et les empreintes des fichiers de revue et d'arbitrage y sont enregistrées. Ce fichier n'est
+   jamais écrasé automatiquement. C'est le **seul** fichier de géométrie P101+ lu par l'outil d'annotation.
 
 ## 8. Durée estimée (à mesurer)
 

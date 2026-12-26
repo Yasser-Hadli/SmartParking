@@ -73,7 +73,7 @@ Limites : 1 seule image intermédiaire ; 5 images sur 10 quasi vides (0 à 4 pla
 
 ### Ce que mesure le pilote
 
-1. **Géométrie** : faite **avant** le pilote, par la revue géométrique séparée (`geometrie/GUIDE_REVUE_GEOMETRIE.md`, double revue A/B complète, arbitrage). Le pilote n'annotera que les places retenues après arbitrage ; `annotate_places.py` charge encore les 156 candidates et devra être restreint à cette liste (modification soumise à autorisation).
+1. **Géométrie** : faite **avant** le pilote, par la revue géométrique séparée (`geometrie/GUIDE_REVUE_GEOMETRIE.md`, double revue A/B complète, arbitrage). `annotate_places.py` ne charge que `geometrie/places_validees_1280.json` (places retenues après arbitrage) et refuse de démarrer sans ce fichier : les places rejetées ou non arbitrées ne peuvent pas être annotées.
 2. **États P101+** sur les 10 images, par **deux annotateurs indépendants** : `0` libre, `1` occupée, `-1` incertain ou non visible. Aucun préremplissage, aucune prédiction affichée.
 3. **Contrôle aveugle** : 10 places P001–P100 par image (tirage fixe, `controle_aveugle_tirage.csv`), annotées sans voir le XML, puis comparées aux états XML (100 éléments par annotateur, intervalle de Wilson à 95 %).
 4. **Durée** par image (chronomètre de l'outil).
@@ -93,7 +93,7 @@ Limites : 1 seule image intermédiaire ; 5 images sur 10 quasi vides (0 à 4 pla
 - Outil : `smartparking/revue_geometrie.py` (navigation sur les 156 places, vue agrandie, galerie de 8 images, correction des sommets, mode rangée, alertes, historique en ajout seul, reprise). Guide : `geometrie/GUIDE_REVUE_GEOMETRIE.md`.
 - Images de revue : 8 images complètes Train/Validation **hors sélection Validation et pilote**, par strate (presque vide ×2, intermédiaire ×2, chargé midi ×2, chargé soir ×2), 3 météos. L'occupation XML de P001–P100 sert seulement à classer les images ; aucun état n'est montré.
 - Propositions P225–P248 : chaque sommet est ajusté linéairement sur les 6 places XML voisines de l'extrémité de la rangée ; continuité jugée justifiée si résidu ≤ 6 px et coefficient de variation de l'espacement ≤ 0,25 (résidus observés 1,5 à 5,4 px ; CV ≤ 0,234). Statut « proposition_non_validee » ou « rejet_propose » ; le fichier des candidats d'origine n'est jamais réécrit.
-- Décision finale : accord A/B (les deux retiennent avec IoU ≥ 0,80, ou les deux rejettent) ; sinon arbitrage ; une place non arbitrée est exclue.
+- Décision finale : accord A/B (les deux retiennent avec IoU ≥ 0,80, ou les deux rejettent) ; sinon arbitrage (`arbitrage.csv`, rempli par des personnes) ; une place non arbitrée est exclue. `revue_geometrie valider` écrit alors `geometrie/places_validees_1280.json` (jamais écrasé).
 
 ## Ce qui n'est pas encore fait
 

@@ -266,3 +266,101 @@ def test_module_reads_no_state_and_no_model():
     src = Path(rg.__file__).read_text(encoding="utf-8")
     for forbidden in ("occupied", "sklearn", "joblib", "predict", "parse_xml", "taux_occupation"):
         assert forbidden not in src
+
+
+# ----------------------------------------------------------------- arbitrage et géométrie validée
+def _two_reviews(root, leave_undecided=None):
+    """Deux revues SYNTHÉTIQUES sous root/geometrie (dossier temporaire ; aucune revue réelle)."""
+    cand = {"P101": _quad(100, 100), "P102": _quad(140, 100), "P103": _quad(180, 100),
+            "P225": _quad(400, 300), "P239": _quad(600, 300)}
+    (root / "pilote").mkdir(parents=True, exist_ok=True)
+    (root / "pilote" / "geometrie_candidates_1280.json").write_text(json.dumps(
+        dict(regions=[dict(id=k, statut="candidat", points=[list(p) for p in v]) for k, v in cand.items()])),
+        encoding="utf-8")
+    a, b = (_session(root / "geometrie", r) for r in ("A", "B"))
+    for s in (a, b):
+        s.decide("P101", "conserver_original")                       # accord : retenue
+        s.decide("P239", "rejeter", "herbe")                         # rejet commun : exclue
+        s.decide("P225", "conserver_original")
+    a.decide("P102", "conserver_original"); b.decide("P102", "rejeter", "allée")     # désaccord -> arbitré
+    a.decide("P103", "conserver_original")
+    if leave_undecided != "P103":
+        b.decide("P103", "rejeter", "doute")                         # désaccord non arbitré
+    return a, b
+
+
+def test_comparison_arbitration_and_validation_end_to_end(tmp_path):
+    _two_reviews(tmp_path)
+    path, arb, missing = rg.write_comparison(tmp_path)
+    rows = list(csv.DictReader(open(arb, encoding="utf-8")))
+    assert [r["place_id"] for r in rows] == ["P102", "P103"] and all(r["decision"] == "" for r in rows)
+    with pytest.raises(ValueError):
+        rg.write_validated(tmp_path, reviewers=("A", "C"))           # revue C inexistante
+    rows[0].update(decision="retenir", source_points="A", arbitres="A B arbitre")   # arbitrage simulé (test)
+    with open(arb, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=rg.ARBITRATION_FIELDS)
+        w.writeheader()
+        w.writerows(rows)
+    before = arb.read_bytes()
+    assert rg.write_comparison(tmp_path)[2] == [] and arb.read_bytes() == before     # jamais réécrit
+    out, status = rg.write_validated(tmp_path)
+    data = json.loads(out.read_text(encoding="utf-8"))
+    assert status == "écrit" and data["statut"] == "valide_apres_double_revue"
+    assert {p["id"]: p["origine"] for p in data["places"]} == {"P101": "accord", "P102": "arbitrage", "P225": "accord"}
+    assert {e["id"]: e["motif"] for e in data["exclues"]} == {"P103": "désaccord non arbitré", "P239": "rejet commun"}
+    assert set(data["sources_sha256"]) == {"geometrie/revues/A/decisions.csv", "geometrie/revues/B/decisions.csv",
+                                           "geometrie/arbitrage.csv"}
+    assert rg.write_validated(tmp_path)[1] == "inchangé"
+    data["places"].pop()
+    out.write_text(json.dumps(data), encoding="utf-8")
+    with pytest.raises(RuntimeError):
+        rg.write_validated(tmp_path)                                 # jamais écrasé si le contenu diffère
+
+
+def test_validation_refuses_incomplete_reviews(tmp_path):
+    a, b = _two_reviews(tmp_path, leave_undecided="P103")
+    with pytest.raises(ValueError, match="incomplète"):
+        rg.build_validated(a.state, b.state, {}, sorted(a.state))
+
+
+def test_build_validated_from_complete_reviews():
+    q = rg.as_points(_quad(100, 100))
+    a = {p: dict(points=q, decision="conserver_original") for p in ("P101", "P102", "P103", "P104")}
+    b = dict(a)
+    b["P102"] = dict(points=q, decision="rejeter")
+    b["P103"] = dict(points=q, decision="rejeter")
+    b["P104"] = dict(points=q, decision="rejeter")
+    a["P104"] = dict(points=q, decision="rejeter")
+    arb = {"P102": dict(decision="retenir", points=rg.as_points(_quad(102, 100)))}
+    data = rg.build_validated(a, b, arb, ["P101", "P102", "P103", "P104"])
+    assert [(p["id"], p["origine"]) for p in data["places"]] == [("P101", "accord"), ("P102", "arbitrage")]
+    assert {e["id"]: e["motif"] for e in data["exclues"]} == {"P103": "désaccord non arbitré", "P104": "rejet commun"}
+    assert data["statut"] == "valide_apres_double_revue"
+    bad = {"P102": dict(decision="retenir", points=((1270, 10), (1300, 10), (1300, 40), (1270, 40)))}
+    with pytest.raises(ValueError, match="invalide"):
+        rg.build_validated(a, b, bad, ["P101", "P102", "P103", "P104"])
+    with pytest.raises(ValueError, match="incomplète"):
+        rg.build_validated(a, {**b, "P101": dict(points=q, decision=None)}, arb, ["P101", "P102", "P103", "P104"])
+
+
+def test_arbitration_file_rules(tmp_path):
+    q = rg.as_points(_quad(100, 100))
+    a = {"P101": dict(points=q, decision="conserver_original")}
+    b = {"P101": dict(points=rg.as_points(_quad(130, 100)), decision="corriger")}
+    path = tmp_path / "arbitrage.csv"
+    def write(**kw):
+        row = dict(place_id="P101", motif="", decision_a="", decision_b="", iou="", decision="", source_points="",
+                   points="", arbitres="", commentaire="")
+        row.update(kw)
+        with open(path, "w", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=rg.ARBITRATION_FIELDS); w.writeheader(); w.writerow(row)
+    write()
+    assert rg.load_arbitration(path, a, b) == {}                     # vide = non arbitré
+    write(decision="retenir", source_points="B", arbitres="A,B,C")
+    assert rg.load_arbitration(path, a, b)["P101"]["points"] == b["P101"]["points"]
+    write(decision="retenir", source_points="B", arbitres="")
+    with pytest.raises(ValueError, match="arbitres"):
+        rg.load_arbitration(path, a, b)
+    write(decision="garder", arbitres="X")
+    with pytest.raises(ValueError):
+        rg.load_arbitration(path, a, b)
