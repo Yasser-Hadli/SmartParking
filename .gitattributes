@@ -1,3 +1,6 @@
 data/processed/metadata.csv filter=lfs diff=lfs merge=lfs -text
 # Fichiers V3 versionnés à l'octet près (empreintes SHA-256, comparaisons exactes) : aucune conversion de fin de ligne.
 annotations/** -text
+models/v3/** -text
+configs/parking_v3_256.json -text
+demo_images/v3/** -text

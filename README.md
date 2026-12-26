@@ -103,3 +103,9 @@ La procédure actuelle construit les régions fixes une seule fois à partir des
 ## Livraison à l'équipe
 
 Voir [docs/LIVRAISON_EQUIPE.md](docs/LIVRAISON_EQUIPE.md) pour les interfaces, la portabilité des 18 000 vignettes et les contrôles à reprendre avant la démonstration.
+
+## SmartParking V3 (256 places)
+
+Installation et lancement : [docs/V3_INSTALLATION_ET_UTILISATION.md](docs/V3_INSTALLATION_ET_UTILISATION.md) ·
+rapport technique : [docs/V3_RAPPORT.md](docs/V3_RAPPORT.md) · soutenance : [docs/V3_SOUTENANCE.md](docs/V3_SOUTENANCE.md).
+V1 et V2 restent inchangées.

@@ -1,0 +1,6315 @@
+{
+ "reference": {
+  "camera_id": "pklot_pucpr",
+  "image": "models/v3/reference_1280.jpg",
+  "width": 1280,
+  "height": 720
+ },
+ "description": "Configuration V3 : 256 places. P001–P100 vérifiées (XML PKLot). P101–P256 : candidates contrôlées automatiquement (cohérence temporelle calibrée sur les XML) ; 'estimee' = contrôle réussi, 'non_fiable' = échec, jamais analysée comme fiable.",
+ "audit": {
+  "rapport": "annotations/v3/geometrie_auto/audit_rapport.json",
+  "seuil_coherence": 0.8104
+ },
+ "regions": [
+  {
+   "id": "P001",
+   "type": "polygon",
+   "points": [
+    [
+     1022,
+     178
+    ],
+    [
+     1057,
+     175
+    ],
+    [
+     1068,
+     220
+    ],
+    [
+     1029,
+     220
+    ]
+   ],
+   "fiabilite": "verifiee",
+   "source": "XML PKLot officiel"
+  },
+  {
+   "id": "P002",
+   "type": "polygon",
+   "points": [
+    [
+     956,
+     178
+    ],
+    [
+     989,
+     177
+    ],
+    [
+     992,
+     222
+    ],
+    [
+     962,
+     222
+    ]
+   ],
+   "fiabilite": "verifiee",
+   "source": "XML PKLot officiel"
+  },
+  {
+   "id": "P003",
+   "type": "polygon",
+   "points": [
+    [
+     987,
+     180
+    ],
+    [
+     1022,
+     181
+    ],
+    [
+     1027,
+     219
+    ],
+    [
+     993,
+     218
+    ]
+   ],
+   "fiabilite": "verifiee",
+   "source": "XML PKLot officiel"
+  },
+  {
+   "id": "P004",
+   "type": "polygon",
+   "points": [
+    [
+     736,
+     182
+    ],
+    [
+     772,
+     183
+    ],
+    [
+     769,
+     223
+    ],
+    [
+     735,
+     225
+    ]
+   ],
+   "fiabilite": "verifiee",
+   "source": "XML PKLot officiel"
+  },
+  {
+   "id": "P005",
+   "type": "polygon",
+   "points": [
+    [
+     775,
+     183
+    ],
+    [
+     807,
+     182
+    ],
+    [
+     805,
+     225
+    ],
+    [
+     775,
+     225
+    ]
+   ],
+   "fiabilite": "verifiee",
+   "source": "XML PKLot officiel"
+  },
+  {
+   "id": "P006",
+   "type": "polygon",
+   "points": [
+    [
+     880,
+     183
+    ],
+    [
+     915,
+     182
+    ],
+    [
+     915,
+     219
+    ],
+    [
+     886,
+     219
+    ]
+   ],
+   "fiabilite": "verifiee",
+   "source": "XML PKLot officiel"
+  },
+  {
+   "id": "P007",
+   "type": "polygon",
+   "points": [
+    [
+     918,
+     183
+    ],
+    [
+     955,
+     182
+    ],
+    [
+     956,
+     222
+    ],
+    [
+     917,
+     222
+    ]
+   ],
+   "fiabilite": "verifiee",
+   "source": "XML PKLot officiel"
+  },
+  {
+   "id": "P008",
+   "type": "polygon",
+   "points": [
+    [
+     807,
+     183
+    ],
+    [
+     840,
+     185
+    ],
+    [
+     842,
+     222
+    ],
+    [
+     812,
+     220
+    ]
+   ],
+   "fiabilite": "verifiee",
+   "source": "XML PKLot officiel"
+  },
+  {
+   "id": "P009",
+   "type": "polygon",
+   "points": [
+    [
+     844,
+     183
+    ],
+    [
+     879,
+     188
+    ],
+    [
+     876,
+     219
+    ],
+    [
+     846,
+     222
+    ]
+   ],
+   "fiabilite": "verifiee",
+   "source": "XML PKLot officiel"
+  },
+  {
+   "id": "P010",
+   "type": "polygon",
+   "points": [
+    [
+     389,
+     185
+    ],
+    [
+     421,
+     184
+    ],
+    [
+     412,
+     232
+    ],
+    [
+     375,
+     231
+    ]
+   ],
+   "fiabilite": "verifiee",
+   "source": "XML PKLot officiel"
+  },
+  {
+   "id": "P011",
+   "type": "polygon",
+   "points": [
+    [
+     470,
+     184
+    ],
+    [
+     503,
+     187
+    ],
+    [
+     492,
+     230
+    ],
+    [
+     461,
+     229
+    ]
+   ],
+   "fiabilite": "verifiee",
+   "source": "XML PKLot officiel"
+  },
+  {
+   "id": "P012",
+   "type": "polygon",
+   "points": [
+    [
+     571,
+     186
+    ],
+    [
+     599,
+     184
+    ],
+    [
+     597,
+     230
+    ],
+    [
+     565,
+     230
+    ]
+   ],
+   "fiabilite": "verifiee",
+   "source": "XML PKLot officiel"
+  },
+  {
+   "id": "P013",
+   "type": "polygon",
+   "points": [
+    [
+     705,
+     184
+    ],
+    [
+     734,
+     185
+    ],
+    [
+     734,
+     222
+    ],
+    [
+     702,
+     222
+    ]
+   ],
+   "fiabilite": "verifiee",
+   "source": "XML PKLot officiel"
+  },
+  {
+   "id": "P014",
+   "type": "polygon",
+   "points": [
+    [
+     278,
+     230
+    ],
+    [
+     290,
+     186
+    ],
+    [
+     324,
+     185
+    ],
+    [
+     308,
+     230
+    ]
+   ],
+   "fiabilite": "verifiee",
+   "source": "XML PKLot officiel"
+  },
+  {
+   "id": "P015",
+   "type": "polygon",
+   "points": [
+    [
+     325,
+     185
+    ],
+    [
+     355,
+     185
+    ],
+    [
+     344,
+     233
+    ],
+    [
+     310,
+     233
+    ]
+   ],
+   "fiabilite": "verifiee",
+   "source": "XML PKLot officiel"
+  },
+  {
+   "id": "P016",
+   "type": "polygon",
+   "points": [
+    [
+     355,
+     185
+    ],
+    [
+     388,
+     186
+    ],
+    [
+     374,
+     233
+    ],
+    [
+     345,
+     230
+    ]
+   ],
+   "fiabilite": "verifiee",
+   "source": "XML PKLot officiel"
+  },
+  {
+   "id": "P017",
+   "type": "polygon",
+   "points": [
+    [
+     669,
+     186
+    ],
+    [
+     699,
+     188
+    ],
+    [
+     699,
+     227
+    ],
+    [
+     665,
+     225
+    ]
+   ],
+   "fiabilite": "verifiee",
+   "source": "XML PKLot officiel"
+  },
+  {
+   "id": "P018",
+   "type": "polygon",
+   "points": [
+    [
+     421,
+     187
+    ],
+    [
+     452,
+     190
+    ],
+    [
+     441,
+     232
+    ],
+    [
+     409,
+     231
+    ]
+   ],
+   "fiabilite": "verifiee",
+   "source": "XML PKLot officiel"
+  },
+  {
+   "id": "P019",
+   "type": "polygon",
+   "points": [
+    [
+     505,
+     186
+    ],
+    [
+     535,
+     188
+    ],
+    [
+     530,
+     229
+    ],
+    [
+     500,
+     228
+    ]
+   ],
+   "fiabilite": "verifiee",
+   "source": "XML PKLot officiel"
+  },
+  {
+   "id": "P020",
+   "type": "polygon",
+   "points": [
+    [
+     538,
+     186
+    ],
+    [
+     567,
+     186
+    ],
+    [
+     562,
+     232
+    ],
+    [
+     534,
+     232
+    ]
+   ],
+   "fiabilite": "verifiee",
+   "source": "XML PKLot officiel"
+  },
+  {
+   "id": "P021",
+   "type": "polygon",
+   "points": [
+    [
+     603,
+     186
+    ],
+    [
+     634,
+     188
+    ],
+    [
+     631,
+     227
+    ],
+    [
+     598,
+     230
+    ]
+   ],
+   "fiabilite": "verifiee",
+   "source": "XML PKLot officiel"
+  },
+  {
+   "id": "P022",
+   "type": "polygon",
+   "points": [
+    [
+     634,
+     187
+    ],
+    [
+     664,
+     188
+    ],
+    [
+     664,
+     226
+    ],
+    [
+     632,
+     224
+    ]
+   ],
+   "fiabilite": "verifiee",
+   "source": "XML PKLot officiel"
+  },
+  {
+   "id": "P023",
+   "type": "polygon",
+   "points": [
+    [
+     809,
+     306
+    ],
+    [
+     809,
+     261
+    ],
+    [
+     846,
+     254
+    ],
+    [
+     848,
+     303
+    ]
+   ],
+   "fiabilite": "verifiee",
+   "source": "XML PKLot officiel"
+  },
+  {
+   "id": "P024",
+   "type": "polygon",
+   "points": [
+    [
+     888,
+     307
+    ],
+    [
+     885,
+     258
+    ],
+    [
+     925,
+     254
+    ],
+    [
+     931,
+     306
+    ]
+   ],
+   "fiabilite": "verifiee",
+   "source": "XML PKLot officiel"
+  },
+  {
+   "id": "P025",
+   "type": "polygon",
+   "points": [
+    [
+     971,
+     309
+    ],
+    [
+     966,
+     261
+    ],
+    [
+     1001,
+     255
+    ],
+    [
+     1014,
+     303
+    ]
+   ],
+   "fiabilite": "verifiee",
+   "source": "XML PKLot officiel"
+  },
+  {
+   "id": "P026",
+   "type": "polygon",
+   "points": [
+    [
+     1017,
+     307
+    ],
+    [
+     1011,
+     258
+    ],
+    [
+     1042,
+     256
+    ],
+    [
+     1054,
+     304
+    ]
+   ],
+   "fiabilite": "verifiee",
+   "source": "XML PKLot officiel"
+  },
+  {
+   "id": "P027",
+   "type": "polygon",
+   "points": [
+    [
+     932,
+     307
+    ],
+    [
+     928,
+     261
+    ],
+    [
+     960,
+     257
+    ],
+    [
+     969,
+     305
+    ]
+   ],
+   "fiabilite": "verifiee",
+   "source": "XML PKLot officiel"
+  },
+  {
+   "id": "P028",
+   "type": "polygon",
+   "points": [
+    [
+     849,
+     305
+    ],
+    [
+     850,
+     257
+    ],
+    [
+     885,
+     257
+    ],
+    [
+     889,
+     310
+    ]
+   ],
+   "fiabilite": "verifiee",
+   "source": "XML PKLot officiel"
+  },
+  {
+   "id": "P029",
+   "type": "polygon",
+   "points": [
+    [
+     1055,
+     303
+    ],
+    [
+     1051,
+     259
+    ],
+    [
+     1083,
+     258
+    ],
+    [
+     1098,
+     306
+    ]
+   ],
+   "fiabilite": "verifiee",
+   "source": "XML PKLot officiel"
+  },
+  {
+   "id": "P030",
+   "type": "polygon",
+   "points": [
+    [
+     689,
+     309
+    ],
+    [
+     692,
+     260
+    ],
+    [
+     726,
+     262
+    ],
+    [
+     727,
+     307
+    ]
+   ],
+   "fiabilite": "verifiee",
+   "source": "XML PKLot officiel"
+  },
+  {
+   "id": "P031",
+   "type": "polygon",
+   "points": [
+    [
+     763,
+     305
+    ],
+    [
+     766,
+     261
+    ],
+    [
+     807,
+     260
+    ],
+    [
+     804,
+     306
+    ]
+   ],
+   "fiabilite": "verifiee",
+   "source": "XML PKLot officiel"
+  },
+  {
+   "id": "P032",
+   "type": "polygon",
+   "points": [
+    [
+     573,
+     305
+    ],
+    [
+     578,
+     266
+    ],
+    [
+     618,
+     263
+    ],
+    [
+     611,
+     308
+    ]
+   ],
+   "fiabilite": "verifiee",
+   "source": "XML PKLot officiel"
+  },
+  {
+   "id": "P033",
+   "type": "polygon",
+   "points": [
+    [
+     614,
+     306
+    ],
+    [
+     619,
+     263
+    ],
+    [
+     655,
+     263
+    ],
+    [
+     650,
+     307
+    ]
+   ],
+   "fiabilite": "verifiee",
+   "source": "XML PKLot officiel"
+  },
+  {
+   "id": "P034",
+   "type": "polygon",
+   "points": [
+    [
+     503,
+     305
+    ],
+    [
+     510,
+     264
+    ],
+    [
+     546,
+     264
+    ],
+    [
+     537,
+     306
+    ]
+   ],
+   "fiabilite": "verifiee",
+   "source": "XML PKLot officiel"
+  },
+  {
+   "id": "P035",
+   "type": "polygon",
+   "points": [
+    [
+     648,
+     307
+    ],
+    [
+     653,
+     266
+    ],
+    [
+     688,
+     264
+    ],
+    [
+     687,
+     307
+    ]
+   ],
+   "fiabilite": "verifiee",
+   "source": "XML PKLot officiel"
+  },
+  {
+   "id": "P036",
+   "type": "polygon",
+   "points": [
+    [
+     728,
+     305
+    ],
+    [
+     731,
+     265
+    ],
+    [
+     766,
+     264
+    ],
+    [
+     765,
+     307
+    ]
+   ],
+   "fiabilite": "verifiee",
+   "source": "XML PKLot officiel"
+  },
+  {
+   "id": "P037",
+   "type": "polygon",
+   "points": [
+    [
+     259,
+     310
+    ],
+    [
+     278,
+     265
+    ],
+    [
+     312,
+     270
+    ],
+    [
+     296,
+     306
+    ]
+   ],
+   "fiabilite": "verifiee",
+   "source": "XML PKLot officiel"
+  },
+  {
+   "id": "P038",
+   "type": "polygon",
+   "points": [
+    [
+     537,
+     307
+    ],
+    [
+     542,
+     266
+    ],
+    [
+     580,
+     269
+    ],
+    [
+     573,
+     304
+    ]
+   ],
+   "fiabilite": "verifiee",
+   "source": "XML PKLot officiel"
+  },
+  {
+   "id": "P039",
+   "type": "polygon",
+   "points": [
+    [
+     295,
+     304
+    ],
+    [
+     312,
+     266
+    ],
+    [
+     344,
+     268
+    ],
+    [
+     330,
+     312
+    ]
+   ],
+   "fiabilite": "verifiee",
+   "source": "XML PKLot officiel"
+  },
+  {
+   "id": "P040",
+   "type": "polygon",
+   "points": [
+    [
+     226,
+     307
+    ],
+    [
+     243,
+     267
+    ],
+    [
+     280,
+     268
+    ],
+    [
+     260,
+     310
+    ]
+   ],
+   "fiabilite": "verifiee",
+   "source": "XML PKLot officiel"
+  },
+  {
+   "id": "P041",
+   "type": "polygon",
+   "points": [
+    [
+     335,
+     310
+    ],
+    [
+     347,
+     268
+    ],
+    [
+     386,
+     270
+    ],
+    [
+     371,
+     310
+    ]
+   ],
+   "fiabilite": "verifiee",
+   "source": "XML PKLot officiel"
+  },
+  {
+   "id": "P042",
+   "type": "polygon",
+   "points": [
+    [
+     458,
+     308
+    ],
+    [
+     471,
+     267
+    ],
+    [
+     503,
+     269
+    ],
+    [
+     498,
+     311
+    ]
+   ],
+   "fiabilite": "verifiee",
+   "source": "XML PKLot officiel"
+  },
+  {
+   "id": "P043",
+   "type": "polygon",
+   "points": [
+    [
+     377,
+     306
+    ],
+    [
+     387,
+     268
+    ],
+    [
+     424,
+     270
+    ],
+    [
+     406,
+     312
+    ]
+   ],
+   "fiabilite": "verifiee",
+   "source": "XML PKLot officiel"
+  },
+  {
+   "id": "P044",
+   "type": "polygon",
+   "points": [
+    [
+     426,
+     305
+    ],
+    [
+     431,
+     269
+    ],
+    [
+     471,
+     270
+    ],
+    [
+     460,
+     310
+    ]
+   ],
+   "fiabilite": "verifiee",
+   "source": "XML PKLot officiel"
+  },
+  {
+   "id": "P045",
+   "type": "polygon",
+   "points": [
+    [
+     272,
+     360
+    ],
+    [
+     285,
+     301
+    ],
+    [
+     323,
+     302
+    ],
+    [
+     304,
+     361
+    ]
+   ],
+   "fiabilite": "verifiee",
+   "source": "XML PKLot officiel"
+  },
+  {
+   "id": "P046",
+   "type": "polygon",
+   "points": [
+    [
+     202,
+     361
+    ],
+    [
+     218,
+     304
+    ],
+    [
+     249,
+     309
+    ],
+    [
+     240,
+     359
+    ]
+   ],
+   "fiabilite": "verifiee",
+   "source": "XML PKLot officiel"
+  },
+  {
+   "id": "P047",
+   "type": "polygon",
+   "points": [
+    [
+     535,
+     304
+    ],
+    [
+     571,
+     308
+    ],
+    [
+     563,
+     362
+    ],
+    [
+     523,
+     364
+    ]
+   ],
+   "fiabilite": "verifiee",
+   "source": "XML PKLot officiel"
+  },
+  {
+   "id": "P048",
+   "type": "polygon",
+   "points": [
+    [
+     1067,
+     358
+    ],
+    [
+     1059,
+     312
+    ],
+    [
+     1099,
+     304
+    ],
+    [
+     1113,
+     358
+    ]
+   ],
+   "fiabilite": "verifiee",
+   "source": "XML PKLot officiel"
+  },
+  {
+   "id": "P049",
+   "type": "polygon",
+   "points": [
+    [
+     234,
+     362
+    ],
+    [
+     253,
+     305
+    ],
+    [
+     291,
+     305
+    ],
+    [
+     275,
+     363
+    ]
+   ],
+   "fiabilite": "verifiee",
+   "source": "XML PKLot officiel"
+  },
+  {
+   "id": "P050",
+   "type": "polygon",
+   "points": [
+    [
+     349,
+     364
+    ],
+    [
+     359,
+     306
+    ],
+    [
+     396,
+     306
+    ],
+    [
+     383,
+     362
+    ]
+   ],
+   "fiabilite": "verifiee",
+   "source": "XML PKLot officiel"
+  },
+  {
+   "id": "P051",
+   "type": "polygon",
+   "points": [
+    [
+     443,
+     366
+    ],
+    [
+     456,
+     306
+    ],
+    [
+     497,
+     309
+    ],
+    [
+     482,
+     363
+    ]
+   ],
+   "fiabilite": "verifiee",
+   "source": "XML PKLot officiel"
+  },
+  {
+   "id": "P052",
+   "type": "polygon",
+   "points": [
+    [
+     410,
+     365
+    ],
+    [
+     418,
+     307
+    ],
+    [
+     449,
+     308
+    ],
+    [
+     442,
+     368
+    ]
+   ],
+   "fiabilite": "verifiee",
+   "source": "XML PKLot officiel"
+  },
+  {
+   "id": "P053",
+   "type": "polygon",
+   "points": [
+    [
+     980,
+     360
+    ],
+    [
+     972,
+     309
+    ],
+    [
+     1015,
+     307
+    ],
+    [
+     1022,
+     358
+    ]
+   ],
+   "fiabilite": "verifiee",
+   "source": "XML PKLot officiel"
+  },
+  {
+   "id": "P054",
+   "type": "polygon",
+   "points": [
+    [
+     307,
+     365
+    ],
+    [
+     322,
+     308
+    ],
+    [
+     359,
+     308
+    ],
+    [
+     346,
+     364
+    ]
+   ],
+   "fiabilite": "verifiee",
+   "source": "XML PKLot officiel"
+  },
+  {
+   "id": "P055",
+   "type": "polygon",
+   "points": [
+    [
+     808,
+     358
+    ],
+    [
+     810,
+     308
+    ],
+    [
+     845,
+     310
+    ],
+    [
+     848,
+     360
+    ]
+   ],
+   "fiabilite": "verifiee",
+   "source": "XML PKLot officiel"
+  },
+  {
+   "id": "P056",
+   "type": "polygon",
+   "points": [
+    [
+     481,
+     364
+    ],
+    [
+     495,
+     310
+    ],
+    [
+     529,
+     309
+    ],
+    [
+     518,
+     365
+    ]
+   ],
+   "fiabilite": "verifiee",
+   "source": "XML PKLot officiel"
+  },
+  {
+   "id": "P057",
+   "type": "polygon",
+   "points": [
+    [
+     690,
+     361
+    ],
+    [
+     691,
+     312
+    ],
+    [
+     724,
+     310
+    ],
+    [
+     721,
+     361
+    ]
+   ],
+   "fiabilite": "verifiee",
+   "source": "XML PKLot officiel"
+  },
+  {
+   "id": "P058",
+   "type": "polygon",
+   "points": [
+    [
+     937,
+     362
+    ],
+    [
+     934,
+     314
+    ],
+    [
+     971,
+     309
+    ],
+    [
+     976,
+     356
+    ]
+   ],
+   "fiabilite": "verifiee",
+   "source": "XML PKLot officiel"
+  },
+  {
+   "id": "P059",
+   "type": "polygon",
+   "points": [
+    [
+     565,
+     364
+    ],
+    [
+     573,
+     310
+    ],
+    [
+     604,
+     311
+    ],
+    [
+     604,
+     363
+    ]
+   ],
+   "fiabilite": "verifiee",
+   "source": "XML PKLot officiel"
+  },
+  {
+   "id": "P060",
+   "type": "polygon",
+   "points": [
+    [
+     606,
+     362
+    ],
+    [
+     612,
+     310
+    ],
+    [
+     648,
+     312
+    ],
+    [
+     644,
+     364
+    ]
+   ],
+   "fiabilite": "verifiee",
+   "source": "XML PKLot officiel"
+  },
+  {
+   "id": "P061",
+   "type": "polygon",
+   "points": [
+    [
+     725,
+     359
+    ],
+    [
+     728,
+     311
+    ],
+    [
+     766,
+     315
+    ],
+    [
+     764,
+     362
+    ]
+   ],
+   "fiabilite": "verifiee",
+   "source": "XML PKLot officiel"
+  },
+  {
+   "id": "P062",
+   "type": "polygon",
+   "points": [
+    [
+     768,
+     362
+    ],
+    [
+     767,
+     313
+    ],
+    [
+     804,
+     310
+    ],
+    [
+     802,
+     360
+    ]
+   ],
+   "fiabilite": "verifiee",
+   "source": "XML PKLot officiel"
+  },
+  {
+   "id": "P063",
+   "type": "polygon",
+   "points": [
+    [
+     854,
+     362
+    ],
+    [
+     851,
+     311
+    ],
+    [
+     888,
+     312
+    ],
+    [
+     891,
+     356
+    ]
+   ],
+   "fiabilite": "verifiee",
+   "source": "XML PKLot officiel"
+  },
+  {
+   "id": "P064",
+   "type": "polygon",
+   "points": [
+    [
+     1023,
+     360
+    ],
+    [
+     1017,
+     312
+    ],
+    [
+     1056,
+     311
+    ],
+    [
+     1062,
+     357
+    ]
+   ],
+   "fiabilite": "verifiee",
+   "source": "XML PKLot officiel"
+  },
+  {
+   "id": "P065",
+   "type": "polygon",
+   "points": [
+    [
+     643,
+     363
+    ],
+    [
+     650,
+     315
+    ],
+    [
+     685,
+     312
+    ],
+    [
+     685,
+     361
+    ]
+   ],
+   "fiabilite": "verifiee",
+   "source": "XML PKLot officiel"
+  },
+  {
+   "id": "P066",
+   "type": "polygon",
+   "points": [
+    [
+     895,
+     359
+    ],
+    [
+     888,
+     314
+    ],
+    [
+     929,
+     311
+    ],
+    [
+     934,
+     356
+    ]
+   ],
+   "fiabilite": "verifiee",
+   "source": "XML PKLot officiel"
+  },
+  {
+   "id": "P067",
+   "type": "polygon",
+   "points": [
+    [
+     127,
+     470
+    ],
+    [
+     150,
+     413
+    ],
+    [
+     185,
+     416
+    ],
+    [
+     167,
+     473
+    ]
+   ],
+   "fiabilite": "verifiee",
+   "source": "XML PKLot officiel"
+  },
+  {
+   "id": "P068",
+   "type": "polygon",
+   "points": [
+    [
+     254,
+     472
+    ],
+    [
+     266,
+     416
+    ],
+    [
+     307,
+     416
+    ],
+    [
+     295,
+     470
+    ]
+   ],
+   "fiabilite": "verifiee",
+   "source": "XML PKLot officiel"
+  },
+  {
+   "id": "P069",
+   "type": "polygon",
+   "points": [
+    [
+     405,
+     472
+    ],
+    [
+     408,
+     420
+    ],
+    [
+     457,
+     416
+    ],
+    [
+     447,
+     471
+    ]
+   ],
+   "fiabilite": "verifiee",
+   "source": "XML PKLot officiel"
+  },
+  {
+   "id": "P070",
+   "type": "polygon",
+   "points": [
+    [
+     446,
+     471
+    ],
+    [
+     458,
+     416
+    ],
+    [
+     508,
+     418
+    ],
+    [
+     490,
+     477
+    ]
+   ],
+   "fiabilite": "verifiee",
+   "source": "XML PKLot officiel"
+  },
+  {
+   "id": "P071",
+   "type": "polygon",
+   "points": [
+    [
+     1102,
+     475
+    ],
+    [
+     1089,
+     426
+    ],
+    [
+     1128,
+     416
+    ],
+    [
+     1151,
+     479
+    ]
+   ],
+   "fiabilite": "verifiee",
+   "source": "XML PKLot officiel"
+  },
+  {
+   "id": "P072",
+   "type": "polygon",
+   "points": [
+    [
+     165,
+     473
+    ],
+    [
+     184,
+     417
+    ],
+    [
+     223,
+     417
+    ],
+    [
+     211,
+     469
+    ]
+   ],
+   "fiabilite": "verifiee",
+   "source": "XML PKLot officiel"
+  },
+  {
+   "id": "P073",
+   "type": "polygon",
+   "points": [
+    [
+     211,
+     474
+    ],
+    [
+     222,
+     418
+    ],
+    [
+     268,
+     417
+    ],
+    [
+     253,
+     473
+    ]
+   ],
+   "fiabilite": "verifiee",
+   "source": "XML PKLot officiel"
+  },
+  {
+   "id": "P074",
+   "type": "polygon",
+   "points": [
+    [
+     721,
+     479
+    ],
+    [
+     718,
+     418
+    ],
+    [
+     761,
+     417
+    ],
+    [
+     764,
+     472
+    ]
+   ],
+   "fiabilite": "verifiee",
+   "source": "XML PKLot officiel"
+  },
+  {
+   "id": "P075",
+   "type": "polygon",
+   "points": [
+    [
+     764,
+     475
+    ],
+    [
+     763,
+     422
+    ],
+    [
+     809,
+     417
+    ],
+    [
+     809,
+     476
+    ]
+   ],
+   "fiabilite": "verifiee",
+   "source": "XML PKLot officiel"
+  },
+  {
+   "id": "P076",
+   "type": "polygon",
+   "points": [
+    [
+     1056,
+     476
+    ],
+    [
+     1045,
+     422
+    ],
+    [
+     1080,
+     417
+    ],
+    [
+     1098,
+     481
+    ]
+   ],
+   "fiabilite": "verifiee",
+   "source": "XML PKLot officiel"
+  },
+  {
+   "id": "P077",
+   "type": "polygon",
+   "points": [
+    [
+     492,
+     472
+    ],
+    [
+     509,
+     418
+    ],
+    [
+     545,
+     418
+    ],
+    [
+     535,
+     475
+    ]
+   ],
+   "fiabilite": "verifiee",
+   "source": "XML PKLot officiel"
+  },
+  {
+   "id": "P078",
+   "type": "polygon",
+   "points": [
+    [
+     580,
+     477
+    ],
+    [
+     584,
+     422
+    ],
+    [
+     626,
+     419
+    ],
+    [
+     625,
+     476
+    ]
+   ],
+   "fiabilite": "verifiee",
+   "source": "XML PKLot officiel"
+  },
+  {
+   "id": "P079",
+   "type": "polygon",
+   "points": [
+    [
+     625,
+     481
+    ],
+    [
+     631,
+     425
+    ],
+    [
+     672,
+     418
+    ],
+    [
+     667,
+     471
+    ]
+   ],
+   "fiabilite": "verifiee",
+   "source": "XML PKLot officiel"
+  },
+  {
+   "id": "P080",
+   "type": "polygon",
+   "points": [
+    [
+     956,
+     476
+    ],
+    [
+     952,
+     423
+    ],
+    [
+     990,
+     418
+    ],
+    [
+     1004,
+     482
+    ]
+   ],
+   "fiabilite": "verifiee",
+   "source": "XML PKLot officiel"
+  },
+  {
+   "id": "P081",
+   "type": "polygon",
+   "points": [
+    [
+     362,
+     471
+    ],
+    [
+     371,
+     420
+    ],
+    [
+     412,
+     420
+    ],
+    [
+     400,
+     471
+    ]
+   ],
+   "fiabilite": "verifiee",
+   "source": "XML PKLot officiel"
+  },
+  {
+   "id": "P082",
+   "type": "polygon",
+   "points": [
+    [
+     535,
+     478
+    ],
+    [
+     542,
+     420
+    ],
+    [
+     588,
+     420
+    ],
+    [
+     578,
+     472
+    ]
+   ],
+   "fiabilite": "verifiee",
+   "source": "XML PKLot officiel"
+  },
+  {
+   "id": "P083",
+   "type": "polygon",
+   "points": [
+    [
+     669,
+     475
+    ],
+    [
+     674,
+     419
+    ],
+    [
+     717,
+     421
+    ],
+    [
+     716,
+     470
+    ]
+   ],
+   "fiabilite": "verifiee",
+   "source": "XML PKLot officiel"
+  },
+  {
+   "id": "P084",
+   "type": "polygon",
+   "points": [
+    [
+     1009,
+     485
+    ],
+    [
+     997,
+     420
+    ],
+    [
+     1037,
+     419
+    ],
+    [
+     1054,
+     480
+    ]
+   ],
+   "fiabilite": "verifiee",
+   "source": "XML PKLot officiel"
+  },
+  {
+   "id": "P085",
+   "type": "polygon",
+   "points": [
+    [
+     295,
+     474
+    ],
+    [
+     306,
+     424
+    ],
+    [
+     349,
+     421
+    ],
+    [
+     327,
+     475
+    ]
+   ],
+   "fiabilite": "verifiee",
+   "source": "XML PKLot officiel"
+  },
+  {
+   "id": "P086",
+   "type": "polygon",
+   "points": [
+    [
+     811,
+     477
+    ],
+    [
+     811,
+     423
+    ],
+    [
+     853,
+     421
+    ],
+    [
+     858,
+     480
+    ]
+   ],
+   "fiabilite": "verifiee",
+   "source": "XML PKLot officiel"
+  },
+  {
+   "id": "P087",
+   "type": "polygon",
+   "points": [
+    [
+     909,
+     480
+    ],
+    [
+     903,
+     425
+    ],
+    [
+     946,
+     421
+    ],
+    [
+     957,
+     479
+    ]
+   ],
+   "fiabilite": "verifiee",
+   "source": "XML PKLot officiel"
+  },
+  {
+   "id": "P088",
+   "type": "polygon",
+   "points": [
+    [
+     863,
+     482
+    ],
+    [
+     856,
+     423
+    ],
+    [
+     899,
+     422
+    ],
+    [
+     909,
+     480
+    ]
+   ],
+   "fiabilite": "verifiee",
+   "source": "XML PKLot officiel"
+  },
+  {
+   "id": "P089",
+   "type": "polygon",
+   "points": [
+    [
+     246,
+     555
+    ],
+    [
+     260,
+     497
+    ],
+    [
+     315,
+     501
+    ],
+    [
+     298,
+     564
+    ]
+   ],
+   "fiabilite": "verifiee",
+   "source": "XML PKLot officiel"
+  },
+  {
+   "id": "P090",
+   "type": "polygon",
+   "points": [
+    [
+     295,
+     560
+    ],
+    [
+     311,
+     503
+    ],
+    [
+     363,
+     499
+    ],
+    [
+     352,
+     562
+    ]
+   ],
+   "fiabilite": "verifiee",
+   "source": "XML PKLot officiel"
+  },
+  {
+   "id": "P091",
+   "type": "polygon",
+   "points": [
+    [
+     87,
+     558
+    ],
+    [
+     109,
+     500
+    ],
+    [
+     158,
+     502
+    ],
+    [
+     141,
+     561
+    ]
+   ],
+   "fiabilite": "verifiee",
+   "source": "XML PKLot officiel"
+  },
+  {
+   "id": "P092",
+   "type": "polygon",
+   "points": [
+    [
+     188,
+     564
+    ],
+    [
+     207,
+     500
+    ],
+    [
+     264,
+     501
+    ],
+    [
+     242,
+     558
+    ]
+   ],
+   "fiabilite": "verifiee",
+   "source": "XML PKLot officiel"
+  },
+  {
+   "id": "P093",
+   "type": "polygon",
+   "points": [
+    [
+     351,
+     558
+    ],
+    [
+     362,
+     503
+    ],
+    [
+     418,
+     501
+    ],
+    [
+     406,
+     558
+    ]
+   ],
+   "fiabilite": "verifiee",
+   "source": "XML PKLot officiel"
+  },
+  {
+   "id": "P094",
+   "type": "polygon",
+   "points": [
+    [
+     42,
+     555
+    ],
+    [
+     71,
+     501
+    ],
+    [
+     110,
+     506
+    ],
+    [
+     83,
+     555
+    ]
+   ],
+   "fiabilite": "verifiee",
+   "source": "XML PKLot officiel"
+  },
+  {
+   "id": "P095",
+   "type": "polygon",
+   "points": [
+    [
+     141,
+     559
+    ],
+    [
+     162,
+     501
+    ],
+    [
+     211,
+     501
+    ],
+    [
+     192,
+     563
+    ]
+   ],
+   "fiabilite": "verifiee",
+   "source": "XML PKLot officiel"
+  },
+  {
+   "id": "P096",
+   "type": "polygon",
+   "points": [
+    [
+     408,
+     558
+    ],
+    [
+     419,
+     509
+    ],
+    [
+     475,
+     504
+    ],
+    [
+     460,
+     561
+    ]
+   ],
+   "fiabilite": "verifiee",
+   "source": "XML PKLot officiel"
+  },
+  {
+   "id": "P097",
+   "type": "polygon",
+   "points": [
+    [
+     518,
+     563
+    ],
+    [
+     526,
+     504
+    ],
+    [
+     581,
+     506
+    ],
+    [
+     574,
+     561
+    ]
+   ],
+   "fiabilite": "verifiee",
+   "source": "XML PKLot officiel"
+  },
+  {
+   "id": "P098",
+   "type": "polygon",
+   "points": [
+    [
+     576,
+     566
+    ],
+    [
+     581,
+     505
+    ],
+    [
+     629,
+     506
+    ],
+    [
+     624,
+     567
+    ]
+   ],
+   "fiabilite": "verifiee",
+   "source": "XML PKLot officiel"
+  },
+  {
+   "id": "P099",
+   "type": "polygon",
+   "points": [
+    [
+     461,
+     567
+    ],
+    [
+     473,
+     510
+    ],
+    [
+     527,
+     507
+    ],
+    [
+     517,
+     563
+    ]
+   ],
+   "fiabilite": "verifiee",
+   "source": "XML PKLot officiel"
+  },
+  {
+   "id": "P100",
+   "type": "polygon",
+   "points": [
+    [
+     624,
+     569
+    ],
+    [
+     629,
+     509
+    ],
+    [
+     683,
+     507
+    ],
+    [
+     679,
+     570
+    ]
+   ],
+   "fiabilite": "verifiee",
+   "source": "XML PKLot officiel"
+  },
+  {
+   "id": "P101",
+   "type": "polygon",
+   "points": [
+    [
+     188,
+     44
+    ],
+    [
+     218,
+     44
+    ],
+    [
+     202,
+     61
+    ],
+    [
+     172,
+     62
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P102",
+   "type": "polygon",
+   "points": [
+    [
+     218,
+     44
+    ],
+    [
+     238,
+     43
+    ],
+    [
+     224,
+     60
+    ],
+    [
+     202,
+     61
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P103",
+   "type": "polygon",
+   "points": [
+    [
+     238,
+     43
+    ],
+    [
+     262,
+     42
+    ],
+    [
+     248,
+     60
+    ],
+    [
+     224,
+     60
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P104",
+   "type": "polygon",
+   "points": [
+    [
+     262,
+     42
+    ],
+    [
+     286,
+     42
+    ],
+    [
+     272,
+     58
+    ],
+    [
+     248,
+     60
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P105",
+   "type": "polygon",
+   "points": [
+    [
+     286,
+     42
+    ],
+    [
+     320,
+     40
+    ],
+    [
+     308,
+     57
+    ],
+    [
+     272,
+     58
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P106",
+   "type": "polygon",
+   "points": [
+    [
+     320,
+     40
+    ],
+    [
+     346,
+     39
+    ],
+    [
+     334,
+     56
+    ],
+    [
+     308,
+     57
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P107",
+   "type": "polygon",
+   "points": [
+    [
+     346,
+     39
+    ],
+    [
+     370,
+     38
+    ],
+    [
+     358,
+     55
+    ],
+    [
+     334,
+     56
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P108",
+   "type": "polygon",
+   "points": [
+    [
+     370,
+     38
+    ],
+    [
+     394,
+     37
+    ],
+    [
+     384,
+     55
+    ],
+    [
+     358,
+     55
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P109",
+   "type": "polygon",
+   "points": [
+    [
+     394,
+     37
+    ],
+    [
+     418,
+     37
+    ],
+    [
+     408,
+     54
+    ],
+    [
+     384,
+     55
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P110",
+   "type": "polygon",
+   "points": [
+    [
+     418,
+     37
+    ],
+    [
+     444,
+     36
+    ],
+    [
+     436,
+     53
+    ],
+    [
+     408,
+     54
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P111",
+   "type": "polygon",
+   "points": [
+    [
+     444,
+     36
+    ],
+    [
+     472,
+     35
+    ],
+    [
+     464,
+     52
+    ],
+    [
+     436,
+     53
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P112",
+   "type": "polygon",
+   "points": [
+    [
+     490,
+     36
+    ],
+    [
+     530,
+     35
+    ],
+    [
+     522,
+     52
+    ],
+    [
+     482,
+     53
+    ]
+   ],
+   "fiabilite": "non_fiable",
+   "source": "candidate corrigée automatiquement",
+   "motif": "chevauche une autre candidate (IoU 0.26)"
+  },
+  {
+   "id": "P113",
+   "type": "polygon",
+   "points": [
+    [
+     503,
+     29
+    ],
+    [
+     521,
+     29
+    ],
+    [
+     515,
+     45
+    ],
+    [
+     495,
+     46
+    ]
+   ],
+   "fiabilite": "non_fiable",
+   "source": "candidate corrigée automatiquement",
+   "motif": "chevauche une autre candidate (IoU 0.26)"
+  },
+  {
+   "id": "P114",
+   "type": "polygon",
+   "points": [
+    [
+     578,
+     32
+    ],
+    [
+     616,
+     30
+    ],
+    [
+     612,
+     47
+    ],
+    [
+     572,
+     48
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P115",
+   "type": "polygon",
+   "points": [
+    [
+     616,
+     30
+    ],
+    [
+     650,
+     29
+    ],
+    [
+     646,
+     46
+    ],
+    [
+     612,
+     47
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P116",
+   "type": "polygon",
+   "points": [
+    [
+     650,
+     29
+    ],
+    [
+     668,
+     29
+    ],
+    [
+     664,
+     45
+    ],
+    [
+     646,
+     46
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P117",
+   "type": "polygon",
+   "points": [
+    [
+     668,
+     29
+    ],
+    [
+     696,
+     28
+    ],
+    [
+     694,
+     44
+    ],
+    [
+     664,
+     45
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P118",
+   "type": "polygon",
+   "points": [
+    [
+     696,
+     28
+    ],
+    [
+     722,
+     27
+    ],
+    [
+     720,
+     44
+    ],
+    [
+     694,
+     44
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P119",
+   "type": "polygon",
+   "points": [
+    [
+     722,
+     27
+    ],
+    [
+     748,
+     26
+    ],
+    [
+     748,
+     43
+    ],
+    [
+     720,
+     44
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P120",
+   "type": "polygon",
+   "points": [
+    [
+     748,
+     26
+    ],
+    [
+     776,
+     26
+    ],
+    [
+     776,
+     42
+    ],
+    [
+     748,
+     43
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P121",
+   "type": "polygon",
+   "points": [
+    [
+     776,
+     26
+    ],
+    [
+     802,
+     25
+    ],
+    [
+     802,
+     40
+    ],
+    [
+     776,
+     42
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P122",
+   "type": "polygon",
+   "points": [
+    [
+     802,
+     25
+    ],
+    [
+     830,
+     24
+    ],
+    [
+     830,
+     39
+    ],
+    [
+     802,
+     40
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P123",
+   "type": "polygon",
+   "points": [
+    [
+     830,
+     24
+    ],
+    [
+     858,
+     22
+    ],
+    [
+     860,
+     38
+    ],
+    [
+     830,
+     39
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P124",
+   "type": "polygon",
+   "points": [
+    [
+     858,
+     22
+    ],
+    [
+     886,
+     22
+    ],
+    [
+     888,
+     38
+    ],
+    [
+     860,
+     38
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P125",
+   "type": "polygon",
+   "points": [
+    [
+     886,
+     22
+    ],
+    [
+     912,
+     21
+    ],
+    [
+     916,
+     37
+    ],
+    [
+     888,
+     38
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P126",
+   "type": "polygon",
+   "points": [
+    [
+     912,
+     21
+    ],
+    [
+     942,
+     20
+    ],
+    [
+     946,
+     36
+    ],
+    [
+     916,
+     37
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P127",
+   "type": "polygon",
+   "points": [
+    [
+     942,
+     20
+    ],
+    [
+     970,
+     19
+    ],
+    [
+     976,
+     35
+    ],
+    [
+     946,
+     36
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P128",
+   "type": "polygon",
+   "points": [
+    [
+     970,
+     19
+    ],
+    [
+     1000,
+     18
+    ],
+    [
+     1004,
+     34
+    ],
+    [
+     976,
+     35
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P129",
+   "type": "polygon",
+   "points": [
+    [
+     1000,
+     18
+    ],
+    [
+     1030,
+     17
+    ],
+    [
+     1036,
+     33
+    ],
+    [
+     1004,
+     34
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P130",
+   "type": "polygon",
+   "points": [
+    [
+     1030,
+     17
+    ],
+    [
+     1058,
+     17
+    ],
+    [
+     1066,
+     32
+    ],
+    [
+     1036,
+     33
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P131",
+   "type": "polygon",
+   "points": [
+    [
+     1058,
+     17
+    ],
+    [
+     1084,
+     16
+    ],
+    [
+     1090,
+     32
+    ],
+    [
+     1066,
+     32
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P132",
+   "type": "polygon",
+   "points": [
+    [
+     1084,
+     16
+    ],
+    [
+     1110,
+     15
+    ],
+    [
+     1118,
+     30
+    ],
+    [
+     1090,
+     32
+    ]
+   ],
+   "fiabilite": "non_fiable",
+   "source": "candidate d'origine",
+   "motif": "cohérence temporelle insuffisante (0.410 < 0.810), aucune correction justifiée"
+  },
+  {
+   "id": "P133",
+   "type": "polygon",
+   "points": [
+    [
+     168,
+     86
+    ],
+    [
+     192,
+     84
+    ],
+    [
+     170,
+     109
+    ],
+    [
+     146,
+     109
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P134",
+   "type": "polygon",
+   "points": [
+    [
+     192,
+     84
+    ],
+    [
+     214,
+     84
+    ],
+    [
+     194,
+     108
+    ],
+    [
+     170,
+     109
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P135",
+   "type": "polygon",
+   "points": [
+    [
+     214,
+     84
+    ],
+    [
+     240,
+     83
+    ],
+    [
+     222,
+     107
+    ],
+    [
+     194,
+     108
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P136",
+   "type": "polygon",
+   "points": [
+    [
+     240,
+     83
+    ],
+    [
+     262,
+     83
+    ],
+    [
+     244,
+     107
+    ],
+    [
+     222,
+     107
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P137",
+   "type": "polygon",
+   "points": [
+    [
+     262,
+     83
+    ],
+    [
+     290,
+     82
+    ],
+    [
+     272,
+     106
+    ],
+    [
+     244,
+     107
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P138",
+   "type": "polygon",
+   "points": [
+    [
+     290,
+     82
+    ],
+    [
+     316,
+     81
+    ],
+    [
+     300,
+     106
+    ],
+    [
+     272,
+     106
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P139",
+   "type": "polygon",
+   "points": [
+    [
+     316,
+     81
+    ],
+    [
+     342,
+     81
+    ],
+    [
+     326,
+     105
+    ],
+    [
+     300,
+     106
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P140",
+   "type": "polygon",
+   "points": [
+    [
+     342,
+     81
+    ],
+    [
+     368,
+     80
+    ],
+    [
+     354,
+     104
+    ],
+    [
+     326,
+     105
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P141",
+   "type": "polygon",
+   "points": [
+    [
+     368,
+     80
+    ],
+    [
+     394,
+     80
+    ],
+    [
+     380,
+     104
+    ],
+    [
+     354,
+     104
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P142",
+   "type": "polygon",
+   "points": [
+    [
+     394,
+     80
+    ],
+    [
+     422,
+     79
+    ],
+    [
+     410,
+     102
+    ],
+    [
+     380,
+     104
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P143",
+   "type": "polygon",
+   "points": [
+    [
+     422,
+     79
+    ],
+    [
+     448,
+     78
+    ],
+    [
+     436,
+     101
+    ],
+    [
+     410,
+     102
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P144",
+   "type": "polygon",
+   "points": [
+    [
+     448,
+     78
+    ],
+    [
+     476,
+     78
+    ],
+    [
+     466,
+     101
+    ],
+    [
+     436,
+     101
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P145",
+   "type": "polygon",
+   "points": [
+    [
+     476,
+     78
+    ],
+    [
+     514,
+     76
+    ],
+    [
+     504,
+     100
+    ],
+    [
+     466,
+     101
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P146",
+   "type": "polygon",
+   "points": [
+    [
+     514,
+     76
+    ],
+    [
+     548,
+     75
+    ],
+    [
+     540,
+     99
+    ],
+    [
+     504,
+     100
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P147",
+   "type": "polygon",
+   "points": [
+    [
+     548,
+     75
+    ],
+    [
+     576,
+     74
+    ],
+    [
+     568,
+     98
+    ],
+    [
+     540,
+     99
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P148",
+   "type": "polygon",
+   "points": [
+    [
+     576,
+     74
+    ],
+    [
+     604,
+     74
+    ],
+    [
+     598,
+     97
+    ],
+    [
+     568,
+     98
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P149",
+   "type": "polygon",
+   "points": [
+    [
+     604,
+     74
+    ],
+    [
+     632,
+     73
+    ],
+    [
+     626,
+     97
+    ],
+    [
+     598,
+     97
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P150",
+   "type": "polygon",
+   "points": [
+    [
+     632,
+     73
+    ],
+    [
+     658,
+     72
+    ],
+    [
+     654,
+     96
+    ],
+    [
+     626,
+     97
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P151",
+   "type": "polygon",
+   "points": [
+    [
+     658,
+     72
+    ],
+    [
+     688,
+     72
+    ],
+    [
+     684,
+     94
+    ],
+    [
+     654,
+     96
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P152",
+   "type": "polygon",
+   "points": [
+    [
+     688,
+     72
+    ],
+    [
+     716,
+     71
+    ],
+    [
+     714,
+     93
+    ],
+    [
+     684,
+     94
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P153",
+   "type": "polygon",
+   "points": [
+    [
+     716,
+     71
+    ],
+    [
+     744,
+     70
+    ],
+    [
+     744,
+     93
+    ],
+    [
+     714,
+     93
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P154",
+   "type": "polygon",
+   "points": [
+    [
+     744,
+     70
+    ],
+    [
+     774,
+     70
+    ],
+    [
+     774,
+     92
+    ],
+    [
+     744,
+     93
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P155",
+   "type": "polygon",
+   "points": [
+    [
+     774,
+     70
+    ],
+    [
+     804,
+     69
+    ],
+    [
+     804,
+     91
+    ],
+    [
+     774,
+     92
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P156",
+   "type": "polygon",
+   "points": [
+    [
+     804,
+     69
+    ],
+    [
+     830,
+     68
+    ],
+    [
+     832,
+     91
+    ],
+    [
+     804,
+     91
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P157",
+   "type": "polygon",
+   "points": [
+    [
+     830,
+     68
+    ],
+    [
+     862,
+     68
+    ],
+    [
+     864,
+     90
+    ],
+    [
+     832,
+     91
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P158",
+   "type": "polygon",
+   "points": [
+    [
+     862,
+     68
+    ],
+    [
+     892,
+     66
+    ],
+    [
+     896,
+     89
+    ],
+    [
+     864,
+     90
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P159",
+   "type": "polygon",
+   "points": [
+    [
+     892,
+     66
+    ],
+    [
+     922,
+     65
+    ],
+    [
+     926,
+     88
+    ],
+    [
+     896,
+     89
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P160",
+   "type": "polygon",
+   "points": [
+    [
+     922,
+     65
+    ],
+    [
+     952,
+     65
+    ],
+    [
+     958,
+     88
+    ],
+    [
+     926,
+     88
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P161",
+   "type": "polygon",
+   "points": [
+    [
+     952,
+     65
+    ],
+    [
+     984,
+     64
+    ],
+    [
+     990,
+     87
+    ],
+    [
+     958,
+     88
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P162",
+   "type": "polygon",
+   "points": [
+    [
+     984,
+     64
+    ],
+    [
+     1008,
+     63
+    ],
+    [
+     1016,
+     86
+    ],
+    [
+     990,
+     87
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P163",
+   "type": "polygon",
+   "points": [
+    [
+     140,
+     116
+    ],
+    [
+     164,
+     116
+    ],
+    [
+     148,
+     135
+    ],
+    [
+     122,
+     136
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P164",
+   "type": "polygon",
+   "points": [
+    [
+     164,
+     116
+    ],
+    [
+     188,
+     115
+    ],
+    [
+     172,
+     135
+    ],
+    [
+     148,
+     135
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P165",
+   "type": "polygon",
+   "points": [
+    [
+     188,
+     115
+    ],
+    [
+     216,
+     115
+    ],
+    [
+     200,
+     134
+    ],
+    [
+     172,
+     135
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P166",
+   "type": "polygon",
+   "points": [
+    [
+     216,
+     115
+    ],
+    [
+     242,
+     114
+    ],
+    [
+     228,
+     133
+    ],
+    [
+     200,
+     134
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P167",
+   "type": "polygon",
+   "points": [
+    [
+     242,
+     114
+    ],
+    [
+     266,
+     114
+    ],
+    [
+     252,
+     133
+    ],
+    [
+     228,
+     133
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P168",
+   "type": "polygon",
+   "points": [
+    [
+     266,
+     114
+    ],
+    [
+     294,
+     112
+    ],
+    [
+     282,
+     132
+    ],
+    [
+     252,
+     133
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P169",
+   "type": "polygon",
+   "points": [
+    [
+     294,
+     112
+    ],
+    [
+     320,
+     112
+    ],
+    [
+     308,
+     132
+    ],
+    [
+     282,
+     132
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P170",
+   "type": "polygon",
+   "points": [
+    [
+     320,
+     112
+    ],
+    [
+     348,
+     111
+    ],
+    [
+     338,
+     130
+    ],
+    [
+     308,
+     132
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P171",
+   "type": "polygon",
+   "points": [
+    [
+     348,
+     111
+    ],
+    [
+     376,
+     110
+    ],
+    [
+     366,
+     130
+    ],
+    [
+     338,
+     130
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P172",
+   "type": "polygon",
+   "points": [
+    [
+     376,
+     110
+    ],
+    [
+     406,
+     110
+    ],
+    [
+     394,
+     129
+    ],
+    [
+     366,
+     130
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P173",
+   "type": "polygon",
+   "points": [
+    [
+     406,
+     110
+    ],
+    [
+     434,
+     109
+    ],
+    [
+     424,
+     128
+    ],
+    [
+     394,
+     129
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P174",
+   "type": "polygon",
+   "points": [
+    [
+     434,
+     109
+    ],
+    [
+     462,
+     109
+    ],
+    [
+     452,
+     128
+    ],
+    [
+     424,
+     128
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P175",
+   "type": "polygon",
+   "points": [
+    [
+     462,
+     109
+    ],
+    [
+     502,
+     108
+    ],
+    [
+     494,
+     127
+    ],
+    [
+     452,
+     128
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P176",
+   "type": "polygon",
+   "points": [
+    [
+     502,
+     108
+    ],
+    [
+     538,
+     107
+    ],
+    [
+     530,
+     126
+    ],
+    [
+     494,
+     127
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P177",
+   "type": "polygon",
+   "points": [
+    [
+     538,
+     107
+    ],
+    [
+     566,
+     106
+    ],
+    [
+     562,
+     126
+    ],
+    [
+     530,
+     126
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P178",
+   "type": "polygon",
+   "points": [
+    [
+     566,
+     106
+    ],
+    [
+     594,
+     106
+    ],
+    [
+     590,
+     125
+    ],
+    [
+     562,
+     126
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P179",
+   "type": "polygon",
+   "points": [
+    [
+     594,
+     106
+    ],
+    [
+     622,
+     105
+    ],
+    [
+     618,
+     124
+    ],
+    [
+     590,
+     125
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P180",
+   "type": "polygon",
+   "points": [
+    [
+     622,
+     105
+    ],
+    [
+     652,
+     105
+    ],
+    [
+     648,
+     124
+    ],
+    [
+     618,
+     124
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P181",
+   "type": "polygon",
+   "points": [
+    [
+     652,
+     105
+    ],
+    [
+     684,
+     104
+    ],
+    [
+     682,
+     123
+    ],
+    [
+     648,
+     124
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P182",
+   "type": "polygon",
+   "points": [
+    [
+     684,
+     104
+    ],
+    [
+     714,
+     102
+    ],
+    [
+     712,
+     123
+    ],
+    [
+     682,
+     123
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P183",
+   "type": "polygon",
+   "points": [
+    [
+     714,
+     102
+    ],
+    [
+     742,
+     102
+    ],
+    [
+     742,
+     122
+    ],
+    [
+     712,
+     123
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P184",
+   "type": "polygon",
+   "points": [
+    [
+     742,
+     102
+    ],
+    [
+     772,
+     101
+    ],
+    [
+     772,
+     120
+    ],
+    [
+     742,
+     122
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P185",
+   "type": "polygon",
+   "points": [
+    [
+     772,
+     101
+    ],
+    [
+     804,
+     101
+    ],
+    [
+     804,
+     120
+    ],
+    [
+     772,
+     120
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P186",
+   "type": "polygon",
+   "points": [
+    [
+     804,
+     101
+    ],
+    [
+     832,
+     100
+    ],
+    [
+     834,
+     119
+    ],
+    [
+     804,
+     120
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P187",
+   "type": "polygon",
+   "points": [
+    [
+     832,
+     100
+    ],
+    [
+     866,
+     99
+    ],
+    [
+     868,
+     118
+    ],
+    [
+     834,
+     119
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P188",
+   "type": "polygon",
+   "points": [
+    [
+     866,
+     99
+    ],
+    [
+     898,
+     99
+    ],
+    [
+     900,
+     118
+    ],
+    [
+     868,
+     118
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P189",
+   "type": "polygon",
+   "points": [
+    [
+     898,
+     99
+    ],
+    [
+     928,
+     98
+    ],
+    [
+     932,
+     117
+    ],
+    [
+     900,
+     118
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P190",
+   "type": "polygon",
+   "points": [
+    [
+     928,
+     98
+    ],
+    [
+     960,
+     97
+    ],
+    [
+     964,
+     116
+    ],
+    [
+     932,
+     117
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P191",
+   "type": "polygon",
+   "points": [
+    [
+     960,
+     97
+    ],
+    [
+     992,
+     97
+    ],
+    [
+     998,
+     116
+    ],
+    [
+     964,
+     116
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P192",
+   "type": "polygon",
+   "points": [
+    [
+     992,
+     97
+    ],
+    [
+     1028,
+     96
+    ],
+    [
+     1034,
+     115
+    ],
+    [
+     998,
+     116
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P193",
+   "type": "polygon",
+   "points": [
+    [
+     81,
+     179
+    ],
+    [
+     101,
+     179
+    ],
+    [
+     83,
+     198
+    ],
+    [
+     63,
+     200
+    ]
+   ],
+   "fiabilite": "non_fiable",
+   "source": "candidate corrigée automatiquement",
+   "motif": "chevauche une autre candidate (IoU 0.38)"
+  },
+  {
+   "id": "P194",
+   "type": "polygon",
+   "points": [
+    [
+     88,
+     173
+    ],
+    [
+     114,
+     172
+    ],
+    [
+     98,
+     192
+    ],
+    [
+     70,
+     192
+    ]
+   ],
+   "fiabilite": "non_fiable",
+   "source": "candidate d'origine",
+   "motif": "chevauche une autre candidate (IoU 0.38)"
+  },
+  {
+   "id": "P195",
+   "type": "polygon",
+   "points": [
+    [
+     114,
+     172
+    ],
+    [
+     142,
+     172
+    ],
+    [
+     124,
+     192
+    ],
+    [
+     98,
+     192
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P196",
+   "type": "polygon",
+   "points": [
+    [
+     142,
+     172
+    ],
+    [
+     170,
+     171
+    ],
+    [
+     154,
+     192
+    ],
+    [
+     124,
+     192
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P197",
+   "type": "polygon",
+   "points": [
+    [
+     170,
+     171
+    ],
+    [
+     196,
+     171
+    ],
+    [
+     180,
+     191
+    ],
+    [
+     154,
+     192
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P198",
+   "type": "polygon",
+   "points": [
+    [
+     196,
+     171
+    ],
+    [
+     224,
+     171
+    ],
+    [
+     210,
+     191
+    ],
+    [
+     180,
+     191
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P199",
+   "type": "polygon",
+   "points": [
+    [
+     224,
+     171
+    ],
+    [
+     252,
+     170
+    ],
+    [
+     238,
+     191
+    ],
+    [
+     210,
+     191
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P200",
+   "type": "polygon",
+   "points": [
+    [
+     252,
+     170
+    ],
+    [
+     282,
+     170
+    ],
+    [
+     268,
+     190
+    ],
+    [
+     238,
+     191
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P201",
+   "type": "polygon",
+   "points": [
+    [
+     282,
+     170
+    ],
+    [
+     312,
+     169
+    ],
+    [
+     300,
+     190
+    ],
+    [
+     268,
+     190
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P202",
+   "type": "polygon",
+   "points": [
+    [
+     312,
+     169
+    ],
+    [
+     342,
+     169
+    ],
+    [
+     330,
+     190
+    ],
+    [
+     300,
+     190
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P203",
+   "type": "polygon",
+   "points": [
+    [
+     342,
+     169
+    ],
+    [
+     372,
+     168
+    ],
+    [
+     360,
+     189
+    ],
+    [
+     330,
+     190
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P204",
+   "type": "polygon",
+   "points": [
+    [
+     372,
+     168
+    ],
+    [
+     404,
+     168
+    ],
+    [
+     394,
+     189
+    ],
+    [
+     360,
+     189
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P205",
+   "type": "polygon",
+   "points": [
+    [
+     404,
+     168
+    ],
+    [
+     434,
+     166
+    ],
+    [
+     424,
+     188
+    ],
+    [
+     394,
+     189
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P206",
+   "type": "polygon",
+   "points": [
+    [
+     434,
+     166
+    ],
+    [
+     454,
+     166
+    ],
+    [
+     444,
+     188
+    ],
+    [
+     424,
+     188
+    ]
+   ],
+   "fiabilite": "non_fiable",
+   "source": "candidate d'origine",
+   "motif": "chevauche une autre candidate (IoU 0.43)"
+  },
+  {
+   "id": "P207",
+   "type": "polygon",
+   "points": [
+    [
+     438,
+     158
+    ],
+    [
+     460,
+     158
+    ],
+    [
+     452,
+     180
+    ],
+    [
+     428,
+     180
+    ]
+   ],
+   "fiabilite": "non_fiable",
+   "source": "candidate corrigée automatiquement",
+   "motif": "chevauche une autre candidate (IoU 0.43)"
+  },
+  {
+   "id": "P208",
+   "type": "polygon",
+   "points": [
+    [
+     476,
+     166
+    ],
+    [
+     516,
+     165
+    ],
+    [
+     508,
+     188
+    ],
+    [
+     468,
+     188
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P209",
+   "type": "polygon",
+   "points": [
+    [
+     516,
+     165
+    ],
+    [
+     548,
+     164
+    ],
+    [
+     540,
+     187
+    ],
+    [
+     508,
+     188
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P210",
+   "type": "polygon",
+   "points": [
+    [
+     548,
+     164
+    ],
+    [
+     580,
+     164
+    ],
+    [
+     574,
+     187
+    ],
+    [
+     540,
+     187
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P211",
+   "type": "polygon",
+   "points": [
+    [
+     580,
+     164
+    ],
+    [
+     608,
+     163
+    ],
+    [
+     604,
+     186
+    ],
+    [
+     574,
+     187
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P212",
+   "type": "polygon",
+   "points": [
+    [
+     608,
+     163
+    ],
+    [
+     640,
+     163
+    ],
+    [
+     636,
+     186
+    ],
+    [
+     604,
+     186
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P213",
+   "type": "polygon",
+   "points": [
+    [
+     640,
+     163
+    ],
+    [
+     674,
+     162
+    ],
+    [
+     670,
+     186
+    ],
+    [
+     636,
+     186
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P214",
+   "type": "polygon",
+   "points": [
+    [
+     674,
+     162
+    ],
+    [
+     706,
+     162
+    ],
+    [
+     704,
+     184
+    ],
+    [
+     670,
+     186
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P215",
+   "type": "polygon",
+   "points": [
+    [
+     706,
+     162
+    ],
+    [
+     738,
+     161
+    ],
+    [
+     738,
+     184
+    ],
+    [
+     704,
+     184
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P216",
+   "type": "polygon",
+   "points": [
+    [
+     738,
+     161
+    ],
+    [
+     770,
+     161
+    ],
+    [
+     770,
+     184
+    ],
+    [
+     738,
+     184
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P217",
+   "type": "polygon",
+   "points": [
+    [
+     770,
+     161
+    ],
+    [
+     804,
+     160
+    ],
+    [
+     804,
+     183
+    ],
+    [
+     770,
+     184
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P218",
+   "type": "polygon",
+   "points": [
+    [
+     804,
+     160
+    ],
+    [
+     836,
+     160
+    ],
+    [
+     838,
+     183
+    ],
+    [
+     804,
+     183
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P219",
+   "type": "polygon",
+   "points": [
+    [
+     836,
+     160
+    ],
+    [
+     870,
+     159
+    ],
+    [
+     872,
+     182
+    ],
+    [
+     838,
+     183
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P220",
+   "type": "polygon",
+   "points": [
+    [
+     870,
+     159
+    ],
+    [
+     906,
+     159
+    ],
+    [
+     910,
+     182
+    ],
+    [
+     872,
+     182
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P221",
+   "type": "polygon",
+   "points": [
+    [
+     906,
+     159
+    ],
+    [
+     940,
+     158
+    ],
+    [
+     946,
+     182
+    ],
+    [
+     910,
+     182
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P222",
+   "type": "polygon",
+   "points": [
+    [
+     940,
+     158
+    ],
+    [
+     974,
+     156
+    ],
+    [
+     980,
+     181
+    ],
+    [
+     946,
+     182
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P223",
+   "type": "polygon",
+   "points": [
+    [
+     974,
+     156
+    ],
+    [
+     1010,
+     156
+    ],
+    [
+     1018,
+     181
+    ],
+    [
+     980,
+     181
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P224",
+   "type": "polygon",
+   "points": [
+    [
+     1010,
+     156
+    ],
+    [
+     1036,
+     155
+    ],
+    [
+     1044,
+     181
+    ],
+    [
+     1018,
+     181
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P225",
+   "type": "polygon",
+   "points": [
+    [
+     74,
+     190
+    ],
+    [
+     104,
+     190
+    ],
+    [
+     60,
+     240
+    ],
+    [
+     30,
+     240
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P226",
+   "type": "polygon",
+   "points": [
+    [
+     104,
+     190
+    ],
+    [
+     130,
+     189
+    ],
+    [
+     90,
+     238
+    ],
+    [
+     60,
+     240
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P227",
+   "type": "polygon",
+   "points": [
+    [
+     130,
+     189
+    ],
+    [
+     158,
+     189
+    ],
+    [
+     120,
+     237
+    ],
+    [
+     90,
+     238
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P228",
+   "type": "polygon",
+   "points": [
+    [
+     158,
+     189
+    ],
+    [
+     186,
+     189
+    ],
+    [
+     150,
+     237
+    ],
+    [
+     120,
+     237
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P229",
+   "type": "polygon",
+   "points": [
+    [
+     186,
+     189
+    ],
+    [
+     216,
+     188
+    ],
+    [
+     182,
+     236
+    ],
+    [
+     150,
+     237
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P230",
+   "type": "polygon",
+   "points": [
+    [
+     216,
+     188
+    ],
+    [
+     242,
+     188
+    ],
+    [
+     210,
+     236
+    ],
+    [
+     182,
+     236
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P231",
+   "type": "polygon",
+   "points": [
+    [
+     242,
+     188
+    ],
+    [
+     274,
+     188
+    ],
+    [
+     244,
+     235
+    ],
+    [
+     210,
+     236
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P232",
+   "type": "polygon",
+   "points": [
+    [
+     274,
+     188
+    ],
+    [
+     304,
+     188
+    ],
+    [
+     276,
+     235
+    ],
+    [
+     244,
+     235
+    ]
+   ],
+   "fiabilite": "non_fiable",
+   "source": "candidate d'origine",
+   "motif": "chevauche une place vérifiée (IoU 0.14)"
+  },
+  {
+   "id": "P233",
+   "type": "polygon",
+   "points": [
+    [
+     60,
+     273
+    ],
+    [
+     92,
+     272
+    ],
+    [
+     60,
+     312
+    ],
+    [
+     28,
+     313
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P234",
+   "type": "polygon",
+   "points": [
+    [
+     92,
+     272
+    ],
+    [
+     124,
+     272
+    ],
+    [
+     94,
+     312
+    ],
+    [
+     60,
+     312
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P235",
+   "type": "polygon",
+   "points": [
+    [
+     124,
+     272
+    ],
+    [
+     156,
+     271
+    ],
+    [
+     126,
+     312
+    ],
+    [
+     94,
+     312
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P236",
+   "type": "polygon",
+   "points": [
+    [
+     156,
+     271
+    ],
+    [
+     186,
+     271
+    ],
+    [
+     160,
+     312
+    ],
+    [
+     126,
+     312
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P237",
+   "type": "polygon",
+   "points": [
+    [
+     186,
+     271
+    ],
+    [
+     218,
+     270
+    ],
+    [
+     192,
+     312
+    ],
+    [
+     160,
+     312
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P238",
+   "type": "polygon",
+   "points": [
+    [
+     218,
+     270
+    ],
+    [
+     252,
+     270
+    ],
+    [
+     228,
+     312
+    ],
+    [
+     192,
+     312
+    ]
+   ],
+   "fiabilite": "non_fiable",
+   "source": "candidate d'origine",
+   "motif": "chevauche une place vérifiée (IoU 0.12)"
+  },
+  {
+   "id": "P239",
+   "type": "polygon",
+   "points": [
+    [
+     1049,
+     258
+    ],
+    [
+     1087,
+     258
+    ],
+    [
+     1107,
+     310
+    ],
+    [
+     1065,
+     310
+    ]
+   ],
+   "fiabilite": "non_fiable",
+   "source": "candidate corrigée automatiquement",
+   "motif": "chevauche une place vérifiée (IoU 0.71)"
+  },
+  {
+   "id": "P240",
+   "type": "polygon",
+   "points": [
+    [
+     66,
+     305
+    ],
+    [
+     98,
+     305
+    ],
+    [
+     52,
+     367
+    ],
+    [
+     18,
+     367
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P241",
+   "type": "polygon",
+   "points": [
+    [
+     98,
+     305
+    ],
+    [
+     132,
+     305
+    ],
+    [
+     88,
+     366
+    ],
+    [
+     52,
+     367
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P242",
+   "type": "polygon",
+   "points": [
+    [
+     132,
+     305
+    ],
+    [
+     164,
+     305
+    ],
+    [
+     124,
+     366
+    ],
+    [
+     88,
+     366
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P243",
+   "type": "polygon",
+   "points": [
+    [
+     197,
+     301
+    ],
+    [
+     231,
+     301
+    ],
+    [
+     191,
+     362
+    ],
+    [
+     157,
+     362
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate corrigée automatiquement",
+   "motif": ""
+  },
+  {
+   "id": "P244",
+   "type": "polygon",
+   "points": [
+    [
+     198,
+     305
+    ],
+    [
+     232,
+     306
+    ],
+    [
+     196,
+     366
+    ],
+    [
+     158,
+     366
+    ]
+   ],
+   "fiabilite": "non_fiable",
+   "source": "candidate d'origine",
+   "motif": "chevauche une place vérifiée (IoU 0.10)"
+  },
+  {
+   "id": "P245",
+   "type": "polygon",
+   "points": [
+    [
+     1065,
+     310
+    ],
+    [
+     1099,
+     310
+    ],
+    [
+     1119,
+     360
+    ],
+    [
+     1081,
+     360
+    ]
+   ],
+   "fiabilite": "non_fiable",
+   "source": "candidate corrigée automatiquement",
+   "motif": "chevauche une place vérifiée (IoU 0.69)"
+  },
+  {
+   "id": "P246",
+   "type": "polygon",
+   "points": [
+    [
+     50,
+     416
+    ],
+    [
+     86,
+     417
+    ],
+    [
+     50,
+     471
+    ],
+    [
+     12,
+     471
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P247",
+   "type": "polygon",
+   "points": [
+    [
+     86,
+     417
+    ],
+    [
+     146,
+     417
+    ],
+    [
+     112,
+     471
+    ],
+    [
+     50,
+     471
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P248",
+   "type": "polygon",
+   "points": [
+    [
+     1101,
+     430
+    ],
+    [
+     1135,
+     430
+    ],
+    [
+     1159,
+     494
+    ],
+    [
+     1123,
+     494
+    ]
+   ],
+   "fiabilite": "non_fiable",
+   "source": "candidate corrigée automatiquement",
+   "motif": "chevauche une place vérifiée (IoU 0.49)"
+  },
+  {
+   "id": "P249",
+   "type": "polygon",
+   "points": [
+    [
+     682,
+     506
+    ],
+    [
+     736,
+     506
+    ],
+    [
+     732,
+     568
+    ],
+    [
+     678,
+     568
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P250",
+   "type": "polygon",
+   "points": [
+    [
+     738,
+     491
+    ],
+    [
+     794,
+     492
+    ],
+    [
+     794,
+     554
+    ],
+    [
+     734,
+     553
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate corrigée automatiquement",
+   "motif": ""
+  },
+  {
+   "id": "P251",
+   "type": "polygon",
+   "points": [
+    [
+     792,
+     507
+    ],
+    [
+     844,
+     508
+    ],
+    [
+     848,
+     570
+    ],
+    [
+     792,
+     569
+    ]
+   ],
+   "fiabilite": "non_fiable",
+   "source": "candidate d'origine",
+   "motif": "cohérence temporelle insuffisante (0.710 < 0.810), aucune correction justifiée"
+  },
+  {
+   "id": "P252",
+   "type": "polygon",
+   "points": [
+    [
+     844,
+     508
+    ],
+    [
+     904,
+     508
+    ],
+    [
+     910,
+     572
+    ],
+    [
+     848,
+     570
+    ]
+   ],
+   "fiabilite": "non_fiable",
+   "source": "candidate d'origine",
+   "motif": "cohérence temporelle insuffisante (0.707 < 0.810), aucune correction justifiée"
+  },
+  {
+   "id": "P253",
+   "type": "polygon",
+   "points": [
+    [
+     904,
+     508
+    ],
+    [
+     974,
+     510
+    ],
+    [
+     984,
+     573
+    ],
+    [
+     910,
+     572
+    ]
+   ],
+   "fiabilite": "non_fiable",
+   "source": "candidate d'origine",
+   "motif": "cohérence temporelle insuffisante (0.658 < 0.810), aucune correction justifiée"
+  },
+  {
+   "id": "P254",
+   "type": "polygon",
+   "points": [
+    [
+     974,
+     510
+    ],
+    [
+     1020,
+     510
+    ],
+    [
+     1034,
+     573
+    ],
+    [
+     984,
+     573
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P255",
+   "type": "polygon",
+   "points": [
+    [
+     1020,
+     510
+    ],
+    [
+     1080,
+     511
+    ],
+    [
+     1096,
+     574
+    ],
+    [
+     1034,
+     573
+    ]
+   ],
+   "fiabilite": "estimee",
+   "source": "candidate d'origine",
+   "motif": ""
+  },
+  {
+   "id": "P256",
+   "type": "polygon",
+   "points": [
+    [
+     1080,
+     511
+    ],
+    [
+     1118,
+     511
+    ],
+    [
+     1138,
+     575
+    ],
+    [
+     1096,
+     574
+    ]
+   ],
+   "fiabilite": "non_fiable",
+   "source": "candidate d'origine",
+   "motif": "cohérence temporelle insuffisante (0.802 < 0.810), aucune correction justifiée"
+  }
+ ]
+}

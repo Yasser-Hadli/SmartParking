@@ -1,0 +1,81 @@
+{
+ "description": "Jeu de démonstration V3 et scénario de soutenance.\n\n    python -m smartparking.demo_v3 construire --images-root <PUCPR>     # crée demo_images/v3/ (une fois)\n    python -m smartparking.demo_v3 scenario                             # analyse tout, écrit artifacts/demo_v3/\n\nChoix des images RÉELLES fixé par une règle (pas à vue, et avant tout essai du modèle) : dates Validation,\nimages complètes hors de toute sélection (jamais vues à l'entraînement ni pendant le choix de la variante) ;\npour chaque catégorie, première image chronologique d'une date pas encore utilisée. L'occupation XML\nP001–P100 ne sert qu'à ranger les images dans une catégorie.\nLes images DÉGRADÉES sont des transformations synthétiques, nommées comme telles, d'une image réelle.\nSource : PKLot (Almeida et al., 2015), licence CC BY 4.0.",
+ "images": [
+  {
+   "fichier": "01_presque_vide_2012-10-15_07_00_43.jpg",
+   "libelle": "Parking presque vide (matin) — 15/10/2012 07:00",
+   "type": "reelle",
+   "image_pklot": "2012-10-15_07_00_43",
+   "split": "valid (hors sélection)",
+   "meteo": "Sunny"
+  },
+  {
+   "fichier": "02_partiel_2012-09-20_12_04_29.jpg",
+   "libelle": "Parking partiellement occupé (midi) — 20/09/2012 12:04",
+   "type": "reelle",
+   "image_pklot": "2012-09-20_12_04_29",
+   "split": "valid (hors sélection)",
+   "meteo": "Sunny"
+  },
+  {
+   "fichier": "03_charge_2012-10-17_07_59_36.jpg",
+   "libelle": "Parking chargé — 17/10/2012 07:59",
+   "type": "reelle",
+   "image_pklot": "2012-10-17_07_59_36",
+   "split": "valid (hors sélection)",
+   "meteo": "Sunny"
+  },
+  {
+   "fichier": "04_pluie_2012-10-26_07_44_28.jpg",
+   "libelle": "Temps pluvieux — 26/10/2012 07:44",
+   "type": "reelle",
+   "image_pklot": "2012-10-26_07_44_28",
+   "split": "valid (hors sélection)",
+   "meteo": "Rainy"
+  },
+  {
+   "fichier": "05_soir_2012-10-28_18_02_18.jpg",
+   "libelle": "Fin de journée (lumière faible) — 28/10/2012 18:02",
+   "type": "reelle",
+   "image_pklot": "2012-10-28_18_02_18",
+   "split": "valid (hors sélection)",
+   "meteo": "Cloudy"
+  },
+  {
+   "fichier": "06_export_640x640.jpg",
+   "libelle": "Même scène, export carré 640×640 (résolution réduite)",
+   "type": "synthetique",
+   "source": "02_partiel_2012-09-20_12_04_29.jpg"
+  },
+  {
+   "fichier": "07_flou_synthetique.jpg",
+   "libelle": "Image floue (flou gaussien σ = 6, synthétique)",
+   "type": "synthetique",
+   "source": "02_partiel_2012-09-20_12_04_29.jpg"
+  },
+  {
+   "fichier": "08_sombre_synthetique.jpg",
+   "libelle": "Image très sombre (luminosité × 0,15, synthétique)",
+   "type": "synthetique",
+   "source": "02_partiel_2012-09-20_12_04_29.jpg"
+  },
+  {
+   "fichier": "09_camera_deplacee_synthetique.jpg",
+   "libelle": "Caméra déplacée (40 px, 25 px, 3°, synthétique)",
+   "type": "synthetique",
+   "source": "02_partiel_2012-09-20_12_04_29.jpg"
+  },
+  {
+   "fichier": "10_autre_vue_synthetique.jpg",
+   "libelle": "Autre vue (zoom ×2 sur une partie, synthétique)",
+   "type": "synthetique",
+   "source": "02_partiel_2012-09-20_12_04_29.jpg"
+  },
+  {
+   "fichier": "11_format_portrait_synthetique.jpg",
+   "libelle": "Format inattendu (recadrage vertical, synthétique)",
+   "type": "synthetique",
+   "source": "02_partiel_2012-09-20_12_04_29.jpg"
+  }
+ ]
+}
