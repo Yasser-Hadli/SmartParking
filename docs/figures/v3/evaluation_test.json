@@ -1,0 +1,1288 @@
+{
+ "protocole": "Évaluation finale UNIQUE sur le Test : V1, V2 et V3 sur les mêmes images, places et étiquettes.\n\nPROTOCOLE FIXÉ ET COMMITÉ AVANT TOUTE LECTURE D'UNE ANNOTATION TEST (ne pas modifier après les résultats)\n-----------------------------------------------------------------------------------------------------\nDonnées\n  - Images : TOUTES les images PKLot PUCPR originales (1280×720) dont la date (lue dans le NOM du fichier)\n    appartient aux 6 dates Test du manifeste (2012-09-18, 09-28, 10-27, 10-29, 11-09, 11-11), et qui ont\n    un XML. Aucune sélection, aucun tirage : pas de choix possible après coup.\n  - Places : P001–P100 (correspondance officielle annotations/v3/correspondance_p001_p100_xml.csv).\n  - Vérité : état XML officiel. Un état absent EXCLUT la place de cette image (jamais compté « libre »).\n\nSystèmes (gelés, appelés par leur propre code, sans aucun réglage)\n  - V1  : smartparking.demo_predict.classify_frame, configs/parking_auto.json, models/svm_pipeline.joblib.\n  - V2  : smartparking.pipeline_v2.classify_frame_v2, configs/parking_v2_ajuste.json (= places P001–P100 de\n          la « Version 2 » de l'application), models/v2/, seuil gelé.\n  - V3  : smartparking.pipeline_v3.analyse, configs/parking_v3_256.json, models/v3/.\n  - Analyse secondaire : V2 avec les boîtes de parking_auto.json (géométrie de son entraînement).\n  V1 et V2 travaillent en 640×640 (format de leurs données) : l'image 1280×720 est réduite par\n  cv2.resize(..., (640, 640), INTER_AREA). V3 travaille sur l'image 1280×720 d'origine.\n\nAnalyse principale (« classification », mêmes décisions pour tous)\n  Le contrôle de cadrage de chaque système est exécuté et son verdict enregistré ; s'il refuse l'image,\n  la prédiction est quand même calculée sur l'image non recalée (chemin « diagnostic » de chaque système),\n  pour que les trois systèmes soient comparés sur exactement les mêmes couples (image, place).\n  V3 « incertaine » : compté séparément et comme ERREUR dans la comparaison (choix conservateur).\nAnalyse secondaire (« système »)\n  Seules les images acceptées par le contrôle de cadrage du système ; taux d'acceptation ; et\n  intersection des images acceptées par les trois.\n\nStatistiques\n  - accuracy, précision / rappel / F1 (classe occupée), F1 classe libre, F1 macro, matrice [[VN, FP], [FN, VP]].\n  - IC 95 % par bootstrap groupé par DATE (B = 10 000, graine 20261225, percentiles), pour chaque\n    système et pour les différences appariées (V3 − V1, V3 − V2, V2 − V1). 6 dates : IC grossiers.\n  - McNemar exact bilatéral sur les décisions appariées (V3/V1, V3/V2, V2/V1). Les décisions d'une même\n    image ne sont pas indépendantes : les p-valeurs sont optimistes, à lire avec les IC par date.\n  - Détail par date, par rangée, par météo (dossier PKLot), par tranche horaire ; temps par image.\n\nIntégrité\n  - Empreintes SHA-256 de tous les fichiers de V1, V2 et V3 avant ET après ; l'évaluation échoue si un\n    fichier a changé. Les résultats vont dans docs/figures/v3/evaluation_test*.{json,csv.gz} ; aucun\n    fichier de modèle ou de configuration n'est écrit.\n  - Évaluation unique : refus si docs/figures/v3/evaluation_test.json existe déjà.\n",
+ "date": "2026-12-26T13:25:04+00:00",
+ "versions": {
+  "python": "3.11.5",
+  "numpy": "2.4.6",
+  "opencv": "5.1.0",
+  "scikit_image": "0.26.0",
+  "scikit_learn": "1.9.1",
+  "joblib": "1.6.0"
+ },
+ "empreintes_avant": {
+  "models/svm_pipeline.joblib": "0ba2e8efbe1fc45631a93f457edd4604832082382deee39a3c1b2ee2c9b78ebb",
+  "models/model_info.json": "787ebd2e2ca18b389fab5948b1f1e17a2b2c156a9e4d9c5989c4a41969854ada",
+  "configs/parking_auto.json": "c1b30d661c9c47fa2d8eadea8830255c8402a4319ba7f33ffb59f648d1bf6946",
+  "models/v2/svm_pipeline.joblib": "19a4f6b289044881d77129f9bc7e480abc216994e02f75db8410041ba548ae02",
+  "models/v2/model_info.json": "5bffc93f7c1019c0ae4c55454c4c26078ba1df853df15684f5bb700ad41fb3ce",
+  "configs/parking_v2_ajuste.json": "7df0a124938949716b8e00ea24eca5b3b6bd028d76a94490fcce9d31fd992b78",
+  "configs/parking_complet.json": "d90bfc6f7762c6ec359a4cbebfb4aac8bb740bea3d5a78ddfd52d6ecaab79121",
+  "models/v3/svm_pipeline.joblib": "519f43fc02e16c215cccbaf4c1573efbddfa5f6cee9ee20107a6d646bcbc4c47",
+  "models/v3/model_info.json": "5ea7e85b914277e470867e035ff655576882dbc8ea91990fe4ce6d7499b366dd",
+  "models/v3/fond_vide_1280.png": "a2d964b8804b7f16c6336ce98af1ed9706920a3209728cd6fe59ce864c967c43",
+  "models/v3/reference_1280.jpg": "b5a4247f3125dcb7e531f8dd2694d2cee8794fdcf13e53464727832a70d7c7e0",
+  "configs/parking_v3_256.json": "0dc51c4076bf9acd4e12e6b68e4d54c9ea32c5b748a364e3ff550b6d89dae356",
+  "annotations/v3/correspondance_p001_p100_xml.csv": "7eff6a6702fbf9273a74ff9ca0f2790809d4b6128924b322cbaf8ed5b38ee2c0",
+  "data/experiment_v1/manifest.csv": "61ec136b07d91f891133be3baac79557c77ba7859a66fc011afe9a1ea5a5bf81"
+ },
+ "empreintes_apres": {
+  "models/svm_pipeline.joblib": "0ba2e8efbe1fc45631a93f457edd4604832082382deee39a3c1b2ee2c9b78ebb",
+  "models/model_info.json": "787ebd2e2ca18b389fab5948b1f1e17a2b2c156a9e4d9c5989c4a41969854ada",
+  "configs/parking_auto.json": "c1b30d661c9c47fa2d8eadea8830255c8402a4319ba7f33ffb59f648d1bf6946",
+  "models/v2/svm_pipeline.joblib": "19a4f6b289044881d77129f9bc7e480abc216994e02f75db8410041ba548ae02",
+  "models/v2/model_info.json": "5bffc93f7c1019c0ae4c55454c4c26078ba1df853df15684f5bb700ad41fb3ce",
+  "configs/parking_v2_ajuste.json": "7df0a124938949716b8e00ea24eca5b3b6bd028d76a94490fcce9d31fd992b78",
+  "configs/parking_complet.json": "d90bfc6f7762c6ec359a4cbebfb4aac8bb740bea3d5a78ddfd52d6ecaab79121",
+  "models/v3/svm_pipeline.joblib": "519f43fc02e16c215cccbaf4c1573efbddfa5f6cee9ee20107a6d646bcbc4c47",
+  "models/v3/model_info.json": "5ea7e85b914277e470867e035ff655576882dbc8ea91990fe4ce6d7499b366dd",
+  "models/v3/fond_vide_1280.png": "a2d964b8804b7f16c6336ce98af1ed9706920a3209728cd6fe59ce864c967c43",
+  "models/v3/reference_1280.jpg": "b5a4247f3125dcb7e531f8dd2694d2cee8794fdcf13e53464727832a70d7c7e0",
+  "configs/parking_v3_256.json": "0dc51c4076bf9acd4e12e6b68e4d54c9ea32c5b748a364e3ff550b6d89dae356",
+  "annotations/v3/correspondance_p001_p100_xml.csv": "7eff6a6702fbf9273a74ff9ca0f2790809d4b6128924b322cbaf8ed5b38ee2c0",
+  "data/experiment_v1/manifest.csv": "61ec136b07d91f891133be3baac79557c77ba7859a66fc011afe9a1ea5a5bf81"
+ },
+ "donnees": {
+  "images_test": 936,
+  "images_sans_xml": [],
+  "dates": [
+   "2012-09-18",
+   "2012-09-28",
+   "2012-10-27",
+   "2012-10-29",
+   "2012-11-09",
+   "2012-11-11"
+  ],
+  "couples_image_place": 93600,
+  "exclus_etat_absent": 35,
+  "decisions_evaluees": 93565,
+  "occupees": 43897,
+  "libres": 49668,
+  "images_par_date": {
+   "2012-09-18": 148,
+   "2012-09-28": 150,
+   "2012-10-27": 156,
+   "2012-10-29": 161,
+   "2012-11-09": 161,
+   "2012-11-11": 160
+  }
+ },
+ "principal": {
+  "V1": {
+   "accuracy": 0.9795008817399669,
+   "precision_1": 0.9939751947471229,
+   "recall_1": 0.9621386427318496,
+   "f1_0": 0.9809612673959223,
+   "f1_1": 0.977797842292911,
+   "f1_macro": 0.9793795548444166,
+   "matrice_confusion": [
+    [
+     49412,
+     256
+    ],
+    [
+     1662,
+     42235
+    ]
+   ],
+   "TN": 49412,
+   "FP": 256,
+   "FN": 1662,
+   "TP": 42235,
+   "n": 93565,
+   "incertaines": 0
+  },
+  "V2": {
+   "accuracy": 0.9814567413028376,
+   "precision_1": 0.9925697462498247,
+   "recall_1": 0.9677198897418958,
+   "f1_0": 0.9827251456165679,
+   "f1_1": 0.9799873118403599,
+   "f1_macro": 0.9813562287284638,
+   "matrice_confusion": [
+    [
+     49350,
+     318
+    ],
+    [
+     1417,
+     42480
+    ]
+   ],
+   "TN": 49350,
+   "FP": 318,
+   "FN": 1417,
+   "TP": 42480,
+   "n": 93565,
+   "incertaines": 0
+  },
+  "V3": {
+   "accuracy": 0.9973173729492866,
+   "precision_1": 0.9946731344636867,
+   "recall_1": 0.999635510399344,
+   "f1_0": 0.9974676392546182,
+   "f1_1": 0.9971481485689614,
+   "f1_macro": 0.9973078939117899,
+   "matrice_confusion": [
+    [
+     49433,
+     235
+    ],
+    [
+     16,
+     43881
+    ]
+   ],
+   "TN": 49433,
+   "FP": 235,
+   "FN": 16,
+   "TP": 43881,
+   "n": 93565,
+   "incertaines": 0
+  },
+  "V2_boites_v1": {
+   "accuracy": 0.9956821461016405,
+   "precision_1": 0.9955563657908529,
+   "recall_1": 0.9952388545914299,
+   "f1_0": 0.9959335681932562,
+   "f1_1": 0.9953975848712691,
+   "f1_macro": 0.9956655765322626,
+   "matrice_confusion": [
+    [
+     49473,
+     195
+    ],
+    [
+     209,
+     43688
+    ]
+   ],
+   "TN": 49473,
+   "FP": 195,
+   "FN": 209,
+   "TP": 43688,
+   "n": 93565,
+   "incertaines": 0
+  }
+ },
+ "bootstrap_par_date": {
+  "dates": [
+   "2012-09-18",
+   "2012-09-28",
+   "2012-10-27",
+   "2012-10-29",
+   "2012-11-09",
+   "2012-11-11"
+  ],
+  "B": 10000,
+  "graine": 20261225,
+  "resultats": {
+   "V1": {
+    "accuracy_ic95": [
+     0.972962616026569,
+     0.9864084802686818
+    ],
+    "f1_macro_ic95": [
+     0.9702927913462247,
+     0.9834441190307602
+    ]
+   },
+   "V2": {
+    "accuracy_ic95": [
+     0.9745261162594777,
+     0.9881522182395742
+    ],
+    "f1_macro_ic95": [
+     0.9726216482909436,
+     0.9859202062870507
+    ]
+   },
+   "V3": {
+    "accuracy_ic95": [
+     0.9957984520612857,
+     0.9986272334911099
+    ],
+    "f1_macro_ic95": [
+     0.9948111530320154,
+     0.9985695611263374
+    ]
+   },
+   "V3-V1": {
+    "diff_accuracy_ic95": [
+     0.010473895582329251,
+     0.024588161570243572
+    ],
+    "diff_f1_macro_ic95": [
+     0.013941482151656248,
+     0.027013027552130753
+    ],
+    "part_bootstrap_diff_acc_positive": 1.0
+   },
+   "V3-V2": {
+    "diff_accuracy_ic95": [
+     0.008153658639095451,
+     0.02329777806250466
+    ],
+    "diff_f1_macro_ic95": [
+     0.010305224174683492,
+     0.024806028113533052
+    ],
+    "part_bootstrap_diff_acc_positive": 1.0
+   },
+   "V2-V1": {
+    "diff_accuracy_ic95": [
+     -0.0028396050173471465,
+     0.006438567551747987
+    ],
+    "diff_f1_macro_ic95": [
+     -0.0031238664732416706,
+     0.007018682833340728
+    ],
+    "part_bootstrap_diff_acc_positive": 0.788
+   }
+  }
+ },
+ "mcnemar": {
+  "V3-V1": {
+   "erreurs_seulement_premier": 143,
+   "erreurs_seulement_second": 1810,
+   "p_exact": 0.0
+  },
+  "V3-V2": {
+   "erreurs_seulement_premier": 149,
+   "erreurs_seulement_second": 1633,
+   "p_exact": 8.8395777e-316
+  },
+  "V2-V1": {
+   "erreurs_seulement_premier": 1348,
+   "erreurs_seulement_second": 1531,
+   "p_exact": 0.000691337560090937
+  }
+ },
+ "par_date": {
+  "2012-09-18": {
+   "V1": {
+    "accuracy": 0.9778228532792427,
+    "precision_1": 0.9993246285457001,
+    "recall_1": 0.965,
+    "f1_0": 0.9714683368128044,
+    "f1_1": 0.9818624198186242,
+    "f1_macro": 0.9766653783157143,
+    "matrice_confusion": [
+     [
+      5584,
+      6
+     ],
+     [
+      322,
+      8878
+     ]
+    ],
+    "TN": 5584,
+    "FP": 6,
+    "FN": 322,
+    "TP": 8878,
+    "n": 14790,
+    "incertaines": 0
+   },
+   "V2": {
+    "accuracy": 0.9796484110885734,
+    "precision_1": 0.99899069193675,
+    "recall_1": 0.9682608695652174,
+    "f1_0": 0.9737416034196982,
+    "f1_1": 0.9833857702710161,
+    "f1_macro": 0.9785636868453571,
+    "matrice_confusion": [
+     [
+      5581,
+      9
+     ],
+     [
+      292,
+      8908
+     ]
+    ],
+    "TN": 5581,
+    "FP": 9,
+    "FN": 292,
+    "TP": 8908,
+    "n": 14790,
+    "incertaines": 0
+   },
+   "V3": {
+    "accuracy": 0.9993914807302231,
+    "precision_1": 0.9994565808064341,
+    "recall_1": 0.9995652173913043,
+    "f1_0": 0.9991949190446373,
+    "f1_1": 0.9995108961469485,
+    "f1_macro": 0.999352907595793,
+    "matrice_confusion": [
+     [
+      5585,
+      5
+     ],
+     [
+      4,
+      9196
+     ]
+    ],
+    "TN": 5585,
+    "FP": 5,
+    "FN": 4,
+    "TP": 9196,
+    "n": 14790,
+    "incertaines": 0
+   },
+   "V2_boites_v1": {
+    "accuracy": 0.9953346855983772,
+    "precision_1": 0.9994530138934471,
+    "recall_1": 0.9930434782608696,
+    "f1_0": 0.993860663760121,
+    "f1_1": 0.9962379368627665,
+    "f1_macro": 0.9950493003114438,
+    "matrice_confusion": [
+     [
+      5585,
+      5
+     ],
+     [
+      64,
+      9136
+     ]
+    ],
+    "TN": 5585,
+    "FP": 5,
+    "FN": 64,
+    "TP": 9136,
+    "n": 14790,
+    "incertaines": 0
+   }
+  },
+  "2012-09-28": {
+   "V1": {
+    "accuracy": 0.9799933311103701,
+    "precision_1": 0.9964361287448491,
+    "recall_1": 0.9709169831795985,
+    "f1_0": 0.9745676500508647,
+    "f1_1": 0.9835110475981093,
+    "f1_macro": 0.979039348824487,
+    "matrice_confusion": [
+     [
+      5748,
+      32
+     ],
+     [
+      268,
+      8947
+     ]
+    ],
+    "TN": 5748,
+    "FP": 32,
+    "FN": 268,
+    "TP": 8947,
+    "n": 14995,
+    "incertaines": 0
+   },
+   "V2": {
+    "accuracy": 0.9854618206068689,
+    "precision_1": 0.9940691927512356,
+    "recall_1": 0.9822029300054259,
+    "f1_0": 0.9813196229648672,
+    "f1_1": 0.9881004366812227,
+    "f1_macro": 0.9847100298230449,
+    "matrice_confusion": [
+     [
+      5726,
+      54
+     ],
+     [
+      164,
+      9051
+     ]
+    ],
+    "TN": 5726,
+    "FP": 54,
+    "FN": 164,
+    "TP": 9051,
+    "n": 14995,
+    "incertaines": 0
+   },
+   "V3": {
+    "accuracy": 0.9987329109703235,
+    "precision_1": 0.9988066825775657,
+    "recall_1": 0.9991318502441671,
+    "f1_0": 0.9983559747339275,
+    "f1_1": 0.9989692399500895,
+    "f1_macro": 0.9986626073420084,
+    "matrice_confusion": [
+     [
+      5769,
+      11
+     ],
+     [
+      8,
+      9207
+     ]
+    ],
+    "TN": 5769,
+    "FP": 11,
+    "FN": 8,
+    "TP": 9207,
+    "n": 14995,
+    "incertaines": 0
+   },
+   "V2_boites_v1": {
+    "accuracy": 0.9979326442147383,
+    "precision_1": 0.9983720425439548,
+    "recall_1": 0.9982637004883342,
+    "f1_0": 0.9973185710578669,
+    "f1_1": 0.9983178685766998,
+    "f1_macro": 0.9978182198172834,
+    "matrice_confusion": [
+     [
+      5765,
+      15
+     ],
+     [
+      16,
+      9199
+     ]
+    ],
+    "TN": 5765,
+    "FP": 15,
+    "FN": 16,
+    "TP": 9199,
+    "n": 14995,
+    "incertaines": 0
+   }
+  },
+  "2012-10-27": {
+   "V1": {
+    "accuracy": 0.9914738124238733,
+    "precision_1": 0.9703038674033149,
+    "recall_1": 0.9835491774588729,
+    "f1_0": 0.9947730398899587,
+    "f1_1": 0.9768816269772292,
+    "f1_macro": 0.985827333433594,
+    "matrice_confusion": [
+     [
+      12656,
+      86
+     ],
+     [
+      47,
+      2810
+     ]
+    ],
+    "TN": 12656,
+    "FP": 86,
+    "FN": 47,
+    "TP": 2810,
+    "n": 15599,
+    "incertaines": 0
+   },
+   "V2": {
+    "accuracy": 0.9848067183793833,
+    "precision_1": 0.9661921708185054,
+    "recall_1": 0.9502975148757438,
+    "f1_0": 0.9907171673651639,
+    "f1_1": 0.9581789306511381,
+    "f1_macro": 0.9744480490081511,
+    "matrice_confusion": [
+     [
+      12647,
+      95
+     ],
+     [
+      142,
+      2715
+     ]
+    ],
+    "TN": 12647,
+    "FP": 95,
+    "FN": 142,
+    "TP": 2715,
+    "n": 15599,
+    "incertaines": 0
+   },
+   "V3": {
+    "accuracy": 0.9983973331623822,
+    "precision_1": 0.9916666666666667,
+    "recall_1": 0.999649982499125,
+    "f1_0": 0.9990181061230902,
+    "f1_1": 0.9956423217709605,
+    "f1_macro": 0.9973302139470253,
+    "matrice_confusion": [
+     [
+      12718,
+      24
+     ],
+     [
+      1,
+      2856
+     ]
+    ],
+    "TN": 12718,
+    "FP": 24,
+    "FN": 1,
+    "TP": 2856,
+    "n": 15599,
+    "incertaines": 0
+   },
+   "V2_boites_v1": {
+    "accuracy": 0.9969228796717738,
+    "precision_1": 0.9841433988279904,
+    "recall_1": 0.9992999649982499,
+    "f1_0": 0.9981132075471698,
+    "f1_1": 0.9916637721431052,
+    "f1_macro": 0.9948884898451376,
+    "matrice_confusion": [
+     [
+      12696,
+      46
+     ],
+     [
+      2,
+      2855
+     ]
+    ],
+    "TN": 12696,
+    "FP": 46,
+    "FN": 2,
+    "TP": 2855,
+    "n": 15599,
+    "incertaines": 0
+   }
+  },
+  "2012-10-29": {
+   "V1": {
+    "accuracy": 0.9689305909401603,
+    "precision_1": 0.9974674045586718,
+    "recall_1": 0.9574142432700099,
+    "f1_0": 0.9520061432136686,
+    "f1_1": 0.9770305034913634,
+    "f1_macro": 0.9645183233525161,
+    "matrice_confusion": [
+     [
+      4959,
+      27
+     ],
+     [
+      473,
+      10634
+     ]
+    ],
+    "TN": 4959,
+    "FP": 27,
+    "FN": 473,
+    "TP": 10634,
+    "n": 16093,
+    "incertaines": 0
+   },
+   "V2": {
+    "accuracy": 0.9788106630211894,
+    "precision_1": 0.9953073242546927,
+    "recall_1": 0.9738903394255874,
+    "f1_0": 0.9666046420526883,
+    "f1_1": 0.9844823663253698,
+    "f1_macro": 0.975543504189029,
+    "matrice_confusion": [
+     [
+      4935,
+      51
+     ],
+     [
+      290,
+      10817
+     ]
+    ],
+    "TN": 4935,
+    "FP": 51,
+    "FN": 290,
+    "TP": 10817,
+    "n": 16093,
+    "incertaines": 0
+   },
+   "V3": {
+    "accuracy": 0.9966445038215374,
+    "precision_1": 0.9953392489020346,
+    "recall_1": 0.9998199333753489,
+    "f1_0": 0.9945575488812739,
+    "f1_1": 0.9975745598275243,
+    "f1_macro": 0.9960660543543991,
+    "matrice_confusion": [
+     [
+      4934,
+      52
+     ],
+     [
+      2,
+      11105
+     ]
+    ],
+    "TN": 4934,
+    "FP": 52,
+    "FN": 2,
+    "TP": 11105,
+    "n": 16093,
+    "incertaines": 0
+   },
+   "V2_boites_v1": {
+    "accuracy": 0.9931025911887156,
+    "precision_1": 0.9967473798337549,
+    "recall_1": 0.993247501575583,
+    "f1_0": 0.9889121965837578,
+    "f1_1": 0.9949943630214205,
+    "f1_macro": 0.9919532798025892,
+    "matrice_confusion": [
+     [
+      4950,
+      36
+     ],
+     [
+      75,
+      11032
+     ]
+    ],
+    "TN": 4950,
+    "FP": 36,
+    "FN": 75,
+    "TP": 11032,
+    "n": 16093,
+    "incertaines": 0
+   }
+  },
+  "2012-11-09": {
+   "V1": {
+    "accuracy": 0.9707289789323225,
+    "precision_1": 0.9997151538169389,
+    "recall_1": 0.9574429389833591,
+    "f1_0": 0.9557871022247254,
+    "f1_1": 0.9781225323981606,
+    "f1_macro": 0.9669548173114431,
+    "matrice_confusion": [
+     [
+      5091,
+      3
+     ],
+     [
+      468,
+      10529
+     ]
+    ],
+    "TN": 5091,
+    "FP": 3,
+    "FN": 468,
+    "TP": 10529,
+    "n": 16091,
+    "incertaines": 0
+   },
+   "V2": {
+    "accuracy": 0.966378721024175,
+    "precision_1": 0.9976204073862555,
+    "recall_1": 0.9530781122124216,
+    "f1_0": 0.9493398258263882,
+    "f1_1": 0.9748407198995489,
+    "f1_macro": 0.9620902728629686,
+    "matrice_confusion": [
+     [
+      5069,
+      25
+     ],
+     [
+      516,
+      10481
+     ]
+    ],
+    "TN": 5069,
+    "FP": 25,
+    "FN": 516,
+    "TP": 10481,
+    "n": 16091,
+    "incertaines": 0
+   },
+   "V3": {
+    "accuracy": 0.9970169660058418,
+    "precision_1": 0.9956541421457673,
+    "recall_1": 1.0,
+    "f1_0": 0.9952662721893492,
+    "f1_1": 0.9978223391706742,
+    "f1_macro": 0.9965443056800116,
+    "matrice_confusion": [
+     [
+      5046,
+      48
+     ],
+     [
+      0,
+      10997
+     ]
+    ],
+    "TN": 5046,
+    "FP": 48,
+    "FN": 0,
+    "TP": 10997,
+    "n": 16091,
+    "incertaines": 0
+   },
+   "V2_boites_v1": {
+    "accuracy": 0.9963333540488472,
+    "precision_1": 0.9989963503649635,
+    "recall_1": 0.9956351732290625,
+    "f1_0": 0.9942298288508558,
+    "f1_1": 0.9973129298173703,
+    "f1_macro": 0.995771379334113,
+    "matrice_confusion": [
+     [
+      5083,
+      11
+     ],
+     [
+      48,
+      10949
+     ]
+    ],
+    "TN": 5083,
+    "FP": 11,
+    "FN": 48,
+    "TP": 10949,
+    "n": 16091,
+    "incertaines": 0
+   }
+  },
+  "2012-11-11": {
+   "V1": {
+    "accuracy": 0.9883728199037319,
+    "precision_1": 0.8107606679035251,
+    "recall_1": 0.8387715930902111,
+    "f1_0": 0.9939871985517553,
+    "f1_1": 0.8245283018867925,
+    "f1_macro": 0.9092577502192739,
+    "matrice_confusion": [
+     [
+      15374,
+      102
+     ],
+     [
+      84,
+      437
+     ]
+    ],
+    "TN": 15374,
+    "FP": 102,
+    "FN": 84,
+    "TP": 437,
+    "n": 15997,
+    "incertaines": 0
+   },
+   "V2": {
+    "accuracy": 0.9939363630680753,
+    "precision_1": 0.8581081081081081,
+    "recall_1": 0.9750479846449136,
+    "f1_0": 0.9968589100093909,
+    "f1_1": 0.912848158131177,
+    "f1_macro": 0.954853534070284,
+    "matrice_confusion": [
+     [
+      15392,
+      84
+     ],
+     [
+      13,
+      508
+     ]
+    ],
+    "TN": 15392,
+    "FP": 84,
+    "FN": 13,
+    "TP": 508,
+    "n": 15997,
+    "incertaines": 0
+   },
+   "V3": {
+    "accuracy": 0.9939988747890229,
+    "precision_1": 0.8455284552845529,
+    "recall_1": 0.9980806142034548,
+    "f1_0": 0.9968889753062415,
+    "f1_1": 0.9154929577464789,
+    "f1_macro": 0.9561909665263602,
+    "matrice_confusion": [
+     [
+      15381,
+      95
+     ],
+     [
+      1,
+      520
+     ]
+    ],
+    "TN": 15381,
+    "FP": 95,
+    "FN": 1,
+    "TP": 520,
+    "n": 15997,
+    "incertaines": 0
+   },
+   "V2_boites_v1": {
+    "accuracy": 0.9946239919984997,
+    "precision_1": 0.8631051752921536,
+    "recall_1": 0.9923224568138196,
+    "f1_0": 0.9972144846796658,
+    "f1_1": 0.9232142857142858,
+    "f1_macro": 0.9602143851969758,
+    "matrice_confusion": [
+     [
+      15394,
+      82
+     ],
+     [
+      4,
+      517
+     ]
+    ],
+    "TN": 15394,
+    "FP": 82,
+    "FN": 4,
+    "TP": 517,
+    "n": 15997,
+    "incertaines": 0
+   }
+  }
+ },
+ "par_rangee": {
+  "R1": {
+   "V1": {
+    "n": 20585,
+    "accuracy": 0.9915472431382074
+   },
+   "V2": {
+    "n": 20585,
+    "accuracy": 0.9942676706339567
+   },
+   "V3": {
+    "n": 20585,
+    "accuracy": 0.9963079912557687
+   },
+   "V2_boites_v1": {
+    "n": 20585,
+    "accuracy": 0.9976196259412193
+   }
+  },
+  "R2": {
+   "V1": {
+    "n": 20585,
+    "accuracy": 0.9707554044206946
+   },
+   "V2": {
+    "n": 20585,
+    "accuracy": 0.9589992713140636
+   },
+   "V3": {
+    "n": 20585,
+    "accuracy": 0.9978625212533399
+   },
+   "V2_boites_v1": {
+    "n": 20585,
+    "accuracy": 0.9960650959436483
+   }
+  },
+  "R3": {
+   "V1": {
+    "n": 20581,
+    "accuracy": 0.9888732325931685
+   },
+   "V2": {
+    "n": 20581,
+    "accuracy": 0.994801030076284
+   },
+   "V3": {
+    "n": 20581,
+    "accuracy": 0.9969389242505223
+   },
+   "V2_boites_v1": {
+    "n": 20581,
+    "accuracy": 0.9967931587386424
+   }
+  },
+  "R4": {
+   "V1": {
+    "n": 20583,
+    "accuracy": 0.9620074819025409
+   },
+   "V2": {
+    "n": 20583,
+    "accuracy": 0.9687120439197396
+   },
+   "V3": {
+    "n": 20583,
+    "accuracy": 0.9969878054705339
+   },
+   "V2_boites_v1": {
+    "n": 20583,
+    "accuracy": 0.991740756935335
+   }
+  },
+  "R5": {
+   "V1": {
+    "n": 11231,
+    "accuracy": 0.9883358561125456
+   },
+   "V2": {
+    "n": 11231,
+    "accuracy": 0.9980411361410382
+   },
+   "V3": {
+    "n": 11231,
+    "accuracy": 0.9994657644021013
+   },
+   "V2_boites_v1": {
+    "n": 11231,
+    "accuracy": 0.996616507879975
+   }
+  }
+ },
+ "par_meteo": {
+  "Cloudy": {
+   "V1": {
+    "n": 21097,
+    "accuracy": 0.9858273688202114
+   },
+   "V2": {
+    "n": 21097,
+    "accuracy": 0.9898089775797507
+   },
+   "V3": {
+    "n": 21097,
+    "accuracy": 0.9992415983315164
+   },
+   "V2_boites_v1": {
+    "n": 21097,
+    "accuracy": 0.9985779968715931
+   }
+  },
+  "Rainy": {
+   "V1": {
+    "n": 16091,
+    "accuracy": 0.9707289789323225
+   },
+   "V2": {
+    "n": 16091,
+    "accuracy": 0.966378721024175
+   },
+   "V3": {
+    "n": 16091,
+    "accuracy": 0.9970169660058418
+   },
+   "V2_boites_v1": {
+    "n": 16091,
+    "accuracy": 0.9963333540488472
+   }
+  },
+  "Sunny": {
+   "V1": {
+    "n": 56377,
+    "accuracy": 0.9796370860457279
+   },
+   "V2": {
+    "n": 56377,
+    "accuracy": 0.9826347624031077
+   },
+   "V3": {
+    "n": 56377,
+    "accuracy": 0.9966830445039644
+   },
+   "V2_boites_v1": {
+    "n": 56377,
+    "accuracy": 0.9944126150735229
+   }
+  }
+ },
+ "par_tranche_horaire": {
+  "16 h et après": {
+   "V1": {
+    "n": 22693,
+    "accuracy": 0.9707839421848147
+   },
+   "V2": {
+    "n": 22693,
+    "accuracy": 0.9763363151632662
+   },
+   "V3": {
+    "n": 22693,
+    "accuracy": 0.9930815670030406
+   },
+   "V2_boites_v1": {
+    "n": 22693,
+    "accuracy": 0.9923324373154717
+   }
+  },
+  "9 h-16 h": {
+   "V1": {
+    "n": 50285,
+    "accuracy": 0.9816048523416526
+   },
+   "V2": {
+    "n": 50285,
+    "accuracy": 0.9825594113552749
+   },
+   "V3": {
+    "n": 50285,
+    "accuracy": 0.9987670279407378
+   },
+   "V2_boites_v1": {
+    "n": 50285,
+    "accuracy": 0.9971760962513672
+   }
+  },
+  "avant 9 h": {
+   "V1": {
+    "n": 20587,
+    "accuracy": 0.9839704667994366
+   },
+   "V2": {
+    "n": 20587,
+    "accuracy": 0.9844076358867246
+   },
+   "V3": {
+    "n": 20587,
+    "accuracy": 0.9984456210229756
+   },
+   "V2_boites_v1": {
+    "n": 20587,
+    "accuracy": 0.9957254578131831
+   }
+  }
+ },
+ "systeme": {
+  "V1": {
+   "images_acceptees": 256,
+   "images_total": 936,
+   "metrics_images_acceptees": {
+    "accuracy": 0.994295760890799,
+    "precision_1": 0.9469790382244143,
+    "recall_1": 0.9624060150375939,
+    "f1_0": 0.9969565579921621,
+    "f1_1": 0.9546302050963331,
+    "f1_macro": 0.9757933815442477,
+    "matrice_confusion": [
+     [
+      23913,
+      86
+     ],
+     [
+      60,
+      1536
+     ]
+    ],
+    "TN": 23913,
+    "FP": 86,
+    "FN": 60,
+    "TP": 1536,
+    "n": 25595,
+    "incertaines": 0
+   }
+  },
+  "V2": {
+   "images_acceptees": 442,
+   "images_total": 936,
+   "metrics_images_acceptees": {
+    "accuracy": 0.9914678857556692,
+    "precision_1": 0.9834522701416899,
+    "recall_1": 0.977688669545548,
+    "f1_0": 0.9945344100207315,
+    "f1_1": 0.9805620005155968,
+    "f1_macro": 0.9875482052681641,
+    "matrice_confusion": [
+     [
+      34300,
+      160
+     ],
+     [
+      217,
+      9509
+     ]
+    ],
+    "TN": 34300,
+    "FP": 160,
+    "FN": 217,
+    "TP": 9509,
+    "n": 44186,
+    "incertaines": 0
+   }
+  },
+  "V3": {
+   "images_acceptees": 927,
+   "images_total": 936,
+   "metrics_images_acceptees": {
+    "accuracy": 0.997291318189176,
+    "precision_1": 0.9945735002078234,
+    "recall_1": 0.9996286582960058,
+    "f1_0": 0.997463032030484,
+    "f1_1": 0.9970946720220388,
+    "f1_macro": 0.9972788520262614,
+    "matrice_confusion": [
+     [
+      49343,
+      235
+     ],
+     [
+      16,
+      43071
+     ]
+    ],
+    "TN": 49343,
+    "FP": 235,
+    "FN": 16,
+    "TP": 43071,
+    "n": 92665,
+    "incertaines": 0
+   }
+  },
+  "V2_boites_v1": {
+   "images_acceptees": 441,
+   "images_total": 936,
+   "metrics_images_acceptees": {
+    "accuracy": 0.9977544910179641,
+    "precision_1": 0.99398143425482,
+    "recall_1": 0.9959116925592805,
+    "f1_0": 0.9985566198661593,
+    "f1_1": 0.9949456272017154,
+    "f1_macro": 0.9967511235339374,
+    "matrice_confusion": [
+     [
+      34245,
+      59
+     ],
+     [
+      40,
+      9744
+     ]
+    ],
+    "TN": 34245,
+    "FP": 59,
+    "FN": 40,
+    "TP": 9744,
+    "n": 44088,
+    "incertaines": 0
+   }
+  }
+ },
+ "intersection_acceptees_par_les_trois": {
+  "decisions": 24797,
+  "metrics": {
+   "V1": {
+    "accuracy": 0.9952413598419163,
+    "precision_1": 0.9592616168045831,
+    "recall_1": 0.9654067905188981,
+    "f1_0": 0.9974602901295683,
+    "f1_1": 0.9623243933588761,
+    "f1_macro": 0.9798923417442222,
+    "matrice_confusion": [
+     [
+      23172,
+      64
+     ],
+     [
+      54,
+      1507
+     ]
+    ],
+    "TN": 23172,
+    "FP": 64,
+    "FN": 54,
+    "TP": 1507,
+    "n": 24797,
+    "incertaines": 0
+   },
+   "V2": {
+    "accuracy": 0.9942331733677461,
+    "precision_1": 0.9550706033376123,
+    "recall_1": 0.9532351057014734,
+    "f1_0": 0.9969230769230769,
+    "f1_1": 0.9541519717858288,
+    "f1_macro": 0.9755375243544528,
+    "matrice_confusion": [
+     [
+      23166,
+      70
+     ],
+     [
+      73,
+      1488
+     ]
+    ],
+    "TN": 23166,
+    "FP": 70,
+    "FN": 73,
+    "TP": 1488,
+    "n": 24797,
+    "incertaines": 0
+   },
+   "V3": {
+    "accuracy": 0.9987901762309956,
+    "precision_1": 0.982356647763075,
+    "recall_1": 0.9987187700192185,
+    "f1_0": 0.9993540886190415,
+    "f1_1": 0.9904701397712834,
+    "f1_macro": 0.9949121141951625,
+    "matrice_confusion": [
+     [
+      23208,
+      28
+     ],
+     [
+      2,
+      1559
+     ]
+    ],
+    "TN": 23208,
+    "FP": 28,
+    "FN": 2,
+    "TP": 1559,
+    "n": 24797,
+    "incertaines": 0
+   },
+   "V2_boites_v1": {
+    "accuracy": 0.998709521313062,
+    "precision_1": 0.9817265280403277,
+    "recall_1": 0.9980781550288277,
+    "f1_0": 0.9993110278603109,
+    "f1_1": 0.9898348157560356,
+    "f1_macro": 0.9945729218081732,
+    "matrice_confusion": [
+     [
+      23207,
+      29
+     ],
+     [
+      3,
+      1558
+     ]
+    ],
+    "TN": 23207,
+    "FP": 29,
+    "FN": 3,
+    "TP": 1558,
+    "n": 24797,
+    "incertaines": 0
+   }
+  }
+ },
+ "temps_ms_par_image": {
+  "V1": {
+   "median": 574.3206000188366,
+   "p95": 1698.11197501258
+  },
+  "V2": {
+   "median": 565.8483999432065,
+   "p95": 1599.0523250075057
+  },
+  "V3": {
+   "median": 1961.2675500102341,
+   "p95": 4801.144550059689
+  },
+  "V2_boites_v1": {
+   "median": 554.5491499942727,
+   "p95": 1633.075075049419
+  }
+ }
+}

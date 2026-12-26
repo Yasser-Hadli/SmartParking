@@ -3,7 +3,7 @@
 Tous les chiffres de ce document sont lus dans des fichiers produits par le code du dépôt :
 `docs/figures/v3/experiences_v3.json` (Phase 3), `annotations/v3/geometrie_auto/audit_rapport.json` (géométrie),
 `models/v3/model_info.json` (modèle gelé), `artifacts/demo_v3/scenario.json` (démonstration).
-**Le Test n'a jamais été lu** : ni ses images, ni ses XML. L'évaluation finale unique reste à lancer.
+**Le Test n'a été lu qu'une fois**, après le gel du modèle, pour l'évaluation finale unique V1/V2/V3 : voir `docs/V3_EVALUATION_TEST.md`. Rien n'a été modifié après cette lecture.
 
 V1 (`models/svm_pipeline.joblib`) et V2 (`models/v2/`) sont inchangées et servent de références.
 
@@ -139,7 +139,7 @@ Ce qu'il faut retenir :
 | Validation P001–P100 (au seuil) | exactitude **99,76 %**, F1 macro 0,9975, matrice [[3006, 12], [0, 1982]] |
 | Accord SVM / fond vide sur P001–P100 Validation | 98,5 % ; exactitude 99,96 % quand ils s'accordent, 90,7 % quand ils divergent |
 | Date du gel | 2026-12-26 09:49 UTC ; empreintes SHA-256 du modèle, du fond vide, de l'image de référence et de la configuration dans `model_info.json` |
-| Test | **non évalué** |
+| Test (évaluation unique, P001–P100, 936 images, 93 565 décisions) | exactitude **99,73 %** [IC 95 % par date : 99,58 ; 99,86], F1 macro 0,9973, matrice [[49433, 235], [16, 43881]] — voir `docs/V3_EVALUATION_TEST.md` |
 
 **Pseudo-étiquetage** (règle d'adoption fixée à l'avance) :
 - 14 665 vignettes de places estimées sur Train, celles où le SVM et le fond vide s'accordent, soit 98,1 % de toutes les vignettes de places estimées.
@@ -227,7 +227,7 @@ SVM < 0,01 s.
 1. **Places estimées** : aucune vérité terrain. Leur exactitude n'est pas mesurée ; l'indicateur de §4.2 donne seulement un ordre de grandeur (≈ 90 à 96 % pour un décalage d'un quart de place). Elles sont affichées en pointillés.
 2. **50 places non analysées sur 256**, toujours affichées en gris avec leur motif.
 3. **Circularité du pseudo-étiquetage et du contrôle fonctionnel** : les deux utilisent le SVM et le signal « fond vide ».
-4. **Test non évalué.** Il a déjà servi à évaluer V1 et V2 : il n'est donc pas totalement neuf dans l'histoire du projet. De plus, les jours consécutifs (ex. Validation 17/09, Test 18/09) peuvent partager des voitures garées la nuit.
+4. **Test évalué une seule fois, mais pas vierge.** Il avait déjà servi à évaluer V1 et V2 : il n'est donc pas totalement neuf dans l'histoire du projet. De plus, les jours consécutifs (ex. Validation 17/09, Test 18/09) peuvent partager des voitures garées la nuit. Point faible mesuré : les fins d'après-midi (99,31 % après 16 h). Détails dans `docs/V3_EVALUATION_TEST.md` §9.
 5. **Une seule caméra** : le système ne s'applique qu'au cadrage de référence ; toute autre vue est refusée.
 6. **Biais de seuil** : sur Validation comme en démo, les erreurs sont surtout des faux positifs proches du seuil. On ne réajuste pas le seuil après coup.
 7. **Temps** : environ 2 s par image sur ce portable (CPU), suffisant pour une caméra fixe, pas pour de la vidéo.

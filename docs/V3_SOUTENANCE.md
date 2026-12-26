@@ -108,18 +108,23 @@ Voir `docs/V3_RAPPORT.md` §9 :
 - places estimées non mesurables ;
 - 50 places non analysées ;
 - circularité du pseudo-étiquetage ;
-- Test non encore évalué et déjà utilisé pour V1 et V2 ;
+- Test évalué une seule fois pour V3, mais déjà utilisé pour V1 et V2 ;
 - une seule caméra ;
 - erreurs surtout en faux positifs ;
 - environ 2 s par image.
 
 ## 5. Résultats à afficher
 
-| Version | Périmètre | Validation | Test |
-|---|---|---|---|
-| V1 (équipe) | 100 places, vignettes COCO 96×96 | — | 95,47 % |
-| V2 (améliorée) | 100 places, masque elliptique, recalage | 99,30 % | 98,60 % |
-| V3 | 256 places (100 vérifiées, 106 estimées, 50 non fiables), images 1280×720 | 99,76 % (P001–P100) | **non évalué** (évaluation unique à lancer) |
+**Comparaison équitable** : évaluation unique commune, mêmes 936 images Test, mêmes 93 565 étiquettes XML
+P001–P100 (`docs/V3_EVALUATION_TEST.md`). IC 95 % par bootstrap groupé par date.
 
-Attention : les Validation V2 et V3 ne portent pas sur les mêmes vignettes. La seule comparaison équitable sera
-l'évaluation commune de V1, V2 et V3 sur les mêmes images Test et les mêmes étiquettes.
+| Version | Exactitude Test [IC 95 %] | Voitures manquées (FN) | Fausses alertes (FP) | Images acceptées par le cadrage |
+|---|---|---|---|---|
+| V1 (équipe) | 97,95 % [97,30 ; 98,64] | 1 662 | 256 | 256 / 936 |
+| V2 (améliorée) | 98,15 % [97,45 ; 98,82] | 1 417 | 318 | 442 / 936 |
+| **V3** | **99,73 % [99,58 ; 99,86]** | **16** | 235 | **927 / 936** |
+
+- **V3 contre V1 et V2** : écart significatif selon le bootstrap par date et McNemar (p < 10⁻³⁰⁰).
+- **V2 contre V1** : écart **non établi**, car l'intervalle par date contient 0.
+- **Résultats historiques** : V1 95,47 % et V2 98,60 % portaient sur les vignettes du manifeste. Ils ne sont pas comparables à ce tableau.
+- **Validation** : V2 99,30 % et V3 99,76 % (P001–P100), sur des vignettes différentes.

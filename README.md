@@ -107,5 +107,5 @@ Voir [docs/LIVRAISON_EQUIPE.md](docs/LIVRAISON_EQUIPE.md) pour les interfaces, l
 ## SmartParking V3 (256 places)
 
 Installation et lancement : [docs/V3_INSTALLATION_ET_UTILISATION.md](docs/V3_INSTALLATION_ET_UTILISATION.md) ·
-rapport technique : [docs/V3_RAPPORT.md](docs/V3_RAPPORT.md) · soutenance : [docs/V3_SOUTENANCE.md](docs/V3_SOUTENANCE.md).
+rapport technique : [docs/V3_RAPPORT.md](docs/V3_RAPPORT.md) · soutenance : [docs/V3_SOUTENANCE.md](docs/V3_SOUTENANCE.md) · évaluation finale V1/V2/V3 sur le Test : [docs/V3_EVALUATION_TEST.md](docs/V3_EVALUATION_TEST.md).
 V1 et V2 restent inchangées.
