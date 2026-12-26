@@ -408,7 +408,7 @@ def render(result: Analyse, show_ids: bool = False, alpha: float = 0.28, highlig
             _dashed(img, p.polygon, col, 1, dash=4)
         if p.id == highlight:
             cv2.polylines(img, [np.int32(np.rint(p.polygon))], True, (255, 255, 255), 3, cv2.LINE_AA)
-        if show_ids:
+        if show_ids and p.etat != "non_fiable":   # région non analysée : numéro seulement dans le panneau de détail
             c = p.polygon.mean(0)
             cv2.putText(img, p.id[1:], (int(c[0]) - 9, int(c[1]) + 4), cv2.FONT_HERSHEY_PLAIN, 0.8, (255, 255, 255), 1,
                         cv2.LINE_AA)

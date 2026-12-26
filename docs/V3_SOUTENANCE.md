@@ -11,7 +11,7 @@ Avant la séance :
 
 | # | Action | Ce qu'on montre | Phrase clé |
 |---|---|---|---|
-| 1 | Page d'accueil | état du modèle, 100 / 106 / 50 places, exactitude Validation | « Le système vérifie l'intégrité du modèle avant toute analyse. » |
+| 1 | Page d'accueil | état du modèle, 256 régions (100 vérifiées / 106 estimées / 50 non analysées), exactitude Validation | « Le système vérifie l'intégrité du modèle avant toute analyse. » |
 | 2 | **03 Parking chargé** → ANALYSER | 184 occupées, taux d'occupation, temps ≈ 2 s | « Trait plein : places vérifiées ; pointillés : places estimées ; gris : non analysées. » |
 | 3 | Cocher « Numéros des places », cliquer sur une place | fiche détaillée avec la vignette 96×96 et le score SVM | « Voici exactement ce que le classifieur voit. » |
 | 4 | **01 Presque vide** | 183 libres ; les incertaines (jaune) | « Quand le SVM et le signal indépendant ne sont pas d'accord, on préfère dire *incertaine*. » |
@@ -19,7 +19,17 @@ Avant la séance :
 | 6 | **09 Caméra déplacée** | refus explicite, **aucun chiffre affiché** | « Mieux vaut refuser que donner un résultat faux. » |
 | 7 | **07 Flou** et **08 Très sombre** | refus qualité avec la cause | « Les seuils de refus ont été mesurés, pas devinés. » |
 | 8 | (option) Mode diagnostic sur 09 | cadre rouge, avertissement | « Ce mode montre pourquoi le contrôle de cadrage existe. » |
-| 9 | ENREGISTRER | PNG + rapport JSON | traçabilité |
+| 9 | **01 Presque vide** → **COMPARER V1 / V3** | V1 : 95 libres / 5 occupées sur 100 places ; V3 : 2 occupées sur les mêmes P001–P100 ; désaccords listés | « Même image, deux vrais pipelines. Un désaccord n'est pas une erreur : la performance se compare sur le Test commun. » |
+| 10 | **02 Partiel** en mode comparaison | V1 refuse le cadrage (aucune prédiction V1), V3 accepte et recale | « Le contrôle V1 est plus strict et sans recalage ; au Test, V1 acceptait 256 images sur 936, V3 927. » |
+| 11 | ENREGISTRER | PNG + rapport JSON | traçabilité |
+
+**Statut des images de démonstration** : ce sont des images de dates Validation de V3, hors de ses sélections.
+Elles n'ont fourni aucune vignette à l'entraînement de V1 (1 à 7 vignettes chacune figurent dans la Validation de
+V1). Ni V1 ni V3 ne les a donc apprises ; la comparaison V1 / V3 sur ces images reste une illustration, pas une mesure.
+
+**À propos de l'image 01 (15/10/2012 07:00, parking vide)** : V3 n'y est pas parfaite et il faut le dire
+avant qu'on le remarque (voir §4). Ne pas la remplacer par une image plus flatteuse : la liste des images de
+démonstration a été fixée avant les essais.
 
 ## 2. Architecture
 
@@ -30,7 +40,7 @@ flowchart TB
     end
     subgraph Préparation
         SEL[annotations/v3<br/>sélections 141 / 50]
-        GEO[geometrie_v3.py<br/>contrôle des 256 places]
+        GEO[geometrie_v3.py<br/>contrôle des 256 régions]
         EXP[experiences_v3.py<br/>Phase 3 : 14 variantes]
         GEL[entrainement_v3.py<br/>modèle gelé + calibrations]
     end
@@ -75,7 +85,7 @@ changements d'éclairage. Seul, il est insuffisant (95,9 %). Ajouté à HOG, il 
 combinaison HOG + LBP est retenue avec le masque elliptique.
 
 **Pourquoi un SVM linéaire ?**
-- Avec 4 366 descripteurs et 14 000 exemples, un SVM linéaire est rapide (entraînement en 4 s, prédiction de 256 places en quelques ms) et peu sujet au sur-apprentissage, grâce au réglage de C.
+- Avec 4 366 descripteurs et 14 000 exemples, un SVM linéaire est rapide (entraînement en 4 s, prédiction de 256 régions en quelques ms) et peu sujet au sur-apprentissage, grâce au réglage de C.
 - Il donne un **score** : sa distance à la frontière sert à définir l'incertitude.
 - Le StandardScaler est ajusté sur Train seulement, à l'intérieur d'un `Pipeline`, ce qui évite toute fuite.
 
@@ -88,25 +98,47 @@ combinaison HOG + LBP est retenue avec le masque elliptique.
 - **Exactitude** : part des places bien classées.
 - **Précision** (occupée) : parmi les places annoncées occupées, la part qui l'est vraiment.
 - **Rappel** (occupée) : parmi les places réellement occupées, la part retrouvée.
-- **F1 macro** : moyenne des F1 des deux classes ; insensible au déséquilibre libre / occupée.
+- **F1 macro** : moyenne des F1 des deux classes ; elle donne le même poids aux places libres et occupées, donc elle est moins trompeuse que l'exactitude quand une classe domine.
 - **Matrice de confusion** [[VN, FP], [FN, VP]] : sur Validation [[3006, 12], [0, 1982]]. Aucune voiture manquée ; 12 places libres annoncées occupées.
 - **McNemar** : teste si deux modèles se trompent différemment sur les **mêmes** vignettes. Avec p ≥ 0,05, on ne peut pas dire que l'un est meilleur.
 
-**Et les 156 places sans annotation ?**
+**Et les 156 régions sans annotation ?**
 - On n'invente aucune vérité. Les géométries sont contrôlées automatiquement : hors image, chevauchements, place jamais occupée, cohérence temporelle, accord avec un signal indépendant.
-- 106 places passent ces contrôles et sont classées, affichées comme « estimées » (pointillés). 50 sont écartées, avec leur motif.
+- 106 régions passent ces contrôles et sont classées, affichées comme « estimées » (pointillés). 50 sont écartées, avec leur motif.
 - Leur exactitude n'est pas mesurable. On donne seulement un ordre de grandeur, obtenu en décalant volontairement les places vérifiées : 96 % pour un quart de largeur, 90 % pour un quart de hauteur.
 
 **Pourquoi pas de réseau de neurones ?**
 Le cahier des charges du cours porte sur les descripteurs classiques et le SVM. Le résultat atteint déjà
-99,8 % sur les places vérifiées. Un CNN demanderait plus de calcul et ne résoudrait pas le vrai problème
+99,76 % en Validation et 99,73 % au Test sur les places vérifiées. Un CNN demanderait plus de calcul et ne résoudrait pas le vrai problème
 restant, qui est l'absence d'étiquettes pour les places supplémentaires.
 
 ## 4. Limites à annoncer soi-même
 
-Voir `docs/V3_RAPPORT.md` §9 :
+**256 régions, pas 256 places physiques.** La configuration recense 256 régions géométriques : 100 places
+vérifiées, 106 régions estimées analysées, 50 régions non analysées. Le nombre réel de places du parking n'est pas
+établi : au moins 4 régions non analysées sont des doublons visuellement confirmés d'une autre région (P239, P245,
+P248, P244). Les compteurs ne portent que sur les 206 régions analysées.
+
+**Image 01 (parking vide, 15/10/2012 07:00)** — 9 « occupées » et 14 « incertaines » alors qu'aucune voiture
+n'est garée sur les régions concernées :
+
+| Groupe | Régions | Ce qu'on peut affirmer |
+|---|---|---|
+| Faux positifs **confirmés par le XML officiel** | P070, P077 (places vérifiées) | erreurs certaines (scores +0,23 et −0,12, proches du seuil −0,15) |
+| Faux positifs **estimés visuellement**, sans vérité terrain | P118, P126, P127, P129, P153, P181, P217 | asphalte vide à l'œil ; non confirmable officiellement |
+| Incertaines **probablement trop prudentes** | P119, P120, P169, P172, P173, P183, P197, P198 | le SVM dit « libre », le signal « parking vide » est trompé par la lumière |
+| Incertaines où **le mécanisme a fonctionné** | P124, P128, P130, P175, P180, P246 | le SVM aurait dit « occupée » à tort ; l'incertitude a évité une fausse alerte (P246 : une voiture voisine entre dans le rectangle découpé) |
+
+Cause identifiée : la lumière rasante du matin à travers les arbres (ombre mouchetée), qui crée des contours que
+HOG confond avec une voiture, alors que l'image « parking vide » de référence est faite d'images d'aube sans
+soleil. Le défaut se concentre entre 06:55 et 07:20 sur les images de Validation examinées (le soir, 1 à 2 régions
+estimées restent classées occupées). Décision : V3 est
+**conservée telle quelle** (aucun seuil ni modèle changé après le Test) ; sur les mêmes 100 places, V1 fait
+5 fausses alertes sur cette image.
+
+Voir aussi `docs/V3_RAPPORT.md` §9 :
 - places estimées non mesurables ;
-- 50 places non analysées ;
+- 50 régions non analysées ;
 - circularité du pseudo-étiquetage ;
 - Test évalué une seule fois pour V3, mais déjà utilisé pour V1 et V2 ;
 - une seule caméra ;

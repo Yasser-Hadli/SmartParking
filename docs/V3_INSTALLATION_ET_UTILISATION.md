@@ -26,7 +26,8 @@ Tkinter (l'interface) est fourni avec Python sous Windows : rien d'autre à inst
 
 L'application vérifie au démarrage l'intégrité du modèle (empreintes SHA-256 du modèle, du fond vide, de
 l'image de référence et de la configuration). Si un fichier manque ou a été modifié, la page d'accueil
-affiche « MODÈLE INDISPONIBLE » et aucune analyse n'est possible.
+affiche « MODÈLE V3 INDISPONIBLE » et aucune analyse V3 n'est possible. Les fichiers de V1 sont vérifiés
+séparément (empreinte de `models/svm_pipeline.joblib`) : leur absence n'empêche pas la V3 de fonctionner.
 
 ## 3. Utilisation
 
@@ -43,16 +44,45 @@ affiche « MODÈLE INDISPONIBLE » et aucune analyse n'est possible.
 5. **ENREGISTRER** : image annotée (PNG) + rapport complet (JSON) dans le dossier choisi (`artifacts/` par défaut).
 
 **Mode diagnostic** (case décochée par défaut) : analyse une image dont le cadrage est refusé, avec un cadre rouge
-et un avertissement. À n'utiliser que pour montrer *pourquoi* le contrôle existe.
+et un avertissement. À n'utiliser que pour montrer *pourquoi* le contrôle existe. La case s'applique aux deux
+versions ; la cocher ou la décocher efface les résultats affichés.
+
+### Choisir la version : V3, V1 ou comparaison
+
+Trois boutons dans l'en-tête, **V3 · 256 RÉGIONS** étant sélectionné au démarrage :
+
+| Bouton | Pipeline exécuté | Ce qui est affiché |
+|---|---|---|
+| **V3 · 256 RÉGIONS** | `pipeline_v3.analyse` (modèle `models/v3/`) | comportement décrit ci-dessus |
+| **V1 · 100 PLACES** | le vrai pipeline V1 : `demo_predict.classify_frame`, `configs/parking_auto.json`, `models/svm_pipeline.joblib` (via `smartparking/v1_vue.py`, qui ne modifie rien) | 100 rectangles vert / rouge ; « Incertaines » et « Non analysées » valent « — (non prévu par V1) » ; taux calculé sur 100 places |
+| **COMPARER V1 / V3** | les deux, sur la même image | les deux images côte à côte, un tableau (périmètre, cadrage, compteurs, occupées sur P001–P100, taux, temps), le nombre de **désaccords** sur P001–P100 et, au clic, la fiche V1 + V3 d'une place |
+
+Points à connaître :
+- **Prétraitement différent** : V1 réduit l'image en 640×640 (format de ses données d'entraînement, comme dans
+  l'évaluation Test), contrôle le cadrage sans recalage (dérive ≤ 4 px) et découpe des rectangles ; V3 garde
+  l'image 1280×720, la recale et découpe des polygones avec un masque elliptique. Les rectangles V1 sont remis à
+  l'échelle de l'image uniquement pour l'affichage.
+- **Refus V1** : le contrôle de cadrage V1 est strict et refuse aussi des images de la bonne caméra (sur les images
+  de démonstration réelles, il n'accepte que 01 et 05). Ces images n'ont servi à l'entraînement ni de V1 ni de V3. Un refus est affiché avec sa raison et **aucune prédiction
+  V1** ; en comparaison, le panneau V1 indique « IMAGE REFUSÉE ».
+- **Un désaccord n'est pas une erreur** : l'application ne lit aucune annotation, elle ne sait pas quelle version a
+  raison. La seule comparaison de performance valable est l'évaluation Test commune (`docs/V3_EVALUATION_TEST.md`),
+  rappelée dans le panneau de détail.
+- Si les fichiers V1 manquent ou ne correspondent pas à leur empreinte, seuls les boutons V1 et COMPARER sont
+  désactivés : la V3 fonctionne normalement.
+- **ENREGISTRER** suit le mode affiché : en comparaison, une image côte à côte et un JSON contenant les deux
+  rapports et la liste des désaccords.
 
 ## 4. Commandes de reproduction (développeurs)
 
 Les données brutes PKLot (images 1280×720 et XML, licence CC BY 4.0, Almeida et al. 2015) sont hors dépôt,
-par exemple dans `C:\Users\<vous>\Datasets\PKLot\`. Seules les dates Train/Validation sont lues.
+par exemple dans `C:\Users\<vous>\Datasets\PKLot\`. Ces commandes ne lisent que les dates Train/Validation.
+L'évaluation unique sur le Test (`smartparking.evaluation_test`) a déjà été faite : le script refuse de se
+relancer tant que `docs/figures/v3/evaluation_test.json` existe.
 
 ```powershell
 $P = "C:\Users\<vous>\Datasets\PKLot"
-# géométrie des 256 places (audit et correction automatiques)
+# géométrie des 256 régions (audit et correction automatiques)
 .\.venv\Scripts\python.exe -m smartparking.geometrie_v3 --images-root $P\extrait\PKLot\PKLot\PUCPR --xml-root $P\xml_train_valid --cache $P\cache_v3
 # expériences Phase 3 (Train -> Validation)
 .\.venv\Scripts\python.exe -m smartparking.experiences_v3 --images-root $P\extrait\PKLot\PKLot\PUCPR --xml-root $P\xml_train_valid --cache $P\cache_v3
@@ -61,13 +91,18 @@ $P = "C:\Users\<vous>\Datasets\PKLot"
 # scénario de démonstration complet (résultats dans artifacts/demo_v3/) ; --xml-root ajoute le contrôle
 # des 100 places vérifiées des images réelles contre les XML officiels (dates Validation)
 .\.venv\Scripts\python.exe -m smartparking.demo_v3 scenario --xml-root $P\xml_train_valid
+# rapport PDF final (docs/RAPPORT_FINAL_SMARTPARKING.pdf) à partir des documents Markdown et des résultats ;
+# nécessite Chrome ou Edge installé (chemin imposable par la variable SMARTPARKING_CHROME)
+.\.venv\Scripts\python.exe -m smartparking.rapport_pdf
 ```
 
 ## 5. Problèmes fréquents
 
 | Symptôme | Cause | Solution |
 |---|---|---|
-| « MODÈLE INDISPONIBLE » | fichier de `models/v3/` ou `configs/parking_v3_256.json` absent ou modifié | restaurer les fichiers depuis git (`git checkout -- models/v3 configs/parking_v3_256.json`) |
+| « MODÈLE V3 INDISPONIBLE » | fichier de `models/v3/` ou `configs/parking_v3_256.json` absent ou modifié | restaurer les fichiers depuis git (`git checkout -- models/v3 configs/parking_v3_256.json`) |
+| Boutons **V1** et **COMPARER** grisés | fichier V1 absent ou différent de son empreinte (`models/svm_pipeline.joblib`, `models/model_info.json`, `configs/parking_auto.json`) | restaurer ces fichiers depuis git ; la V3 reste utilisable |
+| « IMAGE REFUSÉE PAR V1 — CADRAGE » | contrôle de cadrage V1 strict (640×640, sans recalage) | comportement d'origine de V1, pas une panne |
 | « IMAGE REFUSÉE — CADRAGE DIFFÉRENT » | image d'une autre caméra, ou caméra déplacée | normal : le système ne sait analyser que la caméra de référence |
 | « IMAGE REFUSÉE — FORMAT » | image trop petite ou proportions autres que 16:9 / carré | utiliser une image de la caméra |
-| Interface minuscule ou floue | mise à l'échelle Windows | l'application gère 100 % à 175 % ; redémarrer après un changement d'échelle |
+| Interface minuscule ou floue | mise à l'échelle Windows | l'application adapte ses tailles à l'échelle Windows (testée à 150 % sur un écran 1920×1080) ; redémarrer après un changement d'échelle |

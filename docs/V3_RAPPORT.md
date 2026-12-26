@@ -1,23 +1,28 @@
-# SmartParking V3 — rapport technique (256 places)
+# SmartParking V3 — rapport technique (256 régions)
 
 Tous les chiffres de ce document sont lus dans des fichiers produits par le code du dépôt :
 `docs/figures/v3/experiences_v3.json` (Phase 3), `annotations/v3/geometrie_auto/audit_rapport.json` (géométrie),
-`models/v3/model_info.json` (modèle gelé), `artifacts/demo_v3/scenario.json` (démonstration).
+`models/v3/model_info.json` (modèle gelé), `docs/figures/v3/evaluation_test.json` (Test),
+`artifacts/demo_v3/scenario.json` (démonstration ; dossier `artifacts/` non versionné, régénéré par
+`python -m smartparking.demo_v3 scenario`).
 **Le Test n'a été lu qu'une fois**, après le gel du modèle, pour l'évaluation finale unique V1/V2/V3 : voir `docs/V3_EVALUATION_TEST.md`. Rien n'a été modifié après cette lecture.
 
 V1 (`models/svm_pipeline.joblib`) et V2 (`models/v2/`) sont inchangées et servent de références.
 
 ---
 
-## 1. Le problème : 256 places, mais seulement 100 étiquetées
+## 1. Le problème : 256 régions, mais seulement 100 places étiquetées
 
 | Places | Géométrie | États libre / occupée |
 |---|---|---|
 | P001–P100 | XML PKLot officiels (polygones), table `annotations/v3/correspondance_p001_p100_xml.csv` | XML officiels |
 | P101–P256 | 156 polygones candidats dessinés à partir de l'image de référence, **jamais revus par un humain** | **aucune annotation n'existe** (ni XML, ni COCO) |
 
+**Vocabulaire** : « 256 places » désigne ici 256 **régions géométriques recensées**, pas 256 places physiques
+confirmées. Le nombre réel de places du parking n'est pas établi (voir §9, limite 8).
+
 La revue humaine A/B des 156 géométries a été abandonnée par décision de l'équipe. Il fallait donc une méthode
-**automatique** qui exploite les 256 places sans présenter comme fiable ce qui ne l'est pas.
+**automatique** qui exploite les 256 régions sans présenter comme fiable ce qui ne l'est pas.
 
 ## 2. Solutions étudiées pour P101–P256
 
@@ -47,7 +52,7 @@ explicite, jamais supprimé en silence :
 - Sélections : **141 images Train** (21 dates) et **50 images Validation** (7 dates), découpage par date (`annotations/v3/`).
 - Vignettes P001–P100 : **14 097 Train** (7 277 occupées) et **5 000 Validation** (1 982 occupées). Un état XML absent exclut la vignette ; il n'est jamais transformé en « libre ».
 
-## 4. Géométrie des 256 places
+## 4. Géométrie des 256 régions
 
 ### 4.1 Contrôle automatique (`smartparking/geometrie_v3.py`)
 
@@ -96,7 +101,7 @@ estimée sous le **5e centile des places vérifiées (95,7 %)** devient non fiab
 - 33 places estimées désactivées (P101–P105, P114, P123, P125, P136, P137, P139, P140, P144–P146, P148, P151,
   P152, P155, P157, P161, P162, P176, P195, P202, P208, P220, P222, P223, P228, P250, P254, P255), motif enregistré.
 - Périmètre final : **100 vérifiées, 106 estimées, 50 non fiables** (17 géométriques + 33 fonctionnelles).
-- Sur Validation, l'accord des 106 places estimées actives va de 88 % (minimum) à 96 % (médiane).
+- Sur Validation, l'accord des 106 régions estimées actives va de 88 % (minimum) à 96 % (médiane).
 
 ## 5. Phase 3 — choix de la méthode (Train → Validation)
 
@@ -105,7 +110,7 @@ Protocole écrit avant les résultats (`smartparking/experiences_v3.py`) : valid
 (F1 macro) ; variante finale = meilleure F1 macro Validation, puis, parmi les variantes non significativement
 différentes (McNemar exact, p ≥ 0,05), la plus simple. Toutes les C convergent ; aucune C ne tombe en bord de grille.
 
-| Variante | Résolution | Découpage | Masque | Descripteur | C | F1 CV (Train) | Exactitude Valid | Erreurs Valid (FP/FN) | p McNemar vs meilleure |
+| Variante | Résolution | Découpage | Masque | Descripteur | C | F1 CV (Train) | Exactitude Valid (seuil 0) | Erreurs Valid (FP/FN) | p McNemar vs meilleure |
 |---|---|---|---|---|---|---|---|---|---|
 | **hog_lbp_ellipse_1280** | 1280 | rectangle | ellipse | HOG+LBP | 1e-4 | 0,9963 | **99,84 %** | 6 / 2 | — |
 | hog_lbp_redresse_ellipse_1280 | 1280 | redressé | ellipse | HOG+LBP | 1e-4 | 0,9962 | 99,80 % | 6 / 4 | 0,63 |
@@ -118,14 +123,18 @@ différentes (McNemar exact, p ≥ 0,05), la plus simple. Toutes les C convergen
 | hog_640 | 640 | rectangle | — | HOG | 1e-4 | 0,9954 | 99,48 % | 21 / 5 | 0,0001 |
 | hog_lbp_redresse_1280 | 1280 | redressé | — | HOG+LBP | 1e-4 | 0,9956 | 99,48 % | 19 / 7 | 0,0001 |
 | hog_lbp_redresse_640 | 640 | redressé | — | HOG+LBP | 1e-4 | 0,9955 | 99,30 % | 28 / 7 | < 0,0001 |
-| fond_1280 | 1280 | — | — | fond vide seul (8) | 0,1 | 0,9855 | 98,44 % | 69 / 9 | < 0,0001 |
+| fond_1280 | 1280 | — | — | fond vide seul (8) | 1e-1 | 0,9855 | 98,44 % | 69 / 9 | < 0,0001 |
 | lbp_640 | 640 | rectangle | — | LBP seul (10) | 1e-3 | 0,9574 | 96,06 % | 138 / 59 | < 0,0001 |
 | lbp_1280 | 1280 | rectangle | — | LBP seul (10) | 1e-3 | 0,9558 | 95,90 % | 132 / 73 | < 0,0001 |
+
+Les exactitudes du tableau sont mesurées au seuil 0 du SVM, comme pour toutes les variantes. Au seuil retenu
+ensuite (−0,15, voir ci-dessous), la variante choisie donne 99,82 % sur Validation (8 FP / 1 FN) : c'est le
+« modèle de base » du §6.
 
 Ce qu'il faut retenir :
 
 - **Masque elliptique** : c'est le facteur décisif. Il supprime les coins du rectangle, où débordent les voitures voisines (de −15 à −6 faux positifs).
-- **1280 contre 640** : les variantes avec ellipse ne sont pas significativement différentes (p = 0,25). On garde 1280 parce que c'est la meilleure F1 et la résolution native de la caméra (pas d'étirement 640×640).
+- **1280 contre 640** : les variantes avec ellipse ne sont pas significativement différentes (p = 0,25). On garde 1280 parce que c'est la meilleure F1 Validation et, selon la règle écrite à l'avance, la variante la plus simple (pas de rééchantillonnage) ; c'est aussi la résolution native de la caméra (pas d'étirement 640×640).
 - **HOG contre LBP** : HOG porte presque toute l'information (99,58 % seul). LBP seul (10 nombres) ne suffit pas (95,9 %), mais il complète HOG.
 - **Redressement de perspective** : sans gain significatif, et il dépend d'une géométrie exacte des 4 coins, qu'on n'a pas pour P101+.
 - **Seuil et marge** : choisis sur les scores hors pli de Train : seuil −0,15, marge 0. L'objectif de 99,5 % d'exactitude sur les décisions est atteint sans zone d'incertitude pour P001–P100. L'incertitude vient donc du désaccord avec le signal « fond vide » sur les places estimées.
@@ -153,9 +162,11 @@ modèle augmenté sans réajustement (4 faux positifs de plus sur Validation).
 
 ### Contrôle de cadrage V3
 
-Le contrôle V2 (ORB en 640×640) refusait **37 % des images Train de la bonne caméra** (aube, pluie, soir).
+Le contrôle de cadrage utilisé au premier gel, de type V2, refusait **37 % des images Train de la bonne caméra**
+(52 sur 141 avec la meilleure option de masque ; aube, pluie, soir). Source : `model_info.json` du premier gel,
+archivé hors du dépôt (`Datasets/PKLot/archives_gel_v3/gel_1_cadrage_v2/`).
 Le contrôle V3 cherche les points ORB en 1280×720 après égalisation CLAHE, avec un masque qui exclut les
-256 places et les seuils V2 transposés à l'échelle 1280. Il a été choisi sur Train seulement.
+256 régions et les seuils V2 transposés à l'échelle 1280. Il a été choisi sur Train seulement.
 
 | | Acceptées | Dérive corrigée (médiane / max) |
 |---|---|---|
@@ -186,7 +197,7 @@ flowchart LR
     D -- ok / avertissement --> E{Cadrage ORB + CLAHE<br/>zones statiques}
     E -- non vérifiable / déplacée --> R3[Refus : cadrage<br/>aucune prédiction]
     E -- accepté --> F[Recalage affine]
-    F --> G[256 places<br/>vérifiées / estimées / non fiables]
+    F --> G[256 régions<br/>vérifiées / estimées / non fiables]
     G --> H[Vignettes 96×96<br/>masque elliptique]
     H --> I[HOG + LBP<br/>4 366 valeurs]
     I --> J[StandardScaler + LinearSVC]
@@ -225,12 +236,38 @@ SVM < 0,01 s.
 ## 9. Limites (à dire au jury)
 
 1. **Places estimées** : aucune vérité terrain. Leur exactitude n'est pas mesurée ; l'indicateur de §4.2 donne seulement un ordre de grandeur (≈ 90 à 96 % pour un décalage d'un quart de place). Elles sont affichées en pointillés.
-2. **50 places non analysées sur 256**, toujours affichées en gris avec leur motif.
+2. **50 régions non analysées sur 256**, toujours affichées en gris avec leur motif.
 3. **Circularité du pseudo-étiquetage et du contrôle fonctionnel** : les deux utilisent le SVM et le signal « fond vide ».
 4. **Test évalué une seule fois, mais pas vierge.** Il avait déjà servi à évaluer V1 et V2 : il n'est donc pas totalement neuf dans l'histoire du projet. De plus, les jours consécutifs (ex. Validation 17/09, Test 18/09) peuvent partager des voitures garées la nuit. Point faible mesuré : les fins d'après-midi (99,31 % après 16 h). Détails dans `docs/V3_EVALUATION_TEST.md` §9.
 5. **Une seule caméra** : le système ne s'applique qu'au cadrage de référence ; toute autre vue est refusée.
 6. **Biais de seuil** : sur Validation comme en démo, les erreurs sont surtout des faux positifs proches du seuil. On ne réajuste pas le seuil après coup.
 7. **Temps** : environ 2 s par image sur ce portable (CPU), suffisant pour une caméra fixe, pas pour de la vidéo.
+8. **Régions recensées ≠ places physiques.** La configuration V3 recense 256 régions géométriques candidates :
+   100 places vérifiées (polygones XML officiels), 106 régions estimées analysées et 50 régions non analysées.
+   Ce nombre n'est pas celui des places physiques du parking, qui n'est pas établi. Au moins 4 régions non
+   analysées sont des doublons visuellement confirmés d'une autre région (P239, P245, P248 et P244, doublons de
+   P029, P048, P071 et P243). Trois autres paires de régions non analysées se chevauchent (P112/P113, P193/P194,
+   P206/P207) sans qu'on puisse dire s'il s'agit d'une ou de deux places. Les compteurs de l'application ne portent
+   que sur les 206 régions analysées ; aucun doublon n'est compté deux fois.
+9. **Découpage par rectangle englobant.** Il a été choisi en Phase 3 sur P001–P100 (places grandes et presque
+   droites). Il est mal adapté aux petites régions lointaines (P126 : 35×18 px agrandis en 96×96, soit ×2,74 en
+   largeur et ×5,33 en hauteur) et aux régions obliques (P241 : le polygone n'occupe qu'environ la moitié de son
+   rectangle ; P246 : une voiture garée hors du polygone entre dans le rectangle).
+10. **Ombre mouchetée du matin (image de démonstration 01, 15/10/2012 07:00, parking vide).** Sur les 9 régions
+    classées occupées, **2 sont des faux positifs confirmés par le XML** (P070, P077) et **7 sont des faux positifs
+    estimés visuellement**, sans vérité terrain (P118, P126, P127, P129, P153, P181, P217). Sur les 14
+    incertaines, **8 sont probablement trop prudentes** (P119, P120, P169, P172, P173, P183, P197, P198 : SVM
+    « libre », signal « parking vide » trompé) et **6 montrent le mécanisme d'incertitude qui fonctionne**
+    (P124, P128, P130, P175, P180, P246 : SVM « occupée » à tort, signal « vide » juste). Cause : la lumière
+    rasante à travers les arbres crée des contours que HOG confond avec une voiture, alors que l'image « parking
+    vide » est construite à partir d'images d'aube sans soleil. Géométrie (recouvrement 1,000 avec le XML pour
+    P070 et P077), recalage (3 décisions sur 206 changent sans lui) et qualité d'image ont été écartés. Sur
+    56 images de Validation entièrement libres d'après le XML, le défaut se concentre entre 6 h et 7 h ; il est absent
+    de 8 h à 16 h, et de 17 h à 19 h il reste 1 à 2 régions estimées classées occupées (P133, P120, P199). Les
+    images de 6 h–7 h viennent toutes d'une seule date (15/10). Ce diagnostic a été fait avec des scripts d'exploration non
+    versionnés ; il est reproductible dans l'application (image 01). **Décision : V3 conservée telle quelle**,
+    aucun seuil, descripteur ni modèle modifié après le Test ; une « V3.1 » ne pourrait plus être évaluée sur un
+    Test indépendant.
 
 ## 10. Reproduction
 
