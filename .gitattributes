@@ -4,3 +4,8 @@ annotations/** -text
 models/v3/** -text
 configs/parking_v3_256.json -text
 demo_images/v3/** -text
+
+# Preserve the exact bytes verified by the UFPR04 runtime.
+configs/parking_ufpr04.json -text
+configs/parking_ufpr04_secteurs_experimental.json -text
+models/ufpr04/** -text

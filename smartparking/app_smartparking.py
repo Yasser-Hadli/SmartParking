@@ -20,11 +20,14 @@ import cv2
 import numpy as np
 
 from smartparking import pipeline_v3 as P
+from smartparking import hybride_v3 as H
+from smartparking import pipeline_ufpr04 as U
 from smartparking import v1_vue as V1
 from smartparking.app_demo import COL, bgr_to_png_b64, display_name, fit_size, fr_number, read_image
 
 ROOT = Path(__file__).resolve().parents[1]
 DEMO_DIR = ROOT / "demo_images" / "v3"
+DEMO_UFPR04 = ROOT / "demo_images" / "ufpr04"
 ARTIFACTS = ROOT / "artifacts"
 SUFFIXES = (".jpg", ".jpeg", ".png")
 log = logging.getLogger("smartparking.app")
@@ -171,22 +174,24 @@ def save_result(result: P.Analyse, png_path: Path, source: str | None) -> Path:
 
 
 # ============================================================== versions V1 / V3 (fonctions testées)
-MODES = ("v3", "v1", "compare")
-MODE_LABEL = dict(v3="V3 · 256 RÉGIONS", v1="V1 · 100 PLACES", compare="COMPARER V1 / V3")
+MODES = ("v3", "ufpr04", "hybride", "v1", "compare")
+MODE_LABEL = dict(ufpr04="UFPR04 · 28 PLACES", v3="V3 · 256 RÉGIONS", hybride="V3 HYBRIDE", v1="V1 · 100 PLACES", compare="COMPARER V1 / V3")
 MODE_NOTE = dict(
+    ufpr04="Caméra UFPR04 : 28 places annotées au centre. Les zones hors contours ne sont pas surveillées.",
     v3="Version finale : 256 régions (places vérifiées, estimées et non analysées), classe « incertaine ».",
+    hybride="Expérimental : SVM V3 et détecteur auxiliaire ; les désaccords sont incertains, pas des erreurs prouvées.",
     v1="Version initiale de l'équipe : 100 places P001–P100, rectangles, deux états seulement (pas d'incertaine).",
     compare="Même image, deux pipelines réels. Un désaccord V1/V3 n'est pas une erreur : aucune annotation n'est lue.")
 
 
 def versions_for(mode: str) -> tuple[str, ...]:
     """Pipelines à exécuter pour un mode d'affichage."""
-    return {"v3": ("v3",), "v1": ("v1",), "compare": ("v1", "v3")}[mode]
+    return {"ufpr04": ("ufpr04",), "v3": ("v3",), "hybride": ("hybride",), "v1": ("v1",), "compare": ("v1", "v3")}[mode]
 
 
 def mode_available(mode: str, has_v3: bool, has_v1: bool) -> bool:
     """Un mode n'est proposé que si tous ses pipelines sont chargés : V3 ne dépend jamais de V1."""
-    have = dict(v3=has_v3, v1=has_v1)
+    have = dict(ufpr04=has_v3, v3=has_v3, hybride=has_v3, v1=has_v1)
     return all(have[v] for v in versions_for(mode))
 
 
@@ -318,6 +323,22 @@ def side_by_side(left: np.ndarray, right: np.ndarray, titles: tuple[str, str]) -
 def save_outputs(mode: str, results: dict, png_path: Path, source: str | None, info3: dict | None = None) -> Path:
     """Enregistre l'image annotée et son rapport JSON pour le mode affiché ; refuse un résultat refusé."""
     r1, r3 = results.get("v1"), results.get("v3")
+    if mode == "ufpr04":
+        r = results.get("ufpr04")
+        if r is None or r.statut != "analysee":
+            raise ValueError("Aucun résultat UFPR04 à enregistrer.")
+        payload = P.report(r, source)
+        payload["mode"] = "UFPR04 — 28 places XML, périmètre central"
+        return _write_outputs(png_path, P.render(r, show_ids=True), payload)
+    if mode == "hybride":
+        r = results.get("hybride")
+        if r is None or r.statut != "analysee":
+            raise ValueError("Aucun résultat hybride à enregistrer.")
+        payload = P.report(r, source)
+        payload["mode"] = "hybride expérimental"
+        payload["vehicules"] = [dict(boite=v.box, score=v.score, classe=v.classe, place=v.place, statut=v.statut)
+                                for v in getattr(r, "vehicles", [])]
+        return _write_outputs(png_path, H.render(r, show_ids=True), payload)
     if mode == "v3":
         if r3 is None or r3.statut != "analysee":
             raise ValueError("Aucun résultat V3 à enregistrer.")
@@ -344,7 +365,7 @@ def save_outputs(mode: str, results: dict, png_path: Path, source: str | None, i
 
 
 # ============================================================== interface
-def run_app() -> None:  # pragma: no cover - boucle graphique
+def run_app(on_ready=None) -> None:  # pragma: no cover - boucle graphique
     import tkinter as tk
     import tkinter.font as tkfont
     from tkinter import filedialog, ttk
@@ -423,9 +444,10 @@ def run_app() -> None:  # pragma: no cover - boucle graphique
             self.root = root
             self.k = max(1.0, root.winfo_fpixels("1i") / 96.0)
             self.model, self.error = None, None
+            self.ufpr04, self.ufpr04_error = None, None
             self.v1, self.v1_error = None, None
-            self.mode = "v3"                   # V3 reste le fonctionnement par défaut
-            self.demos = list_demo_images()
+            self.mode = "ufpr04"               # périmètre de soutenance ; V3 reste accessible
+            self.demos = list_demo_images(DEMO_UFPR04)
             self.path: Path | None = None
             self.image: np.ndarray | None = None
             self.results: dict = {}            # "v1" / "v3" -> résultat pour l'image et le mode diagnostic courants
@@ -434,6 +456,7 @@ def run_app() -> None:  # pragma: no cover - boucle graphique
             self.token, self.busy = 0, False
             self.queue: "queue.Queue" = queue.Queue()
             self.show_ids = tk.BooleanVar(value=False)
+            self.show_vehicles = tk.BooleanVar(value=True)
             self.diagnostic = tk.BooleanVar(value=False)
             self._window()
             self._fonts()
@@ -505,16 +528,16 @@ def run_app() -> None:  # pragma: no cover - boucle graphique
             self.label(wrap, "SMARTPARKING", self.f_hero).pack(anchor="w")
             self.label(wrap, "SURVEILLANCE INTELLIGENTE DES PLACES DE STATIONNEMENT", self.f_label,
                        COL["info"]).pack(anchor="w", pady=(0, S(10)))
-            self.label(wrap, "À partir d'une seule image de la caméra fixe du parking, SmartParking vérifie l'image, "
-                             "localise 256 régions (100 places vérifiées, 106 estimées, 50 écartées), puis indique pour "
-                             "chaque région analysée si elle est libre, occupée ou incertaine.", self.f_body, COL["muted"], wraplength=S(820)).pack(anchor="w")
+            self.label(wrap, "Sur la vue UFPR04, SmartParking analyse 28 places annotées au centre de l'image. "
+                             "Les zones hors de ces contours ne sont pas surveillées. Les autres versions restent accessibles.",
+                       self.f_body, COL["muted"], wraplength=S(820)).pack(anchor="w")
             steps = tk.Frame(wrap, bg=COL["bg"])
             steps.pack(anchor="w", pady=S(22), fill="x")
             for i, (t, d) in enumerate((
                     ("1  Contrôle de l'image", "Format, luminosité, netteté et cadrage de la caméra : une image "
                                                "inexploitable est refusée, jamais analysée en silence."),
-                    ("2  Localisation des places", "100 places vérifiées (XML officiels) et des places estimées "
-                                                   "par contrôle automatique ; les autres restent signalées."),
+                    ("2  Localisation des places", "UFPR04 : 28 places XML dans le périmètre central ; "
+                                                   "les places hors contours ne sont pas analysées."),
                     ("3  Classification", "Descripteurs HOG + LBP et SVM linéaire ; une décision trop proche du "
                                           "seuil est déclarée incertaine."))):
                 c = Card(steps, self, pad=16)
@@ -576,6 +599,8 @@ def run_app() -> None:  # pragma: no cover - boucle graphique
                             style="Dark.TCheckbutton", command=self.mode_changed).pack(side="right")
             ttk.Checkbutton(bar, text="Numéros des places", variable=self.show_ids, style="Dark.TCheckbutton",
                             command=self.redraw).pack(side="right", padx=S(14))
+            ttk.Checkbutton(bar, text="Alertes véhicules", variable=self.show_vehicles, style="Dark.TCheckbutton",
+                            command=self.redraw).pack(side="right")
             body = tk.Frame(m, bg=COL["bg"])
             body.grid(row=2, column=0, sticky="nsew", padx=S(22), pady=(0, S(10)))
             body.columnconfigure(0, weight=1)
@@ -702,6 +727,11 @@ def run_app() -> None:  # pragma: no cover - boucle graphique
 
         def _load(self):
             self.model, self.error = load_engine()
+            try:
+                self.ufpr04 = U.load_model()
+            except Exception as exc:
+                self.ufpr04_error = str(exc)
+                log.warning("UFPR04 indisponible : %s", exc)
             self.v1, self.v1_error = V1.charger_v1()   # chargement indépendant : un échec de V1 ne bloque pas V3
             if self.v1_error:
                 log.warning(self.v1_error)
@@ -715,14 +745,10 @@ def run_app() -> None:  # pragma: no cover - boucle graphique
                 self.status_chip.configure(text="● MODÈLE V3 INDISPONIBLE", fg=COL["occupied"])
             else:
                 i = self.model.info
-                per = i["perimetre"]
-                v = i["validation_p001_p100"]["au_seuil"]
                 self.home_status_title.configure(text="SYSTÈME PRÊT", fg=COL["free"])
                 self.home_status_text.configure(text=(
-                    f"Modèle V3 « {i['variante']['nom']} » (SVM linéaire, C = {i['variante']['C']:g}) · "
-                    f"{per['verifiee']} places vérifiées, {per['estimee']} estimées, {per['non_fiable']} non fiables · "
-                    f"exactitude Validation (P001–P100) {pct(v['accuracy'])} · test final : "
-                    f"{test_final_v3(i)}.").replace(" %", "\u00a0%") + v1_txt)   # « 99,8 % » jamais coupé avant « % »
+                    f"Modèle V3 « {i['variante']['nom']} » chargé. UFPR04 : 28 places, zone centrale seulement. "
+                    "Les performances historiques V3 ne sont pas attribuées à cette caméra." + v1_txt))
                 self.home_status.set_outline(COL["free"])
                 self.status_chip.configure(text="● SYSTÈME PRÊT", fg=COL["free"])
             for b in (self.b_start, self.b_home_import):
@@ -734,13 +760,20 @@ def run_app() -> None:  # pragma: no cover - boucle graphique
         def mode_texts(self):
             md = self.mode
             note = MODE_NOTE[md]
-            if md != "v3" and self.v1 is None:
+            if md == "ufpr04" and self.ufpr04 is None:
+                note = self.ufpr04_error or "Caméra UFPR04 indisponible."
+            if md in ("v1", "compare") and self.v1 is None:
                 note = self.v1_error or "V1 indisponible."
             self.legend_note.configure(text=dict(
+                ufpr04="28 places centrales XML · hors contours : non surveillé",
                 v3="Trait plein = géométrie vérifiée · pointillés = géométrie estimée",
+                hybride="Magenta = non associé, ambigu ou région non analysée ; à vérifier",
                 v1="V1 : rectangles, ni incertaine ni non analysée",
                 compare="Gauche V1 · droite V3 (pointillés = estimée)")[md])
-            if md == "v3" and self.model is not None:
+            if md == "ufpr04":
+                threshold = self.ufpr04.info["incertitude"]["seuil"] if self.ufpr04 else 0.15
+                txt = f"HOG/LBP/SVM V3 figé · seuil UFPR04 {threshold:+.2f} calibré sur Validation · aucune annotation lue pendant l'analyse"
+            elif md in ("v3", "hybride") and self.model is not None:
                 i = self.model.info
                 txt = (f"Modèle V3 · {i['variante']['nom']} · C={i['variante']['C']:g} · seuil {i['incertitude']['seuil']:+.2f}"
                        f" · marge ±{i['incertitude']['marge']:.2f} · aucune annotation n'est lue pendant l'analyse")
@@ -761,7 +794,17 @@ def run_app() -> None:  # pragma: no cover - boucle graphique
         def set_mode(self, md):
             if md == self.mode or not self.engines_ok(md):
                 return
+            previous_demo_dirs = {DEMO_DIR.resolve(), DEMO_UFPR04.resolve()}
+            was_demo = self.path is not None and self.path.parent.resolve() in previous_demo_dirs
+            camera_changed = (self.mode == "ufpr04") != (md == "ufpr04")
             self.mode, self.selected = md, None
+            if camera_changed:
+                directory = DEMO_UFPR04 if md == "ufpr04" else DEMO_DIR
+                self.demos = list_demo_images(directory)
+                self.combo.configure(values=[label for _, label in self.demos])
+                if was_demo and self.demos:
+                    self.combo.current(0)
+                    self.choose_demo(0)
             self.mode_texts()
             if self.image is not None and all(v in self.results for v in versions_for(md)):
                 self.show_result()                 # déjà calculé pour cette image : affichage immédiat
@@ -774,6 +817,8 @@ def run_app() -> None:  # pragma: no cover - boucle graphique
             self.update_buttons()
 
         def engines_ok(self, mode=None):
+            if (mode or self.mode) == "ufpr04":
+                return self.ufpr04 is not None
             return mode_available(mode or self.mode, self.model is not None, self.v1 is not None)
 
         def update_buttons(self):
@@ -845,7 +890,7 @@ def run_app() -> None:  # pragma: no cover - boucle graphique
             todo = [v for v in need if v not in self.results] or list(need)
             self.token += 1
             token, image, diag = self.token, self.image, self.diagnostic.get()
-            model, v1 = self.model, self.v1
+            model, v1, ufpr04 = self.model, self.v1, self.ufpr04
             for v in todo:
                 self.results.pop(v, None)
             self.selected, self.busy = None, True
@@ -860,8 +905,14 @@ def run_app() -> None:  # pragma: no cover - boucle graphique
                 out = {}
                 try:
                     for v in todo:
-                        out[v] = (V1.analyse_v1(image, v1, contourner_cadrage=diag) if v == "v1"
-                                  else P.analyse(image, model, contourner_cadrage=diag))
+                        if v == "v1":
+                            out[v] = V1.analyse_v1(image, v1, contourner_cadrage=diag)
+                        elif v == "hybride":
+                            out[v] = H.analyse(image, H.load_model(), H.Detector(), contourner_cadrage=diag)
+                        elif v == "ufpr04":
+                            out[v] = U.analyse(image, ufpr04, contourner_cadrage=diag)
+                        else:
+                            out[v] = P.analyse(image, model, contourner_cadrage=diag)
                     self.queue.put((token, out, None))
                 except Exception as exc:  # erreur inattendue : message clair, détail en console
                     log.exception("Analyse impossible")
@@ -920,7 +971,7 @@ def run_app() -> None:  # pragma: no cover - boucle graphique
             elif self.mode == "v1":
                 self.show_v1(self.results["v1"])
             else:
-                self.show_v3(self.results["v3"])
+                self.show_v3(self.results[self.mode])
 
         def show_v3(self, r):
             s = summary(r)
@@ -940,6 +991,9 @@ def run_app() -> None:  # pragma: no cover - boucle graphique
                 f"Vérifiées ({ve['total']}) : {ve['libre']} libres · {ve['occupee']} occupées · {ve['incertaine']} incertaines\n"
                 f"Estimées ({es['total']}) : {es['libre']} libres · {es['occupee']} occupées · {es['incertaine']} incertaines\n"
                 "Taux calculé sur les places décidées (libres + occupées)."))
+            if self.mode == "ufpr04":
+                self.breakdown.configure(text=("Périmètre central : 28 places XML. Les zones hors contours ne sont pas surveillées.\n"
+                                               "Taux calculé sur les places décidées (libres + occupées)."))
             c = r.cadrage
             if r.diagnostic:
                 title, col = "MODE DIAGNOSTIC — CADRAGE CONTOURNÉ", COL["uncertain"]
@@ -952,6 +1006,13 @@ def run_app() -> None:  # pragma: no cover - boucle graphique
             if r.avertissements:
                 txt += "\n⚠ " + "\n⚠ ".join(a for a in r.avertissements if "DIAGNOSTIC" not in a)
                 col = COL["uncertain"] if not r.diagnostic else col
+            if self.mode == "hybride":
+                vs = getattr(r, "vehicles", [])
+                txt += (f"\nDétecteur expérimental : {len(vs)} véhicules détectés, "
+                        f"{sum(v.statut != 'associé' for v in vs)} à vérifier. "
+                        "Un cadre magenta ne prouve pas une place manquante.")
+            if self.mode == "ufpr04":
+                txt += "\nSeules les 28 places centrales encadrées sont analysées ; le reste de l'image est hors périmètre."
             self.banner_title.configure(text=title, fg=col)
             self.banner_text.configure(text=txt)
             self.banner.set_outline(col)
@@ -1059,8 +1120,11 @@ def run_app() -> None:  # pragma: no cover - boucle graphique
                 r = self.results.get(v)
                 ok = r is not None and r.statut == "analysee"
                 if ok:
-                    rend = P.render if v == "v3" else V1.render_v1
-                    img = rend(r, show_ids=self.show_ids.get(), highlight=self.selected)
+                    rend = H.render if v == "hybride" else P.render if v in ("v3", "ufpr04") else V1.render_v1
+                    kw = dict(show_ids=self.show_ids.get(), highlight=self.selected)
+                    if v == "hybride":
+                        kw["show_vehicles"] = self.show_vehicles.get()
+                    img = rend(r, **kw)
                 else:
                     img = self.image
                 w, h = fit_size(img.shape[1], img.shape[0], max(4, bw - 4), max(4, bh - 4))
@@ -1144,7 +1208,8 @@ def run_app() -> None:  # pragma: no cover - boucle graphique
                 self.set_detail(detail_text_v1(p), COL["text"])
                 vigs = [p.vignette] if p.vignette is not None else []
             else:
-                self.set_detail(detail_text(p, self.model.info), COL["text"])
+                info = self.ufpr04.info if v == "ufpr04" else self.model.info
+                self.set_detail(detail_text(p, info), COL["text"])
                 vigs = [p.vignette] if p.vignette is not None else []
             if vigs:
                 n = self.S(80)
@@ -1193,18 +1258,16 @@ def run_app() -> None:  # pragma: no cover - boucle graphique
                 self.banner_text.configure(text=f"Enregistrement impossible : {exc}")
 
     root = tk.Tk()
-    App(root)
+    app = App(root)
+    if on_ready is not None:
+        root.after(100, lambda: on_ready(app))
     root.mainloop()
 
 
 def main() -> None:  # pragma: no cover - point d'entrée graphique
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s : %(message)s")
-    try:
-        import ctypes
-        ctypes.windll.shcore.SetProcessDpiAwareness(1)
-    except Exception:
-        pass
-    run_app()
+    from smartparking.app_premium import main as premium_main
+    premium_main()
 
 
 if __name__ == "__main__":

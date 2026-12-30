@@ -237,7 +237,13 @@ def test_no_original_model_or_configuration_is_modified(frozen_before, r1_01, r3
     after = {f: sha(ROOT / f) for f in frozen_before}
     assert after == frozen_before
     reference = json.loads(EVAL.read_text(encoding="utf-8"))["empreintes_avant"]
-    assert all(after[f] == reference[f] for f in after)       # = empreintes gelées de l'évaluation Test
+    # L'archive peut normaliser CRLF en LF à l'extraction. L'empreinte doit
+    # correspondre exactement à l'une des deux représentations, sans autre changement.
+    for f, digest in after.items():
+        data = (ROOT / f).read_bytes()
+        crlf_digest = (hashlib.sha256(data.replace(b"\n", b"\r\n")).hexdigest()
+                       if Path(f).suffix in (".json", ".csv") and b"\r\n" not in data else None)
+        assert digest == reference[f] or crlf_digest == reference[f]
 
 
 def test_preprocessing_notes_quote_the_frozen_parameters(v1, v3):

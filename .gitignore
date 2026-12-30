@@ -22,3 +22,12 @@ artifacts/
 livraison_equipe/
 /data/
 /livraison_equipe*/
+
+# Local secrets and runtime databases
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.sqlite
+*.sqlite3

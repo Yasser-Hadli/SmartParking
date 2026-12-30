@@ -360,7 +360,7 @@ def analyse(image: np.ndarray, model: ModelV3, contourner_cadrage: bool = False)
     accord = set(inc.get("accord_fond_pour", ["estimee"]))
     results = {}
     for p, s, e, crop, g in zip(analysed, scores, labels, crops, sig):
-        motif = ""
+        motif = "score SVM trop proche du seuil de décision" if e == "incertaine" else ""
         if p.fiabilite in accord and e in ("libre", "occupee"):
             fond_occ = g > inc["seuil_signal_fond"]
             if fond_occ != (e == "occupee"):
@@ -376,7 +376,7 @@ def analyse(image: np.ndarray, model: ModelV3, contourner_cadrage: bool = False)
 
 
 # ============================================================== rendu
-COLORS = dict(libre=(149, 201, 54), occupee=(112, 107, 240), incertaine=(75, 184, 242), non_fiable=(150, 135, 124))
+COLORS = dict(libre=(149, 201, 54), occupee=(112, 107, 240), incertaine=(0, 220, 255), non_fiable=(160, 160, 160))
 
 
 def _dashed(img, pts, color, thick=1, dash=6):
@@ -388,7 +388,8 @@ def _dashed(img, pts, color, thick=1, dash=6):
             cv2.line(img, tuple(np.int32(np.rint(p))), tuple(np.int32(np.rint(q))), color, thick, cv2.LINE_AA)
 
 
-def render(result: Analyse, show_ids: bool = False, alpha: float = 0.28, highlight: str | None = None) -> np.ndarray:
+def render(result: Analyse, show_ids: bool = False, alpha: float = 0.28, highlight: str | None = None,
+           show_unanalysed_ids: bool = False) -> np.ndarray:
     """Image annotée : plein = place vérifiée, pointillés = place estimée, gris = non fiable (non classée)."""
     img = result.image.copy()
     if result.statut != "analysee":
@@ -408,7 +409,7 @@ def render(result: Analyse, show_ids: bool = False, alpha: float = 0.28, highlig
             _dashed(img, p.polygon, col, 1, dash=4)
         if p.id == highlight:
             cv2.polylines(img, [np.int32(np.rint(p.polygon))], True, (255, 255, 255), 3, cv2.LINE_AA)
-        if show_ids and p.etat != "non_fiable":   # région non analysée : numéro seulement dans le panneau de détail
+        if show_ids and (p.etat != "non_fiable" or show_unanalysed_ids):
             c = p.polygon.mean(0)
             cv2.putText(img, p.id[1:], (int(c[0]) - 9, int(c[1]) + 4), cv2.FONT_HERSHEY_PLAIN, 0.8, (255, 255, 255), 1,
                         cv2.LINE_AA)
