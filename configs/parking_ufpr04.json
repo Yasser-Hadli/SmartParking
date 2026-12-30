@@ -1,0 +1,683 @@
+{
+  "reference": {
+    "camera_id": "pklot_ufpr04_decembre",
+    "image": "models/ufpr04/reference.jpg",
+    "width": 1280,
+    "height": 720
+  },
+  "description": "28 places annotées UFPR04 : zone centrale seulement, géométrie fixe apprise sur une image Train.",
+  "regions": [
+    {
+      "id": "P001",
+      "type": "polygon",
+      "points": [
+        [
+          720,
+          549
+        ],
+        [
+          805,
+          665
+        ],
+        [
+          715,
+          698
+        ],
+        [
+          644,
+          582
+        ]
+      ],
+      "fiabilite": "verifiee",
+      "source": "PKLot UFPR04 reference Train"
+    },
+    {
+      "id": "P002",
+      "type": "polygon",
+      "points": [
+        [
+          769,
+          451
+        ],
+        [
+          849,
+          534
+        ],
+        [
+          789,
+          586
+        ],
+        [
+          701,
+          489
+        ]
+      ],
+      "fiabilite": "verifiee",
+      "source": "PKLot UFPR04 reference Train"
+    },
+    {
+      "id": "P003",
+      "type": "polygon",
+      "points": [
+        [
+          806,
+          399
+        ],
+        [
+          879,
+          466
+        ],
+        [
+          823,
+          499
+        ],
+        [
+          747,
+          425
+        ]
+      ],
+      "fiabilite": "verifiee",
+      "source": "PKLot UFPR04 reference Train"
+    },
+    {
+      "id": "P004",
+      "type": "polygon",
+      "points": [
+        [
+          829,
+          323
+        ],
+        [
+          900,
+          383
+        ],
+        [
+          862,
+          430
+        ],
+        [
+          771,
+          356
+        ]
+      ],
+      "fiabilite": "verifiee",
+      "source": "PKLot UFPR04 reference Train"
+    },
+    {
+      "id": "P005",
+      "type": "polygon",
+      "points": [
+        [
+          850,
+          282
+        ],
+        [
+          918,
+          322
+        ],
+        [
+          891,
+          368
+        ],
+        [
+          810,
+          311
+        ]
+      ],
+      "fiabilite": "verifiee",
+      "source": "PKLot UFPR04 reference Train"
+    },
+    {
+      "id": "P006",
+      "type": "polygon",
+      "points": [
+        [
+          863,
+          231
+        ],
+        [
+          938,
+          271
+        ],
+        [
+          909,
+          309
+        ],
+        [
+          832,
+          262
+        ]
+      ],
+      "fiabilite": "verifiee",
+      "source": "PKLot UFPR04 reference Train"
+    },
+    {
+      "id": "P007",
+      "type": "polygon",
+      "points": [
+        [
+          884,
+          194
+        ],
+        [
+          956,
+          231
+        ],
+        [
+          928,
+          265
+        ],
+        [
+          851,
+          221
+        ]
+      ],
+      "fiabilite": "verifiee",
+      "source": "PKLot UFPR04 reference Train"
+    },
+    {
+      "id": "P008",
+      "type": "polygon",
+      "points": [
+        [
+          904,
+          166
+        ],
+        [
+          978,
+          200
+        ],
+        [
+          951,
+          226
+        ],
+        [
+          874,
+          189
+        ]
+      ],
+      "fiabilite": "verifiee",
+      "source": "PKLot UFPR04 reference Train"
+    },
+    {
+      "id": "P009",
+      "type": "polygon",
+      "points": [
+        [
+          920,
+          137
+        ],
+        [
+          982,
+          162
+        ],
+        [
+          970,
+          189
+        ],
+        [
+          897,
+          159
+        ]
+      ],
+      "fiabilite": "verifiee",
+      "source": "PKLot UFPR04 reference Train"
+    },
+    {
+      "id": "P010",
+      "type": "polygon",
+      "points": [
+        [
+          618,
+          563
+        ],
+        [
+          648,
+          630
+        ],
+        [
+          485,
+          685
+        ],
+        [
+          470,
+          603
+        ]
+      ],
+      "fiabilite": "verifiee",
+      "source": "PKLot UFPR04 reference Train"
+    },
+    {
+      "id": "P011",
+      "type": "polygon",
+      "points": [
+        [
+          776,
+          281
+        ],
+        [
+          797,
+          317
+        ],
+        [
+          698,
+          348
+        ],
+        [
+          678,
+          310
+        ]
+      ],
+      "fiabilite": "verifiee",
+      "source": "PKLot UFPR04 reference Train"
+    },
+    {
+      "id": "P012",
+      "type": "polygon",
+      "points": [
+        [
+          808,
+          242
+        ],
+        [
+          827,
+          273
+        ],
+        [
+          725,
+          299
+        ],
+        [
+          711,
+          262
+        ]
+      ],
+      "fiabilite": "verifiee",
+      "source": "PKLot UFPR04 reference Train"
+    },
+    {
+      "id": "P013",
+      "type": "polygon",
+      "points": [
+        [
+          834,
+          198
+        ],
+        [
+          853,
+          233
+        ],
+        [
+          751,
+          254
+        ],
+        [
+          736,
+          214
+        ]
+      ],
+      "fiabilite": "verifiee",
+      "source": "PKLot UFPR04 reference Train"
+    },
+    {
+      "id": "P014",
+      "type": "polygon",
+      "points": [
+        [
+          848,
+          168
+        ],
+        [
+          868,
+          201
+        ],
+        [
+          771,
+          213
+        ],
+        [
+          760,
+          186
+        ]
+      ],
+      "fiabilite": "verifiee",
+      "source": "PKLot UFPR04 reference Train"
+    },
+    {
+      "id": "P015",
+      "type": "polygon",
+      "points": [
+        [
+          876,
+          142
+        ],
+        [
+          885,
+          174
+        ],
+        [
+          806,
+          179
+        ],
+        [
+          798,
+          150
+        ]
+      ],
+      "fiabilite": "verifiee",
+      "source": "PKLot UFPR04 reference Train"
+    },
+    {
+      "id": "P016",
+      "type": "polygon",
+      "points": [
+        [
+          403,
+          250
+        ],
+        [
+          438,
+          300
+        ],
+        [
+          386,
+          327
+        ],
+        [
+          361,
+          267
+        ]
+      ],
+      "fiabilite": "verifiee",
+      "source": "PKLot UFPR04 reference Train"
+    },
+    {
+      "id": "P017",
+      "type": "polygon",
+      "points": [
+        [
+          456,
+          213
+        ],
+        [
+          486,
+          262
+        ],
+        [
+          438,
+          280
+        ],
+        [
+          408,
+          231
+        ]
+      ],
+      "fiabilite": "verifiee",
+      "source": "PKLot UFPR04 reference Train"
+    },
+    {
+      "id": "P018",
+      "type": "polygon",
+      "points": [
+        [
+          501,
+          179
+        ],
+        [
+          534,
+          221
+        ],
+        [
+          492,
+          246
+        ],
+        [
+          458,
+          201
+        ]
+      ],
+      "fiabilite": "verifiee",
+      "source": "PKLot UFPR04 reference Train"
+    },
+    {
+      "id": "P019",
+      "type": "polygon",
+      "points": [
+        [
+          536,
+          150
+        ],
+        [
+          569,
+          186
+        ],
+        [
+          529,
+          204
+        ],
+        [
+          495,
+          171
+        ]
+      ],
+      "fiabilite": "verifiee",
+      "source": "PKLot UFPR04 reference Train"
+    },
+    {
+      "id": "P020",
+      "type": "polygon",
+      "points": [
+        [
+          570,
+          120
+        ],
+        [
+          606,
+          153
+        ],
+        [
+          566,
+          176
+        ],
+        [
+          530,
+          145
+        ]
+      ],
+      "fiabilite": "verifiee",
+      "source": "PKLot UFPR04 reference Train"
+    },
+    {
+      "id": "P021",
+      "type": "polygon",
+      "points": [
+        [
+          600,
+          99
+        ],
+        [
+          635,
+          131
+        ],
+        [
+          601,
+          150
+        ],
+        [
+          563,
+          120
+        ]
+      ],
+      "fiabilite": "verifiee",
+      "source": "PKLot UFPR04 reference Train"
+    },
+    {
+      "id": "P022",
+      "type": "polygon",
+      "points": [
+        [
+          242,
+          275
+        ],
+        [
+          272,
+          349
+        ],
+        [
+          204,
+          364
+        ],
+        [
+          189,
+          297
+        ]
+      ],
+      "fiabilite": "verifiee",
+      "source": "PKLot UFPR04 reference Train"
+    },
+    {
+      "id": "P023",
+      "type": "polygon",
+      "points": [
+        [
+          306,
+          241
+        ],
+        [
+          334,
+          297
+        ],
+        [
+          278,
+          314
+        ],
+        [
+          252,
+          254
+        ]
+      ],
+      "fiabilite": "verifiee",
+      "source": "PKLot UFPR04 reference Train"
+    },
+    {
+      "id": "P024",
+      "type": "polygon",
+      "points": [
+        [
+          365,
+          203
+        ],
+        [
+          391,
+          257
+        ],
+        [
+          339,
+          272
+        ],
+        [
+          316,
+          227
+        ]
+      ],
+      "fiabilite": "verifiee",
+      "source": "PKLot UFPR04 reference Train"
+    },
+    {
+      "id": "P025",
+      "type": "polygon",
+      "points": [
+        [
+          408,
+          170
+        ],
+        [
+          435,
+          219
+        ],
+        [
+          386,
+          228
+        ],
+        [
+          366,
+          184
+        ]
+      ],
+      "fiabilite": "verifiee",
+      "source": "PKLot UFPR04 reference Train"
+    },
+    {
+      "id": "P026",
+      "type": "polygon",
+      "points": [
+        [
+          449,
+          140
+        ],
+        [
+          480,
+          188
+        ],
+        [
+          440,
+          201
+        ],
+        [
+          410,
+          158
+        ]
+      ],
+      "fiabilite": "verifiee",
+      "source": "PKLot UFPR04 reference Train"
+    },
+    {
+      "id": "P027",
+      "type": "polygon",
+      "points": [
+        [
+          482,
+          118
+        ],
+        [
+          522,
+          156
+        ],
+        [
+          479,
+          175
+        ],
+        [
+          450,
+          133
+        ]
+      ],
+      "fiabilite": "verifiee",
+      "source": "PKLot UFPR04 reference Train"
+    },
+    {
+      "id": "P028",
+      "type": "polygon",
+      "points": [
+        [
+          528,
+          98
+        ],
+        [
+          554,
+          129
+        ],
+        [
+          525,
+          148
+        ],
+        [
+          491,
+          110
+        ]
+      ],
+      "fiabilite": "verifiee",
+      "source": "PKLot UFPR04 reference Train"
+    }
+  ]
+}

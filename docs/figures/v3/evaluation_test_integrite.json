@@ -1,0 +1,131 @@
+{
+ "xml_extraits": {
+  "n": 3537,
+  "dates_test": []
+ },
+ "selection_train": {
+  "n": 141,
+  "dates_test": []
+ },
+ "selection_valid": {
+  "n": 50,
+  "dates_test": []
+ },
+ "table_images_train_valid": {
+  "n": 3537,
+  "splits": [
+   "train",
+   "valid"
+  ],
+  "dates_test": []
+ },
+ "caches_descripteurs_dates_test": "aucune",
+ "caches_descripteurs_verifies": 18,
+ "geometrie_images": {
+  "images_aube": {
+   "n": 39,
+   "dates_test": []
+  },
+  "images_train": {
+   "n": 800,
+   "dates_test": []
+  },
+  "images_valid": {
+   "n": 400,
+   "dates_test": []
+  }
+ },
+ "demo_reelles": [
+  [
+   "2012-10-15_07_00_43",
+   "valid (hors sélection)"
+  ],
+  [
+   "2012-09-20_12_04_29",
+   "valid (hors sélection)"
+  ],
+  [
+   "2012-10-17_07_59_36",
+   "valid (hors sélection)"
+  ],
+  [
+   "2012-10-26_07_44_28",
+   "valid (hors sélection)"
+  ],
+  [
+   "2012-10-28_18_02_18",
+   "valid (hors sélection)"
+  ]
+ ],
+ "v1_test_deja_evalue": true,
+ "v2_test_deja_evalue": true,
+ "v1_cles": [
+  "C",
+  "C_en_borne",
+  "baseline_test",
+  "baseline_valid",
+  "c_grid",
+  "chemin_pipeline",
+  "controle_fuite",
+  "convergence",
+  "cv_train_groupkfold",
+  "date_gel",
+  "entrainement_s",
+  "feature_dim",
+  "max_iter",
+  "mode",
+  "parametres_descripteurs",
+  "pipeline_octets",
+  "pipeline_sha256",
+  "regle_selection",
+  "seed",
+  "test",
+  "validation",
+  "versions"
+ ],
+ "v2_cles": [
+  "C",
+  "C_en_borne",
+  "baseline_valid",
+  "c_grid",
+  "cadrage",
+  "chemin_pipeline",
+  "comparaison_test_v1",
+  "controle_fuite",
+  "convergence",
+  "cv_train_groupkfold",
+  "date_gel",
+  "description",
+  "entrainement_s",
+  "extraction_train_valid_s",
+  "feature_dim",
+  "pipeline_octets",
+  "pipeline_sha256",
+  "regle_selection",
+  "seed",
+  "seuil_en_borne",
+  "test",
+  "threshold",
+  "threshold_grid",
+  "validation",
+  "version",
+  "versions"
+ ],
+ "v3_test": "non évalué : évaluation unique à lancer après accord explicite",
+ "empreintes_avant": {
+  "models/svm_pipeline.joblib": "0ba2e8efbe1fc45631a93f457edd4604832082382deee39a3c1b2ee2c9b78ebb",
+  "models/model_info.json": "787ebd2e2ca18b389fab5948b1f1e17a2b2c156a9e4d9c5989c4a41969854ada",
+  "configs/parking_auto.json": "c1b30d661c9c47fa2d8eadea8830255c8402a4319ba7f33ffb59f648d1bf6946",
+  "models/v2/svm_pipeline.joblib": "19a4f6b289044881d77129f9bc7e480abc216994e02f75db8410041ba548ae02",
+  "models/v2/model_info.json": "5bffc93f7c1019c0ae4c55454c4c26078ba1df853df15684f5bb700ad41fb3ce",
+  "configs/parking_v2_ajuste.json": "7df0a124938949716b8e00ea24eca5b3b6bd028d76a94490fcce9d31fd992b78",
+  "configs/parking_complet.json": "d90bfc6f7762c6ec359a4cbebfb4aac8bb740bea3d5a78ddfd52d6ecaab79121",
+  "models/v3/svm_pipeline.joblib": "519f43fc02e16c215cccbaf4c1573efbddfa5f6cee9ee20107a6d646bcbc4c47",
+  "models/v3/model_info.json": "5ea7e85b914277e470867e035ff655576882dbc8ea91990fe4ce6d7499b366dd",
+  "models/v3/fond_vide_1280.png": "a2d964b8804b7f16c6336ce98af1ed9706920a3209728cd6fe59ce864c967c43",
+  "models/v3/reference_1280.jpg": "b5a4247f3125dcb7e531f8dd2694d2cee8794fdcf13e53464727832a70d7c7e0",
+  "configs/parking_v3_256.json": "0dc51c4076bf9acd4e12e6b68e4d54c9ea32c5b748a364e3ff550b6d89dae356",
+  "annotations/v3/correspondance_p001_p100_xml.csv": "7eff6a6702fbf9273a74ff9ca0f2790809d4b6128924b322cbaf8ed5b38ee2c0",
+  "data/experiment_v1/manifest.csv": "61ec136b07d91f891133be3baac79557c77ba7859a66fc011afe9a1ea5a5bf81"
+ }
+}

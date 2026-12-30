@@ -1,0 +1,1506 @@
+{
+ "version": "v3",
+ "date": "2026-12-26T09:49:27+00:00",
+ "graine": 20261225,
+ "versions": {
+  "python": "3.11.5",
+  "numpy": "2.4.6",
+  "opencv": "5.1.0",
+  "scikit_image": "0.26.0",
+  "scikit_learn": "1.9.1",
+  "joblib": "1.6.0"
+ },
+ "variante": {
+  "nom": "hog_lbp_ellipse_1280",
+  "resolution": "1280",
+  "decoupage": "bbox",
+  "masque": "ellipse",
+  "descripteur": "hog_lbp",
+  "dimension": 4366,
+  "C": 0.0001
+ },
+ "incertitude": {
+  "seuil": -0.15,
+  "marge": 0.0,
+  "seuil_signal_fond": 0.17725,
+  "accord_fond_pour": [
+   "estimee"
+  ]
+ },
+ "masque_cadrage": "toutes_les_places",
+ "perimetre": {
+  "places": 256,
+  "verifiee": 100,
+  "estimee": 106,
+  "non_fiable": 50
+ },
+ "entrainement": {
+  "vignettes_train": 14097,
+  "occupees": 7277,
+  "fit_s": 4.17,
+  "pseudo_etiquettes_ajoutees": 14665
+ },
+ "validation_p001_p100": {
+  "au_seuil": {
+   "accuracy": 0.9976,
+   "precision_1": 0.9939819458375125,
+   "recall_1": 1.0,
+   "f1_0": 0.99800796812749,
+   "f1_1": 0.9969818913480886,
+   "f1_macro": 0.9974949297377893,
+   "matrice_confusion": [
+    [
+     3006,
+     12
+    ],
+    [
+     0,
+     1982
+    ]
+   ],
+   "TN": 3006,
+   "FP": 12,
+   "FN": 0,
+   "TP": 1982,
+   "n": 5000
+  },
+  "incertitude": {
+   "part_incertaines": 0.0,
+   "exactitude_decidees": 0.9976,
+   "erreurs_totales": 12,
+   "erreurs_parmi_decidees": 12,
+   "part_erreurs_captees_en_incertain": 0.0
+  },
+  "accord_svm_fond": {
+   "accord": 0.985,
+   "exactitude_si_accord": 0.9995939086294416,
+   "exactitude_si_desaccord": 0.9066666666666666,
+   "exactitude_signal_fond_seul": 0.986
+  }
+ },
+ "cadrage": {
+  "methode": "ORB 16000 points, CLAHE, 1280×720, masque = 256 places",
+  "train": {
+   "acceptees": 135,
+   "total": 141,
+   "taux": 0.9574468085106383,
+   "refus": [
+    {
+     "image": "2012-09-13_10_20_17",
+     "raison": "Cette image ne correspond pas au cadrage de la caméra de référence : cadrage non vérifiable, correspondances statiques insuffisantes (29 < 30)."
+    },
+    {
+     "image": "2012-09-13_11_20_19",
+     "raison": "Cette image ne correspond pas au cadrage de la caméra de référence : cadrage non vérifiable, correspondances statiques insuffisantes (18 < 30)."
+    },
+    {
+     "image": "2012-09-13_12_30_22",
+     "raison": "Cette image ne correspond pas au cadrage de la caméra de référence : cadrage non vérifiable, correspondances statiques insuffisantes (24 < 30)."
+    },
+    {
+     "image": "2012-09-14_12_31_20",
+     "raison": "Cette image ne correspond pas au cadrage de la caméra de référence : cadrage non vérifiable, points statiques cohérents insuffisants (23 sur 32)."
+    },
+    {
+     "image": "2012-09-14_14_01_23",
+     "raison": "Cette image ne correspond pas au cadrage de la caméra de référence : cadrage non vérifiable, points statiques cohérents insuffisants (23 sur 32)."
+    },
+    {
+     "image": "2012-11-20_18_09_42",
+     "raison": "Cette image ne correspond pas au cadrage de la caméra de référence : cadrage non vérifiable, correspondances statiques insuffisantes (13 < 30)."
+    }
+   ],
+   "deplacement_corrige_px": {
+    "median": 1.7112207083965385,
+    "max": 9.350832596065949
+   }
+  },
+  "validation": {
+   "acceptees": 49,
+   "total": 50,
+   "taux": 0.98,
+   "refus": [
+    {
+     "image": "2012-09-20_11_59_29",
+     "raison": "Cette image ne correspond pas au cadrage de la caméra de référence : cadrage non vérifiable, points statiques cohérents insuffisants (28 sur 40)."
+    }
+   ],
+   "deplacement_corrige_px": {
+    "median": 2.905564743251183,
+    "max": 13.493441048559555
+   }
+  },
+  "deplacements_synthetiques": {
+   "translation_50px": {
+    "refusees": 10,
+    "total": 10
+   },
+   "translation_30px": {
+    "refusees": 10,
+    "total": 10
+   },
+   "rotation_3deg": {
+    "refusees": 10,
+    "total": 10
+   },
+   "zoom_x2": {
+    "refusees": 10,
+    "total": 10
+   }
+  }
+ },
+ "qualite": {
+  "train_centile_1": {
+   "luminosite": 79.98537438964844,
+   "contraste": 21.24015311592284,
+   "nettete": 96.66945050146491
+  },
+  "n_images_train": 600,
+  "degradations_validation": {
+   "flou": {
+    "metrique": "nettete",
+    "courbe": [
+     {
+      "niveau": 0.0,
+      "metrique_mediane": 839.4126382717787,
+      "metrique_min": 181.6233287543297,
+      "exactitude": 0.9982
+     },
+     {
+      "niveau": 1.0,
+      "metrique_mediane": 256.23464585565927,
+      "metrique_min": 54.98072740764022,
+      "exactitude": 0.9962
+     },
+     {
+      "niveau": 2.0,
+      "metrique_mediane": 44.77044078242183,
+      "metrique_min": 10.752316443771123,
+      "exactitude": 0.9944
+     },
+     {
+      "niveau": 3.0,
+      "metrique_mediane": 13.514611305207012,
+      "metrique_min": 4.080454009914398,
+      "exactitude": 0.983
+     },
+     {
+      "niveau": 4.0,
+      "metrique_mediane": 6.371789381617307,
+      "metrique_min": 2.614160121822357,
+      "exactitude": 0.967
+     },
+     {
+      "niveau": 6.0,
+      "metrique_mediane": 3.018990453228355,
+      "metrique_min": 1.8392260311543942,
+      "exactitude": 0.8906
+     },
+     {
+      "niveau": 8.0,
+      "metrique_mediane": 2.2475329199165106,
+      "metrique_min": 1.5581591647863389,
+      "exactitude": 0.7332
+     }
+    ],
+    "seuil_rejet": 6.371789381617307
+   },
+   "sombre": {
+    "metrique": "luminosite",
+    "courbe": [
+     {
+      "niveau": 1.0,
+      "metrique_mediane": 135.82531616210937,
+      "metrique_min": 90.54590576171876,
+      "exactitude": 0.9982
+     },
+     {
+      "niveau": 0.6,
+      "metrique_mediane": 81.10045166015624,
+      "metrique_min": 53.93733642578125,
+      "exactitude": 0.9986
+     },
+     {
+      "niveau": 0.4,
+      "metrique_mediane": 53.93531005859375,
+      "metrique_min": 35.821298828125,
+      "exactitude": 0.9982
+     },
+     {
+      "niveau": 0.3,
+      "metrique_mediane": 40.30430419921875,
+      "metrique_min": 26.7222900390625,
+      "exactitude": 0.9968
+     },
+     {
+      "niveau": 0.2,
+      "metrique_mediane": 26.777689208984377,
+      "metrique_min": 17.73297607421875,
+      "exactitude": 0.9946
+     },
+     {
+      "niveau": 0.12,
+      "metrique_mediane": 15.824840087890625,
+      "metrique_min": 10.39210693359375,
+      "exactitude": 0.99
+     }
+    ],
+    "seuil_rejet": null
+   },
+   "contraste": {
+    "metrique": "contraste",
+    "courbe": [
+     {
+      "niveau": 1.0,
+      "metrique_mediane": 46.08110518828506,
+      "metrique_min": 23.504248017913774,
+      "exactitude": 0.9982
+     },
+     {
+      "niveau": 0.6,
+      "metrique_mediane": 27.655171298479424,
+      "metrique_min": 14.109677747948567,
+      "exactitude": 0.9902
+     },
+     {
+      "niveau": 0.4,
+      "metrique_mediane": 18.436874436467086,
+      "metrique_min": 9.410086406386812,
+      "exactitude": 0.9566
+     },
+     {
+      "niveau": 0.25,
+      "metrique_mediane": 11.527245578370286,
+      "metrique_min": 5.883151951339784,
+      "exactitude": 0.8852
+     },
+     {
+      "niveau": 0.15,
+      "metrique_mediane": 6.9323415124627354,
+      "metrique_min": 3.5036367165348725,
+      "exactitude": 0.807
+     }
+    ],
+    "seuil_rejet": 18.436874436467086
+   }
+  },
+  "seuils": {
+   "nettete": {
+    "rejet": 6.371789381617307,
+    "avertissement": 96.66945050146491
+   },
+   "luminosite": {
+    "rejet": null,
+    "avertissement": 79.98537438964844
+   },
+   "contraste": {
+    "rejet": 18.436874436467086,
+    "avertissement": 21.24015311592284
+   }
+  },
+  "regle": "avertissement < 1er centile Train ; rejet = niveau médian où l'exactitude Validation perd > 2 points"
+ },
+ "pseudo_etiquetage": {
+  "n_vignettes_estimees_train": 14946,
+  "n_pseudo_etiquettes": 14665,
+  "part_retenue": 0.9811989830054865,
+  "pseudo_occupees": 6323,
+  "valid_p001_p100_base": {
+   "accuracy": 0.9982,
+   "precision_1": 0.9959778783308195,
+   "recall_1": 0.9994954591321897,
+   "f1_0": 0.9985072151268867,
+   "f1_1": 0.9977335683706875,
+   "f1_macro": 0.9981203917487871,
+   "matrice_confusion": [
+    [
+     3010,
+     8
+    ],
+    [
+     1,
+     1981
+    ]
+   ],
+   "TN": 3010,
+   "FP": 8,
+   "FN": 1,
+   "TP": 1981,
+   "n": 5000
+  },
+  "valid_p001_p100_augmente": {
+   "accuracy": 0.9976,
+   "precision_1": 0.9939819458375125,
+   "recall_1": 1.0,
+   "f1_0": 0.99800796812749,
+   "f1_1": 0.9969818913480886,
+   "f1_macro": 0.9974949297377893,
+   "matrice_confusion": [
+    [
+     3006,
+     12
+    ],
+    [
+     0,
+     1982
+    ]
+   ],
+   "TN": 3006,
+   "FP": 12,
+   "FN": 0,
+   "TP": 1982,
+   "n": 5000
+  },
+  "p_mcnemar": 0.453125,
+  "estimees_valid_base": {
+   "part_incertaines_marge": 0.0,
+   "accord_svm_fond": 0.9620754716981132,
+   "part_incertaines_apres_regle_accord": 0.03792452830188675
+  },
+  "estimees_valid_augmente": {
+   "part_incertaines_marge": 0.0,
+   "accord_svm_fond": 0.9664150943396227,
+   "part_incertaines_apres_regle_accord": 0.03358490566037731
+  },
+  "adopte": true,
+  "mise_en_garde": "Les pseudo-étiquettes viennent du modèle et du signal « fond vide » : la mesure d'accord sur les places estimées n'est pas indépendante de ces sources."
+ },
+ "fiabilite_fonctionnelle": {
+  "seuil_accord": 0.9574468085106383,
+  "regle": "5e centile de l'accord hors pli des places vérifiées (Train)",
+  "accord_verifiees_train_hors_pli": {
+   "P001": 0.9929078014184397,
+   "P002": 1.0,
+   "P003": 1.0,
+   "P004": 0.9929078014184397,
+   "P005": 0.9929078014184397,
+   "P006": 0.9787234042553191,
+   "P007": 1.0,
+   "P008": 1.0,
+   "P009": 0.9858156028368794,
+   "P010": 1.0,
+   "P011": 0.9858156028368794,
+   "P012": 0.9929078014184397,
+   "P013": 0.9929078014184397,
+   "P014": 0.9716312056737588,
+   "P015": 0.9574468085106383,
+   "P016": 1.0,
+   "P017": 0.9858156028368794,
+   "P018": 0.9858156028368794,
+   "P019": 0.9929078014184397,
+   "P020": 0.9929078014184397,
+   "P021": 0.9929078014184397,
+   "P022": 0.9929078014184397,
+   "P023": 0.9858156028368794,
+   "P024": 0.9858156028368794,
+   "P025": 0.950354609929078,
+   "P026": 0.9929078014184397,
+   "P027": 0.9645390070921985,
+   "P028": 0.9645390070921985,
+   "P029": 0.9645390070921985,
+   "P030": 0.9858156028368794,
+   "P031": 0.950354609929078,
+   "P032": 1.0,
+   "P033": 0.9716312056737588,
+   "P034": 0.9574468085106383,
+   "P035": 0.9645390070921985,
+   "P036": 0.9858156028368794,
+   "P037": 0.9716312056737588,
+   "P038": 0.9645390070921985,
+   "P039": 0.9858156028368794,
+   "P040": 0.9716312056737588,
+   "P041": 0.9858156028368794,
+   "P042": 0.9858156028368794,
+   "P043": 0.9858156028368794,
+   "P044": 0.9858156028368794,
+   "P045": 1.0,
+   "P046": 0.9787234042553191,
+   "P047": 0.9929078014184397,
+   "P048": 0.9929078014184397,
+   "P049": 1.0,
+   "P050": 0.9929078014184397,
+   "P051": 0.9858156028368794,
+   "P052": 1.0,
+   "P053": 1.0,
+   "P054": 1.0,
+   "P055": 1.0,
+   "P056": 0.9858156028368794,
+   "P057": 0.9929078014184397,
+   "P058": 1.0,
+   "P059": 1.0,
+   "P060": 0.9929078014184397,
+   "P061": 0.9929078014184397,
+   "P062": 0.9858156028368794,
+   "P063": 0.9858156028368794,
+   "P064": 0.9787234042553191,
+   "P065": 0.9929078014184397,
+   "P066": 0.9858156028368794,
+   "P067": 0.9710144927536232,
+   "P068": 0.9858156028368794,
+   "P069": 0.9716312056737588,
+   "P070": 0.9929078014184397,
+   "P071": 0.9929078014184397,
+   "P072": 0.9858156028368794,
+   "P073": 1.0,
+   "P074": 0.9929078014184397,
+   "P075": 0.9645390070921985,
+   "P076": 0.9787234042553191,
+   "P077": 1.0,
+   "P078": 0.9929078014184397,
+   "P079": 0.9929078014184397,
+   "P080": 0.9929078014184397,
+   "P081": 0.9645390070921985,
+   "P082": 0.9716312056737588,
+   "P083": 0.950354609929078,
+   "P084": 0.9929078014184397,
+   "P085": 1.0,
+   "P086": 0.9929078014184397,
+   "P087": 0.9574468085106383,
+   "P088": 1.0,
+   "P089": 0.9574468085106383,
+   "P090": 0.9929078014184397,
+   "P091": 0.9858156028368794,
+   "P092": 0.9574468085106383,
+   "P093": 0.9929078014184397,
+   "P094": 0.9361702127659575,
+   "P095": 0.9929078014184397,
+   "P096": 0.9787234042553191,
+   "P097": 0.9929078014184397,
+   "P098": 0.9858156028368794,
+   "P099": 0.9787234042553191,
+   "P100": 0.9858156028368794
+  },
+  "estimees_train": {
+   "P101": {
+    "accord": 0.7801418439716312,
+    "part_occupee_svm": 0.8297872340425532
+   },
+   "P102": {
+    "accord": 0.8865248226950354,
+    "part_occupee_svm": 0.5390070921985816
+   },
+   "P103": {
+    "accord": 0.8794326241134752,
+    "part_occupee_svm": 0.5106382978723404
+   },
+   "P104": {
+    "accord": 0.7588652482269503,
+    "part_occupee_svm": 0.36879432624113473
+   },
+   "P105": {
+    "accord": 0.9148936170212766,
+    "part_occupee_svm": 0.5531914893617021
+   },
+   "P106": {
+    "accord": 0.9929078014184397,
+    "part_occupee_svm": 0.5673758865248227
+   },
+   "P107": {
+    "accord": 0.9716312056737588,
+    "part_occupee_svm": 0.5390070921985816
+   },
+   "P108": {
+    "accord": 0.9574468085106383,
+    "part_occupee_svm": 0.5602836879432624
+   },
+   "P109": {
+    "accord": 0.9858156028368794,
+    "part_occupee_svm": 0.49645390070921985
+   },
+   "P110": {
+    "accord": 0.9574468085106383,
+    "part_occupee_svm": 0.46099290780141844
+   },
+   "P111": {
+    "accord": 1.0,
+    "part_occupee_svm": 0.5035460992907801
+   },
+   "P114": {
+    "accord": 0.8723404255319149,
+    "part_occupee_svm": 0.5035460992907801
+   },
+   "P115": {
+    "accord": 0.9716312056737588,
+    "part_occupee_svm": 0.49645390070921985
+   },
+   "P116": {
+    "accord": 0.9787234042553191,
+    "part_occupee_svm": 0.41843971631205673
+   },
+   "P117": {
+    "accord": 0.9716312056737588,
+    "part_occupee_svm": 0.40425531914893614
+   },
+   "P118": {
+    "accord": 0.9858156028368794,
+    "part_occupee_svm": 0.4326241134751773
+   },
+   "P119": {
+    "accord": 0.9716312056737588,
+    "part_occupee_svm": 0.425531914893617
+   },
+   "P120": {
+    "accord": 0.9645390070921985,
+    "part_occupee_svm": 0.36879432624113473
+   },
+   "P121": {
+    "accord": 0.9645390070921985,
+    "part_occupee_svm": 0.36879432624113473
+   },
+   "P122": {
+    "accord": 0.9858156028368794,
+    "part_occupee_svm": 0.3900709219858156
+   },
+   "P123": {
+    "accord": 0.950354609929078,
+    "part_occupee_svm": 0.3900709219858156
+   },
+   "P124": {
+    "accord": 0.9645390070921985,
+    "part_occupee_svm": 0.3829787234042553
+   },
+   "P125": {
+    "accord": 0.9361702127659575,
+    "part_occupee_svm": 0.3971631205673759
+   },
+   "P126": {
+    "accord": 0.9787234042553191,
+    "part_occupee_svm": 0.41843971631205673
+   },
+   "P127": {
+    "accord": 0.9787234042553191,
+    "part_occupee_svm": 0.3971631205673759
+   },
+   "P128": {
+    "accord": 0.9858156028368794,
+    "part_occupee_svm": 0.375886524822695
+   },
+   "P129": {
+    "accord": 0.9787234042553191,
+    "part_occupee_svm": 0.3475177304964539
+   },
+   "P130": {
+    "accord": 0.9787234042553191,
+    "part_occupee_svm": 0.36879432624113473
+   },
+   "P131": {
+    "accord": 0.9858156028368794,
+    "part_occupee_svm": 0.3049645390070922
+   },
+   "P133": {
+    "accord": 0.9716312056737588,
+    "part_occupee_svm": 0.6737588652482269
+   },
+   "P134": {
+    "accord": 0.9858156028368794,
+    "part_occupee_svm": 0.6879432624113475
+   },
+   "P135": {
+    "accord": 0.9574468085106383,
+    "part_occupee_svm": 0.5673758865248227
+   },
+   "P136": {
+    "accord": 0.950354609929078,
+    "part_occupee_svm": 0.5106382978723404
+   },
+   "P137": {
+    "accord": 0.9432624113475178,
+    "part_occupee_svm": 0.6453900709219859
+   },
+   "P138": {
+    "accord": 0.9574468085106383,
+    "part_occupee_svm": 0.5673758865248227
+   },
+   "P139": {
+    "accord": 0.8794326241134752,
+    "part_occupee_svm": 0.6099290780141844
+   },
+   "P140": {
+    "accord": 0.950354609929078,
+    "part_occupee_svm": 0.49645390070921985
+   },
+   "P141": {
+    "accord": 0.9787234042553191,
+    "part_occupee_svm": 0.5673758865248227
+   },
+   "P142": {
+    "accord": 0.9787234042553191,
+    "part_occupee_svm": 0.48936170212765956
+   },
+   "P143": {
+    "accord": 0.9929078014184397,
+    "part_occupee_svm": 0.524822695035461
+   },
+   "P144": {
+    "accord": 0.950354609929078,
+    "part_occupee_svm": 0.475177304964539
+   },
+   "P145": {
+    "accord": 0.6453900709219859,
+    "part_occupee_svm": 0.8794326241134752
+   },
+   "P146": {
+    "accord": 0.9290780141843972,
+    "part_occupee_svm": 0.6524822695035462
+   },
+   "P147": {
+    "accord": 0.9716312056737588,
+    "part_occupee_svm": 0.46808510638297873
+   },
+   "P148": {
+    "accord": 0.950354609929078,
+    "part_occupee_svm": 0.4326241134751773
+   },
+   "P149": {
+    "accord": 0.9716312056737588,
+    "part_occupee_svm": 0.46808510638297873
+   },
+   "P150": {
+    "accord": 0.9929078014184397,
+    "part_occupee_svm": 0.41843971631205673
+   },
+   "P151": {
+    "accord": 0.950354609929078,
+    "part_occupee_svm": 0.46808510638297873
+   },
+   "P152": {
+    "accord": 0.9432624113475178,
+    "part_occupee_svm": 0.375886524822695
+   },
+   "P153": {
+    "accord": 0.9574468085106383,
+    "part_occupee_svm": 0.36879432624113473
+   },
+   "P154": {
+    "accord": 0.9645390070921985,
+    "part_occupee_svm": 0.41134751773049644
+   },
+   "P155": {
+    "accord": 0.950354609929078,
+    "part_occupee_svm": 0.3900709219858156
+   },
+   "P156": {
+    "accord": 0.9574468085106383,
+    "part_occupee_svm": 0.3333333333333333
+   },
+   "P157": {
+    "accord": 0.9361702127659575,
+    "part_occupee_svm": 0.40425531914893614
+   },
+   "P158": {
+    "accord": 0.9787234042553191,
+    "part_occupee_svm": 0.3404255319148936
+   },
+   "P159": {
+    "accord": 0.9929078014184397,
+    "part_occupee_svm": 0.3262411347517731
+   },
+   "P160": {
+    "accord": 0.9645390070921985,
+    "part_occupee_svm": 0.3191489361702128
+   },
+   "P161": {
+    "accord": 0.950354609929078,
+    "part_occupee_svm": 0.3475177304964539
+   },
+   "P162": {
+    "accord": 0.8297872340425532,
+    "part_occupee_svm": 0.5177304964539007
+   },
+   "P163": {
+    "accord": 0.9858156028368794,
+    "part_occupee_svm": 0.524822695035461
+   },
+   "P164": {
+    "accord": 0.9858156028368794,
+    "part_occupee_svm": 0.46099290780141844
+   },
+   "P165": {
+    "accord": 0.9787234042553191,
+    "part_occupee_svm": 0.45390070921985815
+   },
+   "P166": {
+    "accord": 0.9858156028368794,
+    "part_occupee_svm": 0.45390070921985815
+   },
+   "P167": {
+    "accord": 0.9929078014184397,
+    "part_occupee_svm": 0.41134751773049644
+   },
+   "P168": {
+    "accord": 1.0,
+    "part_occupee_svm": 0.45390070921985815
+   },
+   "P169": {
+    "accord": 0.9929078014184397,
+    "part_occupee_svm": 0.40425531914893614
+   },
+   "P170": {
+    "accord": 0.9645390070921985,
+    "part_occupee_svm": 0.3546099290780142
+   },
+   "P171": {
+    "accord": 0.9929078014184397,
+    "part_occupee_svm": 0.3971631205673759
+   },
+   "P172": {
+    "accord": 1.0,
+    "part_occupee_svm": 0.4397163120567376
+   },
+   "P173": {
+    "accord": 0.9716312056737588,
+    "part_occupee_svm": 0.3333333333333333
+   },
+   "P174": {
+    "accord": 0.9929078014184397,
+    "part_occupee_svm": 0.3475177304964539
+   },
+   "P175": {
+    "accord": 0.9574468085106383,
+    "part_occupee_svm": 0.48226950354609927
+   },
+   "P176": {
+    "accord": 0.9361702127659575,
+    "part_occupee_svm": 0.5460992907801419
+   },
+   "P177": {
+    "accord": 0.9929078014184397,
+    "part_occupee_svm": 0.3475177304964539
+   },
+   "P178": {
+    "accord": 1.0,
+    "part_occupee_svm": 0.41843971631205673
+   },
+   "P179": {
+    "accord": 0.9929078014184397,
+    "part_occupee_svm": 0.3971631205673759
+   },
+   "P180": {
+    "accord": 0.9858156028368794,
+    "part_occupee_svm": 0.3829787234042553
+   },
+   "P181": {
+    "accord": 0.9929078014184397,
+    "part_occupee_svm": 0.3475177304964539
+   },
+   "P182": {
+    "accord": 0.9929078014184397,
+    "part_occupee_svm": 0.3333333333333333
+   },
+   "P183": {
+    "accord": 0.9858156028368794,
+    "part_occupee_svm": 0.3546099290780142
+   },
+   "P184": {
+    "accord": 1.0,
+    "part_occupee_svm": 0.3546099290780142
+   },
+   "P185": {
+    "accord": 0.9929078014184397,
+    "part_occupee_svm": 0.3404255319148936
+   },
+   "P186": {
+    "accord": 0.9929078014184397,
+    "part_occupee_svm": 0.3333333333333333
+   },
+   "P187": {
+    "accord": 0.9929078014184397,
+    "part_occupee_svm": 0.3475177304964539
+   },
+   "P188": {
+    "accord": 0.9858156028368794,
+    "part_occupee_svm": 0.3191489361702128
+   },
+   "P189": {
+    "accord": 0.9858156028368794,
+    "part_occupee_svm": 0.3333333333333333
+   },
+   "P190": {
+    "accord": 0.9858156028368794,
+    "part_occupee_svm": 0.36879432624113473
+   },
+   "P191": {
+    "accord": 0.9929078014184397,
+    "part_occupee_svm": 0.3333333333333333
+   },
+   "P192": {
+    "accord": 0.9787234042553191,
+    "part_occupee_svm": 0.3262411347517731
+   },
+   "P195": {
+    "accord": 0.9290780141843972,
+    "part_occupee_svm": 0.49645390070921985
+   },
+   "P196": {
+    "accord": 0.9858156028368794,
+    "part_occupee_svm": 0.4326241134751773
+   },
+   "P197": {
+    "accord": 0.9858156028368794,
+    "part_occupee_svm": 0.425531914893617
+   },
+   "P198": {
+    "accord": 0.9858156028368794,
+    "part_occupee_svm": 0.45390070921985815
+   },
+   "P199": {
+    "accord": 1.0,
+    "part_occupee_svm": 0.524822695035461
+   },
+   "P200": {
+    "accord": 0.9574468085106383,
+    "part_occupee_svm": 0.4397163120567376
+   },
+   "P201": {
+    "accord": 0.9645390070921985,
+    "part_occupee_svm": 0.40425531914893614
+   },
+   "P202": {
+    "accord": 0.950354609929078,
+    "part_occupee_svm": 0.45390070921985815
+   },
+   "P203": {
+    "accord": 0.9929078014184397,
+    "part_occupee_svm": 0.3829787234042553
+   },
+   "P204": {
+    "accord": 0.9574468085106383,
+    "part_occupee_svm": 0.41843971631205673
+   },
+   "P205": {
+    "accord": 0.9929078014184397,
+    "part_occupee_svm": 0.3900709219858156
+   },
+   "P208": {
+    "accord": 0.950354609929078,
+    "part_occupee_svm": 0.5460992907801419
+   },
+   "P209": {
+    "accord": 1.0,
+    "part_occupee_svm": 0.3546099290780142
+   },
+   "P210": {
+    "accord": 0.9858156028368794,
+    "part_occupee_svm": 0.3971631205673759
+   },
+   "P211": {
+    "accord": 0.9929078014184397,
+    "part_occupee_svm": 0.41134751773049644
+   },
+   "P212": {
+    "accord": 0.9929078014184397,
+    "part_occupee_svm": 0.4326241134751773
+   },
+   "P213": {
+    "accord": 0.9787234042553191,
+    "part_occupee_svm": 0.3120567375886525
+   },
+   "P214": {
+    "accord": 0.9716312056737588,
+    "part_occupee_svm": 0.425531914893617
+   },
+   "P215": {
+    "accord": 0.9929078014184397,
+    "part_occupee_svm": 0.2978723404255319
+   },
+   "P216": {
+    "accord": 0.9716312056737588,
+    "part_occupee_svm": 0.3475177304964539
+   },
+   "P217": {
+    "accord": 0.9574468085106383,
+    "part_occupee_svm": 0.3049645390070922
+   },
+   "P218": {
+    "accord": 0.9929078014184397,
+    "part_occupee_svm": 0.2978723404255319
+   },
+   "P219": {
+    "accord": 0.9929078014184397,
+    "part_occupee_svm": 0.48226950354609927
+   },
+   "P220": {
+    "accord": 0.950354609929078,
+    "part_occupee_svm": 0.3333333333333333
+   },
+   "P221": {
+    "accord": 0.9645390070921985,
+    "part_occupee_svm": 0.3617021276595745
+   },
+   "P222": {
+    "accord": 0.9148936170212766,
+    "part_occupee_svm": 0.45390070921985815
+   },
+   "P223": {
+    "accord": 0.950354609929078,
+    "part_occupee_svm": 0.375886524822695
+   },
+   "P224": {
+    "accord": 0.9787234042553191,
+    "part_occupee_svm": 0.3333333333333333
+   },
+   "P225": {
+    "accord": 1.0,
+    "part_occupee_svm": 0.6099290780141844
+   },
+   "P226": {
+    "accord": 0.9645390070921985,
+    "part_occupee_svm": 0.5886524822695035
+   },
+   "P227": {
+    "accord": 0.9858156028368794,
+    "part_occupee_svm": 0.5390070921985816
+   },
+   "P228": {
+    "accord": 0.950354609929078,
+    "part_occupee_svm": 0.46099290780141844
+   },
+   "P229": {
+    "accord": 0.9787234042553191,
+    "part_occupee_svm": 0.475177304964539
+   },
+   "P230": {
+    "accord": 0.9787234042553191,
+    "part_occupee_svm": 0.41843971631205673
+   },
+   "P231": {
+    "accord": 0.9929078014184397,
+    "part_occupee_svm": 0.41843971631205673
+   },
+   "P233": {
+    "accord": 0.9858156028368794,
+    "part_occupee_svm": 0.5886524822695035
+   },
+   "P234": {
+    "accord": 0.9574468085106383,
+    "part_occupee_svm": 0.5531914893617021
+   },
+   "P235": {
+    "accord": 0.9645390070921985,
+    "part_occupee_svm": 0.5106382978723404
+   },
+   "P236": {
+    "accord": 0.9787234042553191,
+    "part_occupee_svm": 0.5106382978723404
+   },
+   "P237": {
+    "accord": 0.9787234042553191,
+    "part_occupee_svm": 0.45390070921985815
+   },
+   "P240": {
+    "accord": 0.9858156028368794,
+    "part_occupee_svm": 0.6666666666666666
+   },
+   "P241": {
+    "accord": 0.9787234042553191,
+    "part_occupee_svm": 0.6312056737588653
+   },
+   "P242": {
+    "accord": 0.9787234042553191,
+    "part_occupee_svm": 0.5815602836879432
+   },
+   "P243": {
+    "accord": 0.9787234042553191,
+    "part_occupee_svm": 0.5460992907801419
+   },
+   "P246": {
+    "accord": 0.9858156028368794,
+    "part_occupee_svm": 0.6666666666666666
+   },
+   "P247": {
+    "accord": 1.0,
+    "part_occupee_svm": 0.6950354609929078
+   },
+   "P249": {
+    "accord": 1.0,
+    "part_occupee_svm": 0.10638297872340426
+   },
+   "P250": {
+    "accord": 0.9148936170212766,
+    "part_occupee_svm": 0.6312056737588653
+   },
+   "P254": {
+    "accord": 0.8794326241134752,
+    "part_occupee_svm": 0.1773049645390071
+   },
+   "P255": {
+    "accord": 0.7163120567375887,
+    "part_occupee_svm": 0.5177304964539007
+   }
+  },
+  "estimees_valid": {
+   "P106": {
+    "accord": 0.94,
+    "part_occupee_svm": 0.44
+   },
+   "P107": {
+    "accord": 0.96,
+    "part_occupee_svm": 0.44
+   },
+   "P108": {
+    "accord": 0.98,
+    "part_occupee_svm": 0.4
+   },
+   "P109": {
+    "accord": 0.98,
+    "part_occupee_svm": 0.42
+   },
+   "P110": {
+    "accord": 0.98,
+    "part_occupee_svm": 0.44
+   },
+   "P111": {
+    "accord": 0.96,
+    "part_occupee_svm": 0.34
+   },
+   "P115": {
+    "accord": 0.98,
+    "part_occupee_svm": 0.36
+   },
+   "P116": {
+    "accord": 0.94,
+    "part_occupee_svm": 0.4
+   },
+   "P117": {
+    "accord": 0.94,
+    "part_occupee_svm": 0.36
+   },
+   "P118": {
+    "accord": 0.94,
+    "part_occupee_svm": 0.22
+   },
+   "P119": {
+    "accord": 0.96,
+    "part_occupee_svm": 0.34
+   },
+   "P120": {
+    "accord": 0.94,
+    "part_occupee_svm": 0.4
+   },
+   "P121": {
+    "accord": 0.94,
+    "part_occupee_svm": 0.28
+   },
+   "P122": {
+    "accord": 0.94,
+    "part_occupee_svm": 0.42
+   },
+   "P124": {
+    "accord": 0.96,
+    "part_occupee_svm": 0.38
+   },
+   "P126": {
+    "accord": 0.96,
+    "part_occupee_svm": 0.3
+   },
+   "P127": {
+    "accord": 0.98,
+    "part_occupee_svm": 0.34
+   },
+   "P128": {
+    "accord": 0.98,
+    "part_occupee_svm": 0.32
+   },
+   "P129": {
+    "accord": 0.96,
+    "part_occupee_svm": 0.28
+   },
+   "P130": {
+    "accord": 0.94,
+    "part_occupee_svm": 0.36
+   },
+   "P131": {
+    "accord": 0.96,
+    "part_occupee_svm": 0.3
+   },
+   "P133": {
+    "accord": 0.96,
+    "part_occupee_svm": 0.54
+   },
+   "P134": {
+    "accord": 0.98,
+    "part_occupee_svm": 0.52
+   },
+   "P135": {
+    "accord": 0.98,
+    "part_occupee_svm": 0.56
+   },
+   "P138": {
+    "accord": 0.92,
+    "part_occupee_svm": 0.5
+   },
+   "P141": {
+    "accord": 0.98,
+    "part_occupee_svm": 0.4
+   },
+   "P142": {
+    "accord": 0.96,
+    "part_occupee_svm": 0.48
+   },
+   "P143": {
+    "accord": 0.96,
+    "part_occupee_svm": 0.38
+   },
+   "P147": {
+    "accord": 0.94,
+    "part_occupee_svm": 0.42
+   },
+   "P149": {
+    "accord": 0.98,
+    "part_occupee_svm": 0.32
+   },
+   "P150": {
+    "accord": 0.96,
+    "part_occupee_svm": 0.44
+   },
+   "P153": {
+    "accord": 0.98,
+    "part_occupee_svm": 0.4
+   },
+   "P154": {
+    "accord": 0.98,
+    "part_occupee_svm": 0.32
+   },
+   "P156": {
+    "accord": 0.94,
+    "part_occupee_svm": 0.28
+   },
+   "P158": {
+    "accord": 0.98,
+    "part_occupee_svm": 0.28
+   },
+   "P159": {
+    "accord": 0.96,
+    "part_occupee_svm": 0.46
+   },
+   "P160": {
+    "accord": 0.98,
+    "part_occupee_svm": 0.3
+   },
+   "P163": {
+    "accord": 0.96,
+    "part_occupee_svm": 0.48
+   },
+   "P164": {
+    "accord": 1.0,
+    "part_occupee_svm": 0.44
+   },
+   "P165": {
+    "accord": 1.0,
+    "part_occupee_svm": 0.42
+   },
+   "P166": {
+    "accord": 0.94,
+    "part_occupee_svm": 0.4
+   },
+   "P167": {
+    "accord": 0.96,
+    "part_occupee_svm": 0.48
+   },
+   "P168": {
+    "accord": 0.96,
+    "part_occupee_svm": 0.36
+   },
+   "P169": {
+    "accord": 0.96,
+    "part_occupee_svm": 0.52
+   },
+   "P170": {
+    "accord": 0.98,
+    "part_occupee_svm": 0.44
+   },
+   "P171": {
+    "accord": 0.98,
+    "part_occupee_svm": 0.34
+   },
+   "P172": {
+    "accord": 1.0,
+    "part_occupee_svm": 0.34
+   },
+   "P173": {
+    "accord": 0.98,
+    "part_occupee_svm": 0.3
+   },
+   "P174": {
+    "accord": 0.98,
+    "part_occupee_svm": 0.28
+   },
+   "P175": {
+    "accord": 1.0,
+    "part_occupee_svm": 0.4
+   },
+   "P177": {
+    "accord": 0.98,
+    "part_occupee_svm": 0.3
+   },
+   "P178": {
+    "accord": 0.98,
+    "part_occupee_svm": 0.3
+   },
+   "P179": {
+    "accord": 0.98,
+    "part_occupee_svm": 0.26
+   },
+   "P180": {
+    "accord": 0.98,
+    "part_occupee_svm": 0.24
+   },
+   "P181": {
+    "accord": 0.98,
+    "part_occupee_svm": 0.34
+   },
+   "P182": {
+    "accord": 0.96,
+    "part_occupee_svm": 0.3
+   },
+   "P183": {
+    "accord": 0.98,
+    "part_occupee_svm": 0.34
+   },
+   "P184": {
+    "accord": 0.98,
+    "part_occupee_svm": 0.24
+   },
+   "P185": {
+    "accord": 0.96,
+    "part_occupee_svm": 0.36
+   },
+   "P186": {
+    "accord": 0.98,
+    "part_occupee_svm": 0.3
+   },
+   "P187": {
+    "accord": 0.96,
+    "part_occupee_svm": 0.22
+   },
+   "P188": {
+    "accord": 0.98,
+    "part_occupee_svm": 0.26
+   },
+   "P189": {
+    "accord": 0.96,
+    "part_occupee_svm": 0.3
+   },
+   "P190": {
+    "accord": 0.96,
+    "part_occupee_svm": 0.24
+   },
+   "P191": {
+    "accord": 0.96,
+    "part_occupee_svm": 0.4
+   },
+   "P192": {
+    "accord": 0.92,
+    "part_occupee_svm": 0.34
+   },
+   "P196": {
+    "accord": 0.96,
+    "part_occupee_svm": 0.38
+   },
+   "P197": {
+    "accord": 0.92,
+    "part_occupee_svm": 0.4
+   },
+   "P198": {
+    "accord": 1.0,
+    "part_occupee_svm": 0.42
+   },
+   "P199": {
+    "accord": 0.88,
+    "part_occupee_svm": 0.44
+   },
+   "P200": {
+    "accord": 0.92,
+    "part_occupee_svm": 0.48
+   },
+   "P201": {
+    "accord": 0.94,
+    "part_occupee_svm": 0.38
+   },
+   "P203": {
+    "accord": 0.98,
+    "part_occupee_svm": 0.36
+   },
+   "P204": {
+    "accord": 0.9,
+    "part_occupee_svm": 0.38
+   },
+   "P205": {
+    "accord": 0.96,
+    "part_occupee_svm": 0.24
+   },
+   "P209": {
+    "accord": 0.96,
+    "part_occupee_svm": 0.24
+   },
+   "P210": {
+    "accord": 0.94,
+    "part_occupee_svm": 0.44
+   },
+   "P211": {
+    "accord": 0.98,
+    "part_occupee_svm": 0.32
+   },
+   "P212": {
+    "accord": 0.98,
+    "part_occupee_svm": 0.34
+   },
+   "P213": {
+    "accord": 0.96,
+    "part_occupee_svm": 0.38
+   },
+   "P214": {
+    "accord": 0.94,
+    "part_occupee_svm": 0.32
+   },
+   "P215": {
+    "accord": 0.94,
+    "part_occupee_svm": 0.34
+   },
+   "P216": {
+    "accord": 0.96,
+    "part_occupee_svm": 0.3
+   },
+   "P217": {
+    "accord": 0.94,
+    "part_occupee_svm": 0.3
+   },
+   "P218": {
+    "accord": 0.98,
+    "part_occupee_svm": 0.26
+   },
+   "P219": {
+    "accord": 0.98,
+    "part_occupee_svm": 0.24
+   },
+   "P221": {
+    "accord": 0.96,
+    "part_occupee_svm": 0.4
+   },
+   "P224": {
+    "accord": 0.94,
+    "part_occupee_svm": 0.36
+   },
+   "P225": {
+    "accord": 1.0,
+    "part_occupee_svm": 0.48
+   },
+   "P226": {
+    "accord": 1.0,
+    "part_occupee_svm": 0.46
+   },
+   "P227": {
+    "accord": 1.0,
+    "part_occupee_svm": 0.52
+   },
+   "P229": {
+    "accord": 0.98,
+    "part_occupee_svm": 0.4
+   },
+   "P230": {
+    "accord": 0.98,
+    "part_occupee_svm": 0.46
+   },
+   "P231": {
+    "accord": 1.0,
+    "part_occupee_svm": 0.48
+   },
+   "P233": {
+    "accord": 1.0,
+    "part_occupee_svm": 0.44
+   },
+   "P234": {
+    "accord": 0.96,
+    "part_occupee_svm": 0.48
+   },
+   "P235": {
+    "accord": 0.98,
+    "part_occupee_svm": 0.42
+   },
+   "P236": {
+    "accord": 0.96,
+    "part_occupee_svm": 0.36
+   },
+   "P237": {
+    "accord": 1.0,
+    "part_occupee_svm": 0.36
+   },
+   "P240": {
+    "accord": 0.98,
+    "part_occupee_svm": 0.5
+   },
+   "P241": {
+    "accord": 1.0,
+    "part_occupee_svm": 0.48
+   },
+   "P242": {
+    "accord": 1.0,
+    "part_occupee_svm": 0.46
+   },
+   "P243": {
+    "accord": 0.96,
+    "part_occupee_svm": 0.4
+   },
+   "P246": {
+    "accord": 1.0,
+    "part_occupee_svm": 0.54
+   },
+   "P247": {
+    "accord": 0.98,
+    "part_occupee_svm": 0.6
+   },
+   "P249": {
+    "accord": 0.98,
+    "part_occupee_svm": 0.16
+   }
+  },
+  "places_desactivees": {
+   "P101": "fiabilité fonctionnelle insuffisante : accord SVM / fond vide 78 % des images Train (< 96 %, 5e centile des places vérifiées)",
+   "P102": "fiabilité fonctionnelle insuffisante : accord SVM / fond vide 89 % des images Train (< 96 %, 5e centile des places vérifiées)",
+   "P103": "fiabilité fonctionnelle insuffisante : accord SVM / fond vide 88 % des images Train (< 96 %, 5e centile des places vérifiées)",
+   "P104": "fiabilité fonctionnelle insuffisante : accord SVM / fond vide 76 % des images Train (< 96 %, 5e centile des places vérifiées)",
+   "P105": "fiabilité fonctionnelle insuffisante : accord SVM / fond vide 91 % des images Train (< 96 %, 5e centile des places vérifiées)",
+   "P114": "fiabilité fonctionnelle insuffisante : accord SVM / fond vide 87 % des images Train (< 96 %, 5e centile des places vérifiées)",
+   "P123": "fiabilité fonctionnelle insuffisante : accord SVM / fond vide 95 % des images Train (< 96 %, 5e centile des places vérifiées)",
+   "P125": "fiabilité fonctionnelle insuffisante : accord SVM / fond vide 94 % des images Train (< 96 %, 5e centile des places vérifiées)",
+   "P136": "fiabilité fonctionnelle insuffisante : accord SVM / fond vide 95 % des images Train (< 96 %, 5e centile des places vérifiées)",
+   "P137": "fiabilité fonctionnelle insuffisante : accord SVM / fond vide 94 % des images Train (< 96 %, 5e centile des places vérifiées)",
+   "P139": "fiabilité fonctionnelle insuffisante : accord SVM / fond vide 88 % des images Train (< 96 %, 5e centile des places vérifiées)",
+   "P140": "fiabilité fonctionnelle insuffisante : accord SVM / fond vide 95 % des images Train (< 96 %, 5e centile des places vérifiées)",
+   "P144": "fiabilité fonctionnelle insuffisante : accord SVM / fond vide 95 % des images Train (< 96 %, 5e centile des places vérifiées)",
+   "P145": "fiabilité fonctionnelle insuffisante : accord SVM / fond vide 65 % des images Train (< 96 %, 5e centile des places vérifiées)",
+   "P146": "fiabilité fonctionnelle insuffisante : accord SVM / fond vide 93 % des images Train (< 96 %, 5e centile des places vérifiées)",
+   "P148": "fiabilité fonctionnelle insuffisante : accord SVM / fond vide 95 % des images Train (< 96 %, 5e centile des places vérifiées)",
+   "P151": "fiabilité fonctionnelle insuffisante : accord SVM / fond vide 95 % des images Train (< 96 %, 5e centile des places vérifiées)",
+   "P152": "fiabilité fonctionnelle insuffisante : accord SVM / fond vide 94 % des images Train (< 96 %, 5e centile des places vérifiées)",
+   "P155": "fiabilité fonctionnelle insuffisante : accord SVM / fond vide 95 % des images Train (< 96 %, 5e centile des places vérifiées)",
+   "P157": "fiabilité fonctionnelle insuffisante : accord SVM / fond vide 94 % des images Train (< 96 %, 5e centile des places vérifiées)",
+   "P161": "fiabilité fonctionnelle insuffisante : accord SVM / fond vide 95 % des images Train (< 96 %, 5e centile des places vérifiées)",
+   "P162": "fiabilité fonctionnelle insuffisante : accord SVM / fond vide 83 % des images Train (< 96 %, 5e centile des places vérifiées)",
+   "P176": "fiabilité fonctionnelle insuffisante : accord SVM / fond vide 94 % des images Train (< 96 %, 5e centile des places vérifiées)",
+   "P195": "fiabilité fonctionnelle insuffisante : accord SVM / fond vide 93 % des images Train (< 96 %, 5e centile des places vérifiées)",
+   "P202": "fiabilité fonctionnelle insuffisante : accord SVM / fond vide 95 % des images Train (< 96 %, 5e centile des places vérifiées)",
+   "P208": "fiabilité fonctionnelle insuffisante : accord SVM / fond vide 95 % des images Train (< 96 %, 5e centile des places vérifiées)",
+   "P220": "fiabilité fonctionnelle insuffisante : accord SVM / fond vide 95 % des images Train (< 96 %, 5e centile des places vérifiées)",
+   "P222": "fiabilité fonctionnelle insuffisante : accord SVM / fond vide 91 % des images Train (< 96 %, 5e centile des places vérifiées)",
+   "P223": "fiabilité fonctionnelle insuffisante : accord SVM / fond vide 95 % des images Train (< 96 %, 5e centile des places vérifiées)",
+   "P228": "fiabilité fonctionnelle insuffisante : accord SVM / fond vide 95 % des images Train (< 96 %, 5e centile des places vérifiées)",
+   "P250": "fiabilité fonctionnelle insuffisante : accord SVM / fond vide 91 % des images Train (< 96 %, 5e centile des places vérifiées)",
+   "P254": "fiabilité fonctionnelle insuffisante : accord SVM / fond vide 88 % des images Train (< 96 %, 5e centile des places vérifiées)",
+   "P255": "fiabilité fonctionnelle insuffisante : accord SVM / fond vide 72 % des images Train (< 96 %, 5e centile des places vérifiées)"
+  }
+ },
+ "robustesse_geometrique_valid": {
+  "exact": 0.9982,
+  "0.25_largeur": 0.9616,
+  "0.25_hauteur": 0.9048,
+  "0.5_hauteur": 0.775
+ },
+ "phase3": "docs\\figures\\v3\\experiences_v3.json",
+ "geometrie": "annotations\\v3\\geometrie_auto\\audit_rapport.json",
+ "pipeline_sha256": "519f43fc02e16c215cccbaf4c1573efbddfa5f6cee9ee20107a6d646bcbc4c47",
+ "fond_vide_sha256": "a2d964b8804b7f16c6336ce98af1ed9706920a3209728cd6fe59ce864c967c43",
+ "reference_sha256": "b5a4247f3125dcb7e531f8dd2694d2cee8794fdcf13e53464727832a70d7c7e0",
+ "configuration_sha256": "0dc51c4076bf9acd4e12e6b68e4d54c9ea32c5b748a364e3ff550b6d89dae356",
+ "test": "non évalué : évaluation unique à lancer après accord explicite"
+}

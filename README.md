@@ -1,4 +1,15 @@
-# SmartParking démarrage Aya et Malak
+# SmartParking AI
+
+L'interface de soutenance démarre par défaut sur les 28 places centrales de la caméra UFPR04 :
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m smartparking.app_smartparking
+```
+
+Consulter [le guide de l'interface](docs/INTERFACE_SMARTPARKING_AI.md) pour l'historique, les exports, les modes avancés et les captures. Les zones hors des contours ne sont pas surveillées. Après installation des dépendances et des fichiers du projet, l'analyse fonctionne hors ligne.
+
+## Démarrage et protocole historiques
 
 Après publication des changements préparés sur `dev`, le dépot contient les **18 000 vignettes expérimentales** et six images de démonstration. Aucun téléchargement de PKLot n'est n"cessaire pour commencer. Sous Windows, avec Git et Python 3.11 :
 
@@ -103,3 +114,30 @@ La procédure actuelle construit les régions fixes une seule fois à partir des
 ## Livraison à l'équipe
 
 Voir [docs/LIVRAISON_EQUIPE.md](docs/LIVRAISON_EQUIPE.md) pour les interfaces, la portabilité des 18 000 vignettes et les contrôles à reprendre avant la démonstration.
+
+## SmartParking V3 (256 régions)
+
+Installation et lancement : [docs/V3_INSTALLATION_ET_UTILISATION.md](docs/V3_INSTALLATION_ET_UTILISATION.md) ·
+rapport technique : [docs/V3_RAPPORT.md](docs/V3_RAPPORT.md) · soutenance : [docs/V3_SOUTENANCE.md](docs/V3_SOUTENANCE.md) · évaluation finale V1/V2/V3 sur le Test : [docs/V3_EVALUATION_TEST.md](docs/V3_EVALUATION_TEST.md) ·
+rapport final PDF : [docs/RAPPORT_FINAL_SMARTPARKING.pdf](docs/RAPPORT_FINAL_SMARTPARKING.pdf).
+V1 et V2 restent inchangées.
+# Interface web Streamlit
+
+Depuis la racine du projet, après activation de l'environnement Python :
+
+```bash
+python -m pip install -r requirements.txt
+python -m streamlit run streamlit_app.py
+```
+
+L'interface s'ouvre sur `http://localhost:8501`. Elle fonctionne localement après installation et utilise le pipeline UFPR04 existant, ses vérifications d'intégrité et son contrôle de cadrage. L'interface Tkinter reste disponible selon les instructions ci-dessous. Le modèle et les données de référence ne sont pas modifiés.
+
+L'historique Streamlit est enregistré dans `artifacts/streamlit/history.sqlite3`, séparément de celui de Tkinter. La variable d'environnement `SMARTPARKING_WEB_HISTORY` permet de choisir un autre fichier SQLite. Les nouvelles analyses acceptées conservent leur image de résultat pour consultation et téléchargement ; les entrées plus anciennes restent accessibles mais leur image de résultat n'a pas été conservée. Les analyses refusées sont conservées sans prédiction. Le taux d'occupation est le rapport entre les places occupées et les places classées (occupées ou libres), hors places incertaines ou non analysées.
+
+Le choix **Zone surveillée** permet d'afficher le secteur P001–P009 ou la zone de 28 places. Il s'appuie sur les mêmes prédictions et ne représente pas une extension des places configurées. Les limites de couverture, la configuration et les comparaisons sont détaillées dans [docs/ufpr04_secteurs.md](docs/ufpr04_secteurs.md).
+
+La page **Analyser** propose dix images de démonstration présélectionnées. Elles sont analysées à chaque clic et recadrées lorsque le secteur de neuf places est choisi. La sélection, ses limites et le rapport séparé comprenant erreurs et refus sont décrits dans [docs/galerie_finale.md](docs/galerie_finale.md).
+
+Le modèle est chargé une fois par processus Streamlit ; toute modification de la configuration ou des fichiers du modèle invalide ce cache. Les résultats d'une analyse restent dans la session lors de la navigation, sans nouvelle inférence. Les images de démonstration sont réduites pour la galerie, tandis que l'image complète est utilisée pour l'inférence. Les métriques affichées proviennent des fichiers d'évaluation du projet ; l'étude comparative des descripteurs et l'évaluation UFPR04 ont des périmètres différents.
+
+Mesures indicatives sur cette installation Windows, image `2012-12-08_07_30_02.jpg` : chargement et vérification du modèle 282 ms ; deux appels consécutifs du pipeline backend 3 285 ms et 3 070 ms, avec les mêmes prédictions. Ces mesures ponctuelles ne constituent pas un benchmark contrôlé ; la mise en cache évite de recharger le modèle et de relancer l'inférence pendant la navigation, sans modifier l'algorithme. Les temps d'analyse affichés dans l'application sont ceux mesurés par le backend pour chaque image.
